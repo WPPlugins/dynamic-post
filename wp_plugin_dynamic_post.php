@@ -1,0 +1,204 @@
+<?php
+/*
+Plugin Name: Dynamic Post
+Plugin URI: https:www.service2client.com/dynamicpost
+Description: Migrate all your articles data and display the articles on your webpages/blog.
+Version: 1.0
+Author: Service2Client
+Author URI: https:www.service2client.com/
+License:      GPL2
+License URI:  https://www.gnu.org/licenses/gpl-2.0.html
+*/
+
+//error_reporting(E_ALL ^ E_NOTICE);
+//error_reporting(E_ALL);
+
+$pluginpath= plugin_dir_url(__FILE__); 
+define('PLUGIN_PATH_DP', $pluginpath );
+
+if(!class_exists("WP_Plugin_Dynamic_Post"))
+{
+    class WP_Plugin_Dynamic_Post
+    {
+        /**
+         * Construct the plugin object
+        */
+        public function __construct()
+        {
+            // register actions
+            // Initialize Settings
+            require_once plugin_dir_path(__FILE__)."settings.php";
+            $WP_Plugin_Dynamic_Post_Settings = new WP_Plugin_Dynamic_Post_Settings();
+
+            // Register custom post type dynamic post
+            require_once(sprintf("%s/post-types/post_type_dynamic_post.php", dirname(__FILE__)));
+            $Post_Type_Dynamic_Post = new Post_Type_Dynamic_Post();
+
+            $plugin = plugin_basename(__FILE__);
+            add_filter("plugin_action_links_$plugin", array( $this, 'plugin_settings_link' ));
+        } 
+        // END public function __construct
+    
+        /**
+         * Activate the plugin
+        */
+        public static function activate()
+        {
+            // Do nothing
+        } 
+        // END public static function activate
+    
+        /**
+         * Deactivate the plugin
+        */     
+        public static function deactivate()
+        {
+            // Do nothing
+        } 
+        // END public static function deactivate
+
+        // Add the settings link to the plugins page
+        function plugin_settings_link($links)
+        {
+            $settings_link = '<a href="admin.php?page=dynamic_post">Settings</a>';
+            array_unshift($links, $settings_link);
+            return $links;
+        }
+
+      
+    } 
+    // END class WP_Plugin_Dynamic_Post
+} 
+// END if(!class_exists('WP_Plugin_Dynamic_Post'))
+
+
+if(class_exists('WP_Plugin_Dynamic_Post'))
+{
+    // Installation and uninstallation hooks
+    register_activation_hook(__FILE__, array('WP_Plugin_Dynamic_Post', 'activate'));
+    register_deactivation_hook(__FILE__, array('WP_Plugin_Dynamic_Post', 'deactivate'));
+
+    // instantiate the plugin class
+    $wp_plugin_dynamic_post = new WP_Plugin_Dynamic_Post();
+}
+
+// Function to include Plugin Admin CSS & JS
+function include_dynamic_post_scripts_for_backend()
+{ 
+    wp_enqueue_style('dc-style', PLUGIN_PATH_DP. 'assets/css/dc-style.css');
+	wp_enqueue_style('bootstrap', PLUGIN_PATH_DP . 'assets/css/bootstrap.css');
+	wp_enqueue_style('font-awesome', PLUGIN_PATH_DP. 'assets/css/font-awesome.css');
+	wp_enqueue_style('bootstrap-toggle.min', PLUGIN_PATH_DP. 'assets/css/bootstrap-toggle.min.css');
+	wp_enqueue_script('bootstrap-toggle.min', PLUGIN_PATH_DP . 'assets/js/bootstrap-toggle.min.js');
+	wp_enqueue_script('bootstrap', PLUGIN_PATH_DP . 'assets/js/bootstrap.js');
+}
+
+function include_dynamic_post_scripts_for_frontend(){
+    wp_register_style( 'dc-frontend-stlye', PLUGIN_PATH_DP. 'assets/css/dc-frontend-style.css');
+    wp_enqueue_style( 'dc-frontend-stlye' );
+}
+add_action( 'wp_enqueue_scripts', 'include_dynamic_post_scripts_for_frontend' );
+
+//Function to display Custom CSS
+add_action( 'wp_head', 'display_custom_css' );
+function display_custom_css() 
+{
+    $custom_css = get_option( 'content_css' );
+    if ( ! empty( $custom_css ) ) 
+    { ?>
+        <style type="text/css">
+            <?php
+                echo '/* Custom CSS */' . "\n";
+                echo $custom_css;
+            ?>
+        </style>
+    <?php
+    }
+}
+
+//Function to Hide Images inside the post content
+add_action( 'wp_head', 'display_custom_css_to_hide_image' );
+function display_custom_css_to_hide_image() 
+{
+    $hide_images = get_option( 'hide_images' );
+    if ( $hide_images == 1 )  
+    { ?>
+        <style type="text/css">
+            <?php echo '/* Hide Image Custom CSS */' . "\n"; ?>
+            img.C2CArticleContentImage { display: none; }
+            .post-thumbnail { display: none; }
+        </style>
+    <?php
+    }
+}
+
+//Function to add Meta Data in Header
+add_action( 'wp_head', 'meta_keywords_and_desc' );
+function meta_keywords_and_desc() 
+{
+    global $post;
+    $hide_metadata = get_option( 'hide_metadata' );
+    if (is_single()||is_page())
+    {
+        if ( $hide_metadata == "" )  
+        { 
+            if(get_post_meta($post->ID,'meta_keywords',true) != '')
+            {
+                echo '<meta name="keywords" content="'.get_post_meta($post->ID,'meta_keywords',true).'">';
+            }
+            if(get_post_meta($post->ID,'meta_description',true) != '')
+            {
+                echo '<meta name="description" content="'.get_post_meta($post->ID,'meta_description',true).'">';
+            }
+        }
+    }
+}
+
+//Function to Add disclaimer text after post content
+add_action( 'wp_footer', 'display_disclaimer_summary' );
+function display_disclaimer_summary($content) 
+{
+    //global $post;    
+    //$latest_cpt = get_posts("post_type=post&numberposts=1&order=DESC");
+    //$latest_post_id = $latest_cpt[0]->ID;
+    //echo $latest_post_id;
+    
+    /*if ( is_front_page() && is_home() )
+    {
+        $array_to = array('\'',"\\",'<script>','</script>','<p>');
+        $array_with = array('"','','','','<p class="disc">');
+        $get_disclaimer_summary =  str_replace($array_to, $array_with, get_option( 'disclaimer_summary' ));
+
+        echo '<script>';
+        echo "var get_disclaimer_summary = '$get_disclaimer_summary';";
+        echo 'jQuery( ".articles" ).';
+        echo "append(get_disclaimer_summary)";
+        echo '</script>'; 
+    }*/
+    if ( is_page() )
+    {
+        $array_to = array('\'',"\\",'<script>','</script>','<p>');
+        $array_with = array('"','','','','<p class="disc">');
+        $get_disclaimer_summary =  str_replace($array_to, $array_with, get_option( 'disclaimer_summary' ));
+
+        echo '<script>';
+        echo "var get_disclaimer_summary = '$get_disclaimer_summary';";
+        echo 'jQuery( ".articles" ).';
+        echo "append(get_disclaimer_summary)";
+        echo '</script>'; 
+    }
+    return $content;
+}
+
+//Function to display disclaimer article after individual post content
+add_filter('the_content', 'display_disclaimer_article_after_individual_post_content');
+function display_disclaimer_article_after_individual_post_content($content)
+{    
+    if (is_single())
+    {
+        $get_disclaimer_article =  '<hr>'.get_option( 'disclaimer_article' );
+        return $content.$get_disclaimer_article;
+    }
+    else
+        return $content;
+}
