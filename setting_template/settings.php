@@ -186,22 +186,28 @@
                                                             </tr>
                                                     </thead>';
 
-                                                foreach($json->articlelist as $dyc)
+                                                foreach($json->articlelistnewarray as $key=> $dyc)
                                                 { ?>
-                                                    <?php
-                                                        $pcategory = $dyc->category;
-                                                        $ptitle = $dyc->title;
-                                                        $pcatstartdate = $dyc->catstartdate;
-                                                        $pshortcode = $dyc->catshortcode;
-                                                    ?>
                                                     <tr>
                                                         <td>
                                                             <label class="custom-control custom-checkbox">
-                                                                <input type="checkbox" name="<?php echo $pcategory; ?>" class="child custom-control-input">
-                                                                <span class="custom-control-indicator"></span><?php echo $pcategory; ?>
+                                                                <input type="checkbox" name="<?php echo $key; ?>" class="child custom-control-input">
+                                                                <span class="custom-control-indicator"></span><?php echo $key; ?>
                                                             </label>
                                                         </td>
-                                                        <td><?php echo $ptitle; ?></td>
+                                                        <td> 
+                                                            <?php
+                                                                foreach($dyc as $dyc1)
+                                                                {
+                                                                    $ptitle = $dyc1->title;
+                                                                    $pcatstartdate = $dyc1->catstartdate;
+                                                                    $pshortcode = $dyc1->catshortcode;
+                                                                    ?>
+                                                                    <?php echo $ptitle; ?><br><br>
+                                                                    <?php 
+                                                                }
+                                                            ?>
+                                                        </td>
                                                         <td><?php echo $pcatstartdate; ?></td>
                                                         <td><?php echo $pshortcode; ?></td>
                                                     </tr>
@@ -226,18 +232,16 @@
                                                 </thead>';
 
                                             foreach($json->articlelistnewarray as $key=> $dyc)
-                                            {
-                                                //$pcategory = $dyc1->category;
-                                                ?>
-                                                    <tr>
-                                                        <td>
-                                                            <label class="custom-control custom-checkbox">
-                                                                <input type="checkbox" name="<?php echo $pcategory; ?>" class="child custom-control-input">
-                                                                <span class="custom-control-indicator"></span><?php echo $key; ?>
-                                                            </label>
-                                                        </td>
-                                                        <td> 
-                                                            <?php
+                                            { ?>
+                                                <tr>
+                                                    <td>
+                                                        <label class="custom-control custom-checkbox">
+                                                            <input type="checkbox" name="<?php echo $key; ?>" class="child custom-control-input">
+                                                            <span class="custom-control-indicator"></span><?php echo $key; ?>
+                                                        </label>
+                                                    </td>
+                                                    <td> 
+                                                        <?php
                                                             foreach($dyc as $dyc1)
                                                             {
                                                                 $ptitle = $dyc1->title;
@@ -246,16 +250,16 @@
                                                                 ?>
                                                                 <?php echo $ptitle; ?><br><br>
                                                                 <?php 
-                                                            }?>
-                                                        </td>
-                                                        <td><?php echo $pcatstartdate; ?></td>
-                                                        <td><?php echo $pshortcode; ?></td>
-                                                    </tr>
-                                                <?php
-                                                }
-                                            }   
-                                            //echo '<pre>';  print_r($json->articlelistnewarray); die;
-                                        
+                                                            }
+                                                        ?>
+                                                    </td>
+                                                    <td><?php echo $pcatstartdate; ?></td>
+                                                    <td><?php echo $pshortcode; ?></td>
+                                                </tr>
+                                            <?php
+                                            }
+                                        }   
+                                        //echo '<pre>';  print_r($json->articlelistnewarray); die;                                       
                                     }
                                     else if ( $json->message == 'Free API Key Articles' )
                                     {
@@ -272,21 +276,27 @@
                                                 </tr>
                                             </thead>';
                                         $json = $class->return_result();
-                                        foreach($json->articlelist as $dyc)
+                                        foreach($json->articlelistnewarray as $key=> $dyc)
                                         { ?>
-                                            <?php
-                                                $pcategory = $dyc->category;
-                                                $ptitle = $dyc->title;
-                                                $pshortcode = $dyc->catshortcode;
-                                            ?>
                                             <tr>
                                                 <td>
                                                     <label class="custom-control custom-checkbox">
-                                                        <input type="checkbox" name="<?php echo $pcategory; ?>" class="child custom-control-input">
-                                                        <span class="custom-control-indicator"></span><?php echo $pcategory; ?>
+                                                        <input type="checkbox" name="<?php echo $key; ?>" class="child custom-control-input">
+                                                        <span class="custom-control-indicator"></span><?php echo $key; ?>
                                                     </label>
                                                 </td>
-                                                <td><?php echo $ptitle; ?></td>
+                                                <td> 
+                                                    <?php
+                                                        foreach($dyc as $dyc1)
+                                                        {
+                                                            $ptitle = $dyc1->title;
+                                                            $pshortcode = $dyc1->catshortcode;
+                                                            ?>
+                                                            <?php echo $ptitle; ?><br><br>
+                                                            <?php 
+                                                        }
+                                                    ?>
+                                                </td>
                                                 <td><?php echo $pshortcode; ?></td>
                                             </tr>
                                         <?php
@@ -339,16 +349,22 @@
                                             $class = new Post_Type_Dynamic_Post;
                                             $json = $class->return_result();
                                             //echo '<pre>';  print_r($json);die;
-                                            foreach($json->articlelist as $dyc)
+                                            foreach($json->articlelistnewarray as $key=> $dyc)
                                             { ?>
-                                                <?php
-                                                    $pcategory = $dyc->category;
-                                                    $ptitle = $dyc->title;
-                                                    $particleshortcode = $dyc->articleshortcode;
-                                                ?>
                                                 <tr>
-                                                    <td><?php echo $pcategory; ?></td>
-                                                    <td><?php echo $ptitle; ?></td>
+                                                    <td><?php echo $key; ?></td>
+                                                    <td> 
+                                                        <?php
+                                                            foreach($dyc as $dyc1)
+                                                            {
+                                                                $ptitle = $dyc1->title;
+                                                                $particleshortcode = $dyc1->articleshortcode;
+                                                                ?>
+                                                                <?php echo $ptitle; ?><br><br>
+                                                                <?php 
+                                                            }
+                                                        ?>
+                                                    </td>
                                                     <td><?php echo $particleshortcode; ?></td>
                                                 </tr>
                                             <?php

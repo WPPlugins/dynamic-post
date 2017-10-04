@@ -206,7 +206,7 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
         public function add_menu()
         {            
             add_menu_page(__('Dynamic Post'), 'Dynamic Post', 'manage_options', 'dynamic_post', array(&$this, 'plugin_settings_page'),'dashicons-album');
-            //add_submenu_page('dynamic_post', array(&$this, 'plugin_settings_page'), 'Meta Keywords', 'Whatever You Want', 'manage_options', 'dynamic_post' );
+            //add_submenu_page('dynamic_post', __('Dynamic Post Submenu'), 'Dynamic Post Submenu', 'manage_options', 'dynamic_post_submenu', array(&$this, 'plugin_submenu_page'), 'dashicons-album' );
         } 
         //END public function add_menu()
 
@@ -221,7 +221,16 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
         	}
             //Render the settings template
             include(sprintf("%s/setting_template/settings.php", dirname(__FILE__)));	
-        }        
+        }
+        /*public function plugin_submenu_page()
+        {           
+            if(!current_user_can('manage_options'))
+            {
+                wp_die( __( 'Sorry, you are not allowed to manage options for this site.' ) );
+            }
+            //Render the settings template
+            include(sprintf("%s/submenu_template/submenu_options.php", dirname(__FILE__)));    
+        }*/       
         // END public function plugin_settings_page()
 
     } 
