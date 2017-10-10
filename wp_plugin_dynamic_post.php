@@ -3,7 +3,7 @@
 Plugin Name: Dynamic Post
 Plugin URI: https://www.service2client.com/dynamicpost
 Description: Migrate all your articles data and display the articles on your webpages/blog.
-Version: 1.1
+Version: 1.2
 Author: Service2Client
 Author URI: https://www.service2client.com
 License: GPL2
@@ -158,34 +158,25 @@ function meta_keywords_and_desc()
 add_action( 'wp_footer', 'display_disclaimer_summary' );
 function display_disclaimer_summary($content)
 {
-    //global $post;
-    //$latest_cpt = get_posts("post_type=post&numberposts=1&order=DESC");
-    //$latest_post_id = $latest_cpt[0]->ID;
-    //echo $latest_post_id;
+    global $post;
 
-    /*if ( is_front_page() && is_home() )
-    {
-        $array_to = array('\'',"\\",'<script>','</script>','<p>');
-        $array_with = array('"','','','','<p class="disc">');
-        $get_disclaimer_summary =  str_replace($array_to, $array_with, get_option( 'disclaimer_summary' ));
-
-        echo '<script>';
-        echo "var get_disclaimer_summary = '$get_disclaimer_summary';";
-        echo 'jQuery( ".articles" ).';
-        echo "append(get_disclaimer_summary)";
-        echo '</script>';
-    }*/
     if ( is_page() )
     {
-        $array_to = array('\'',"\\",'<script>','</script>','<p>');
-        $array_with = array('"','','','','<p class="disc">');
-        $get_disclaimer_summary =  str_replace($array_to, $array_with, get_option( 'disclaimer_summary' ));
+        if( isset($post->post_content) )
+        {
+            if( has_shortcode( $post->post_content, 'dynamic-post') || has_shortcode( $post->post_content, 'dynamic-posts') )
+            {
+                $array_to = array('\'',"\\",'<script>','</script>','<p>');
+                $array_with = array('"','','','','<p class="disc">');
+                $get_disclaimer_summary =  str_replace($array_to, $array_with, get_option( 'disclaimer_summary' ));
 
-        echo '<script>';
-        echo "var get_disclaimer_summary = '$get_disclaimer_summary';";
-        echo 'jQuery( ".articles" ).';
-        echo "append(get_disclaimer_summary)";
-        echo '</script>';
+                echo '<script>';
+                echo "var get_disclaimer_summary = '$get_disclaimer_summary';";
+                echo 'jQuery( ".articles" ).';
+                echo "append(get_disclaimer_summary)";
+                echo '</script>';
+            }
+        }
     }
     return $content;
 }
@@ -194,11 +185,28 @@ function display_disclaimer_summary($content)
 add_filter('the_content', 'display_disclaimer_article_after_individual_post_content');
 function display_disclaimer_article_after_individual_post_content($content)
 {
-    if (is_single())
+    if ( is_single() )
     {
-        $get_disclaimer_article =  '<hr>'.get_option( 'disclaimer_article' );
-        return $content.$get_disclaimer_article;
+        //global $post;
+        $class = new Post_Type_Dynamic_Post;
+        $json = $class->return_result();
+        $category = get_the_category();
+        $get_curr_cat = $category[0]->cat_name;
+        $display_disclaimer_article='';
+
+        foreach($json->articlelist as $dyc)
+        {
+            $get_api_cat = $dyc->category;
+            if($get_curr_cat == $get_api_cat)
+            {
+                $get_disclaimer_article =  '<hr>'.get_option( 'disclaimer_article' );
+                $display_disclaimer_article = $get_disclaimer_article;
+                break;
+            }
+        }
+        return $content.$display_disclaimer_article;
     }
     else
         return $content;
 }
+

@@ -205,8 +205,8 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
 		
         public function add_menu()
         {            
-            add_menu_page(__('Dynamic Post'), 'Dynamic Post', 'manage_options', 'dynamic_post', array(&$this, 'plugin_settings_page'),'dashicons-album');
-            //add_submenu_page('dynamic_post', __('Dynamic Post Submenu'), 'Dynamic Post Submenu', 'manage_options', 'dynamic_post_submenu', array(&$this, 'plugin_submenu_page'), 'dashicons-album' );
+            add_menu_page(__('Dynamic Post'), 'Dynamic Post', 'manage_options', 'dynamic_post', array(&$this, 'plugin_settings_page'),'dashicons-visibility');
+            //add_submenu_page('dynamic_post', __('Dynamic Post Submenu'), 'Dynamic Post Submenu', 'manage_options', 'dynamic_post_submenu', array(&$this, 'plugin_submenu_page'), 'dashicons-visibility' );
         } 
         //END public function add_menu()
 

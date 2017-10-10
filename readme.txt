@@ -1,18 +1,18 @@
 ﻿=== Dynamic Post ===
 
-Contributors: service2client,cpa2client
+Contributors: cpa2client
 Donate link: https://www.service2client.com/dynamic-post-donation
 Tags: articles,financial content,seo content,free content,blog content,auto post plugin,dynamic content,articles for my blog,finacial news,financial articles,business articles
 Requires at least: 3.0
 Tested up to: 4.8.2
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later, Contact sales@service2client.com for duel licensing options.
 
 Dynamic Post will automatically publish free articles to your blog once a month. 
 
 == Description ==
 
-Dynamic Post Plugin went live 09/21/17 at 12 Noon, this plugin has been professionally developed and thoroughly tested. 
+Dynamic Post Plugin went live 09/21/17. 
 
 Get the Glue You Need to Boost Your WordPress Blog! From the creators of Dynamic Content! 
 
@@ -116,7 +116,17 @@ If you want to display articles for a specific date, copy the archive shortocode
 = 1.0 =
 *Release Date - 21 September 2017*
 
+= 1.1 =
+*This version fixes a problem with Full API Key.*  
+
+= 1.2 =
+*This version fixes a disclaimer related issues being on the wrong posts.*  
+
 == Upgrade Notice ==
 
 = 1.1 =
-This version fixes a security related bug.  Upgrade immediately.
+This version fixes a problem with Full API Key.  Upgrade immediately.
+
+= 1.2 =
+This version fixes a disclaimer related issues being on the wrong posts.  Upgrade immediately.
+
