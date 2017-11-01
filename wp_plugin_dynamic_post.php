@@ -2,8 +2,8 @@
 /*
 Plugin Name: Dynamic Post
 Plugin URI: https://www.service2client.com/dynamicpost
-Description: Migrate all your articles data and display the articles on your webpages/blog.
-Version: 1.2
+Description: Auto post Service2Clients Dynamic Content articles to your blog on a monthly basis.
+Version: 1.3
 Author: Service2Client
 Author URI: https://www.service2client.com
 License: GPL2
@@ -153,6 +153,10 @@ function meta_keywords_and_desc()
         }
     }
 }
+function wpse8170_get_posts_count() {
+    global $wp_query;
+    return $wp_query->post_count;
+}
 
 //Function to Add disclaimer text after post content
 add_action( 'wp_footer', 'display_disclaimer_summary' );
@@ -170,11 +174,15 @@ function display_disclaimer_summary($content)
                 $array_with = array('"','','','','<p class="disc">');
                 $get_disclaimer_summary =  str_replace($array_to, $array_with, get_option( 'disclaimer_summary' ));
 
-                echo '<script>';
-                echo "var get_disclaimer_summary = '$get_disclaimer_summary';";
-                echo 'jQuery( ".articles" ).';
-                echo "append(get_disclaimer_summary)";
-                echo '</script>';
+                if (have_posts()) :
+
+                    echo '<script>';
+                    echo "var get_disclaimer_summary = '$get_disclaimer_summary';";
+                    echo 'jQuery( ".articles" ).';
+                    echo "append(get_disclaimer_summary)";
+                    echo '</script>';
+
+                endif;
             }
         }
     }
@@ -210,3 +218,30 @@ function display_disclaimer_article_after_individual_post_content($content)
         return $content;
 }
 
+// Hook my above function to the pre_get_posts action
+add_filter( 'pre_get_posts', 'my_modify_main_query' );
+// My function to modify the main query object
+function my_modify_main_query( $query )
+{
+    $current_month = date('n');
+    $class = new Post_Type_Dynamic_Post;
+    $json = $class->return_result();
+
+    if ( is_home() )
+    {
+        if($json->message == 'Free API Key Articles')
+        {
+            // Run only on the homepage
+            // Set up your argument array for WP_Query:
+            $query->set('post_type', 'post');
+            $query->set('order', 'DESC');
+            $query->set('date_query', array(
+                                                array(
+                                                        'monthnum' => $current_month,
+                                                     )
+                                            )
+                        );
+        }
+    }
+    return $query;
+}

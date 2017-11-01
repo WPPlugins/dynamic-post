@@ -5,7 +5,7 @@ Donate link: https://www.service2client.com/dynamic-post-donation
 Tags: articles,financial content,seo content,free content,blog content,auto post plugin,dynamic content,articles for my blog,finacial news,financial articles,business articles
 Requires at least: 3.0
 Tested up to: 4.8.2
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later, Contact sales@service2client.com for duel licensing options.
 
 Dynamic Post will automatically publish free articles to your blog once a month. 
@@ -16,22 +16,22 @@ Dynamic Post Plugin went live 09/21/17.
 
 Get the Glue You Need to Boost Your WordPress Blog! From the creators of Dynamic Content! 
 
-When you share powerful, helpful content with your customers, you build trust and start to form a relationship beyond that of my money changing hands. You are giving them tools to help them grow and prosper, which is what a fruitful, productive business partnership is all about. What’s more, when they are looking to you for Thought Leadership vis a vis Dynamic Content, they’re likely to be more open about other products and services you might offer them. With this kind of stickiness, it’s a win-win for everyone.
+When you share powerful, helpful content with your customers, you build trust and start to form a relationship beyond that of money changing hands. You are giving them tools to help them grow and prosper, which is what a fruitful, productive business partnership is all about. What’s more, when they are looking to you for Thought Leadership vis a vis Dynamic Content, they’re likely to be more open about other products and services you might offer them. With this kind of stickiness, it’s a win-win for everyone.
 
 Functions:
 
 * Dynamic Post plugin gives you full control of the articles and they stay on your webpages/blog as long as you are a paying client.
 * Dynamic Post plugin is an excellent choice for SEO and Marketing.
 
-What you get with Full Version of Plug-in:
+What you get with Full Version of Plugin:
 
 * Our Dynamic Content articles will auto post to your WordPress blog once a month
 * Free Version is totally free
-* Archives starting from when you purchase Full version
+* Archives starting from when you purchase Full Version
 * Shortcodes by Category & Shortcodes Archives
 * Article Images
 * Auto Meta Data
-* SEO content comes per-optimized
+* SEO content comes pre-optimized
 * Custom CSS to style the look and design
 * Shortcode allow you to place the articles anywhere on your site that you like
 * Purchase the Full API Key [Here](https://shop.service2client.com/subscribe-now/all/dynamic-content/wordpress-content-seo-plugin-m.html)
@@ -47,7 +47,7 @@ Engage with these categories:
 * Congress at Work 
 * Request a new article topic for future consideration [Here](mailto:sales@service2client.com)
 * Order custom written articles [Here](https://shop.service2client.com/subscribe-now/all/dynamic-content/dc-trust-writer.html)
-* Search & Order articles one at a time & add to your blog manually [Here](https://dynamicontent.net/) 
+* Search & Order articles one at a time and add to your blog manually [Here](https://dynamicontent.net/) 
 
 PS: Keys are free or paid/full. You'll need a [Service2client.com Full API Key](https://shop.service2client.com/subscribe-now/all/dynamic-content/wordpress-content-seo-plugin-m.html) to get all the features.  
 
@@ -64,43 +64,43 @@ Tags: auto post plugin, articles, content, financial content, seo content, free 
 
 = Does this plugin work with newest WP version and also older versions? =
 
-Yes, this plugin works really fine with WordPress 3.3 onwards!
+Yes, this plugin works with WordPress 3.3 onwards!
 
 = What is API Pull Date? =
 
 Dynamic Post plugin will auto pull your selected article categories every month on the 2nd of that month at 2 AM your time.
 
-= How to use the API Key? =
+= How to use the API Key =
 
 Plugin Dashboard displays both the API Keys. Copy it from there and enter your Free/Full API Key in the API Key field and click "Save Changes", wait while new setting load.
 
-= How to use Custom CSS? =
+= How to use Custom CSS =
 
-If you want to add your custom CSS you can write in the custom CSS field and then click on "Save Changes", wait while new setting load.
+If you want to add your custom CSS you can write in the custom CSS field, click on "Save Changes", and wait while the new setting loads.
 
 = What is Free Key? =
 
-The Free Key will only display current months articles. If you want to accumulate articles over time and have images for a more expansive user experience and/or for SEO purposes, please upgrade to Full Version.
+The Free Key will only display the current months articles. If you want to accumulate articles over time and have images for a more expansive user experience and/or for SEO purposes, upgrade to the Full Version.
 
-= How to display single category articles in frontend? =
+= How to display single category articles in frontend =
 
-If you want to display the articles of a particular category on the website, select the category from the list by clicking on the checkbox and then click on Display Articles in Frontend button. This will add your Dynamic Post articles to your blog and Save your choices for next month’s auto pull.
+If you want to display the articles of a particular category on the website, select the category from the list by clicking on the checkbox and then click on Display Articles in Frontend button. This will add your Dynamic Post articles to your blog and save your choices for next month’s auto pull.
 
-= How to retrieve all category articles? =
+= How to retrieve all category articles =
 
-If you want to retrieve the articles of all categories, select all categories from the list by clicking on the checkbox and then click on Display Articles in Frontend button to make the changes. This all add the Dynamic Post articles to your blog. This will add all Dynamic Post articles to your blog and Save your choice for next month’s auto pull.
+If you want to retrieve the articles of all categories, select all categories from the list by clicking on the checkbox and then click on Display Articles in Frontend button to make the changes. This will add all Dynamic Post articles to your blog and saves your choices for next month’s auto pull.
 
-= How to remove & reload the articles? =
+= How to remove and reload the articles =
 
 If you don't want a particular article to display in your blog, you will need to go into Posts and move it to the Trash.
 
-= How to use Category Shortcode? =
+= How to use Category Shortcode =
 
 If you want to display articles in a post/page, copy the category shortcode ( eg. [dynamic-post cat="your_category_name"] ) and paste it in a post/page and save the changes.
 
-= How to use Archive Shortcode? =
+= How to use Archive Shortcode =
 
-If you want to display articles for a specific date, copy the archive shortocode ( eg. [dynamic-posts cat="your_category_name" month="month_name" year="year"] ) and paste it in a post/page you want to display and save the changes.
+If you want to display articles for a specific date, copy the archive shortcode ( eg. [dynamic-posts cat="your_category_name" month="month_name" year="year"] ) and paste it in a post/page you want to display and save the changes.
 
 
 == Screenshots ==
@@ -122,6 +122,9 @@ If you want to display articles for a specific date, copy the archive shortocode
 = 1.2 =
 *This version fixes a disclaimer related issues being on the wrong posts.*  
 
+= 1.3 =
+*This version fixes a monthly auto retrieval of articles free version.* 
+
 == Upgrade Notice ==
 
 = 1.1 =
@@ -130,3 +133,5 @@ This version fixes a problem with Full API Key.  Upgrade immediately.
 = 1.2 =
 This version fixes a disclaimer related issues being on the wrong posts.  Upgrade immediately.
 
+= 1.3 =
+This version fixes a monthly auto retrieval of articles in the Free Version.  Upgrade immediately.

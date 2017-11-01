@@ -151,6 +151,7 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 								update_post_meta( $post_id, 'post_start_date', $pstartdate );
 								update_post_meta( $post_id, 'category_shortcode', $pcategoryshortcode );
 								update_post_meta( $post_id, 'category_slug', $pcategoryslug );
+								update_post_meta( $post_id, 'featured_img', $pimgpath );
             				}
 							else
 							{
@@ -165,6 +166,7 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 												'post_start_date'   =>    $pstartdate,
 												'category_shortcode'=>    $pcategoryshortcode,
 												'category_slug'		=>    $pcategoryslug,
+												'featured_img'		=>    $pimgpath,
 												'post_status'       =>    'publish',
 												'post_type'         =>    self::POST_TYPE,
 											);
@@ -176,6 +178,7 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 								add_post_meta($post_id, 'post_start_date', $pstartdate);
 								add_post_meta($post_id, 'category_shortcode', $pcategoryshortcode);
 								add_post_meta($post_id, 'category_slug', $pcategoryslug);
+								add_post_meta($post_id, 'featured_img', $pimgpath);
            						$this->generate_featured_image_by_url($pimgpath,$post_id);
                  			}
             			
@@ -198,6 +201,7 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 							update_post_meta( $post_id, 'post_start_date', $pstartdate );
 							update_post_meta( $post_id, 'category_shortcode', $pcategoryshortcode );
 							update_post_meta( $post_id, 'category_slug', $pcategoryslug );
+							update_post_meta( $post_id, 'featured_img', $pimgpath );
             			}
 						else
 						{
@@ -212,6 +216,7 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 											'post_start_date'   =>    $pstartdate,
 											'category_shortcode'=>    $pcategoryshortcode,
 											'category_slug'		=>    $pcategoryslug,
+											'featured_img'		=>    $pimgpath,
 											'post_status'       =>    'publish',
 											'post_type'         =>    self::POST_TYPE,
 							 			);
@@ -223,6 +228,7 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 							add_post_meta($post_id, 'post_start_date', $pstartdate);
 							add_post_meta($post_id, 'category_shortcode', $pcategoryshortcode);
 							add_post_meta($post_id, 'category_slug', $pcategoryslug);
+							add_post_meta($post_id, 'featured_img', $pimgpath );
 						    $this->generate_featured_image_by_url($pimgpath,$post_id);
                  		}
             		}

@@ -286,6 +286,7 @@ function create_dynamic_post_shortcode($atts)
             $excerpt_length = apply_filters( 'excerpt_length', 55 );
             $text = wp_trim_words( $text, $excerpt_length );
             $read_full_article = '<p class="link-more"><a href="'.get_permalink( $post->ID ).'" class="more-link">Read Full Article</a><p>';
+            //$meta_img = get_post_meta( get_the_ID(), 'featured_img', TRUE );
 
             $output .= '<article id="post-'.$post->ID.'" class="post-'.$post->ID.'">
                                 <div class="entry-meta">
