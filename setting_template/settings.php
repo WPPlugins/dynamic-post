@@ -1,8 +1,8 @@
 <?php include_dynamic_post_scripts_for_backend(); ?>
-<div class="main-plugin-container">    
+<div class="main-plugin-container">
     <div class="wrap">
         <div class="dp-section">
-            
+
             <div class="row">
                 <div class="col-md-12">
                     <div class="dp-logo">
@@ -10,7 +10,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <!--home-content-top starts from here-->
             <div class="row">
                 <div class="col-md-12">
@@ -25,13 +25,13 @@
                             <div class="col-md-12">
                                 <h4>API Pull Date</h4>
                                 <p>Dynamic Post plugin will auto pull your selected article categories every month on the 2nd of that month at 2 AM your time.</p>
-                                
+
                                 <h4>API Key</h4>
                                 <p>Enter your <strong>Free/Full</strong> API Key and click "Save Changes", wait while new setting load.</p>
-                                
+
                                 <h4>Custom CSS</h4>
                                 <p>If you want to add your custom CSS you can write in the custom CSS field and then click on "Save Changes", wait while new setting load.</p>
-                                
+
                                 <h4>Free Key</h4>
                                 <p>The Free Key will only display current months articles. If you want to accumulate articles over time and have images for a more expansive user experience and/or for SEO purposes, please upgrade to Full Version.</p>
                             </div>
@@ -40,10 +40,10 @@
                             <div class="col-md-12">
                                 <h4>Display Single Category Articles in Frontend</h4>
                                 <p>If you want to display the articles of a particular category on the website, select the category from the list by clicking on the checkbox and then click on <kbd>Display Articles in Frontend</kbd> button. This will add your selectioned Dynamic Post articles to your blog and Save your choices for next months auto pull.</p>
-                                
+
                                 <h4>Retrive all Category Articles</h4>
                                 <p>If you want to retrive the articles of all categories, select all categories from the list by clicking on the checkbox and then click on <kbd>Display Articles in Frontend</kbd> button to make the changes. This all add the Dynamic Post articles to your blog. This will add all Dynamic Post articles to your blog and Save your choice for next months auto pull.</p>
-                                
+
                                 <h4>Removing &amp; Reloading Articles</h4>
                                 <p>If you don't want a particular article to display in your blog, you will need to go into Posts and move it to the Trash.</p>
                                 <div class="alert-message alert-message-info">
@@ -53,37 +53,37 @@
                                 <div class="alert-message alert-message-warning">
                                     <h5>Warning</h5>
                                     <p>Full Key clients do not delete past months articles from your blog as the Dynamic Post plugin will only retrieve the current months articles. If you delete past months articles from your blog the only way to get them back would be to request them from <a href="mailto:helpdesk@service2client.com">helpdesk@service2client.com</a> and manually copy and paste them back into your blog.</p>
-                                </div>                                                                
+                                </div>
                             </div>
                         </div>
                         <div class="tab-pane fade" id="how-to-use-shortcode">
                             <div class="col-md-12">
                                 <h4>Category Shortcode</h4>
                                 <p>If you want to display articles in a <strong>post/page</strong>, copy the category shortcode <kbd>( eg. [dynamic-post cat="your_category_name"] )</kbd> and paste it in a post/page and save the changes.</p>
-                                
+
                                 <h4>View All Shortcode</h4>
                                 <p><strong>[dynamic-post]</strong></p>
-                                
+
                                 <h4>Archive Shortcode</h4>
                                 <p>If you want to display articles for a specific date, copy the archive shortocode <kbd>( eg. [dynamic-posts cat="your_category_name" month="month_name" year="year"] )</kbd> and paste it in a post/page you want to display and save the changes.</p>
-                                
+
                                 <div class="alert-message alert-message-info">
                                     <h5>Important</h5>
                                     <p>Note that the Archive Shortcode will only work for the Full API Key.</p>
-                                </div>  
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <!--home-content-top ends here--> 
-            
+            <!--home-content-top ends here-->
+
             <hr>
-            
+
             <div class="row">
                 <?php
-                    $get_full_api_key_from_database = get_option('api_key');                            
-                    $class = new Post_Type_Dynamic_Post;                               
+                    $get_full_api_key_from_database = get_option('api_key');
+                    $class = new Post_Type_Dynamic_Post;
                     $json = $class->return_result();
 
                     if( $json->message == 'Valid Licensed API Key; Articles found' )
@@ -105,7 +105,7 @@
                             </div>
                         </div>
                     <?php
-                    }    
+                    }
                     else if( $json->message == 'Free API Key Articles' )
                     { ?>
                         <div class="col-md-12">
@@ -142,10 +142,10 @@
                             <?php @do_settings_fields('wp_plugin_dynamic_post-group'); ?>
                             <?php do_settings_sections('wp_plugin_dynamic_post'); ?>
                         </div>
-                        <div class="plugin-buttons"> 
+                        <div class="plugin-buttons">
                             <?php @submit_button(); ?>
                             <a href="https://shop.service2client.com/subscribe-now/all/dynamic-content/wordpress-content-seo-plugin-m.html" class="button button-warning" target="_blank"><i class="fa fa-refresh"></i> Upgrade to Full Version</a>
-                            <a href="http://dynamicontent.net/" class="button button-warning" target="_blank"><i class="fa fa-search"></i> Search Articles</a>
+                            <a href="https://dynamicontent.net/" class="button button-warning" target="_blank"><i class="fa fa-search"></i> Search Articles</a>
                             <a href="https://shop.service2client.com/subscribe-now/all/dynamic-content/dc-trust-writer.html" class="button button-warning" target="_blank"><i class="fa fa-shopping-cart"></i> Order Custom Content</a>
                         </div>
                     </div>
@@ -159,8 +159,8 @@
                         <div class="table-responsive">
                             <table class="table table-striped">
                                 <?php
-                                    $class = new Post_Type_Dynamic_Post;                               
-                                    $date = date("d");                               
+                                    $class = new Post_Type_Dynamic_Post;
+                                    $date = date("d");
                                     $time = new DateTime('now', new DateTimeZone('Asia/Kolkata'));
                                     $time_format = $time->format('h:i:s a m/d/Y');
                                     $get_12_hour_time = date('h:i A', strtotime($time_format));
@@ -195,7 +195,7 @@
                                                                 <span class="custom-control-indicator"></span><?php echo $key; ?>
                                                             </label>
                                                         </td>
-                                                        <td> 
+                                                        <td>
                                                             <?php
                                                                 foreach($dyc as $dyc1)
                                                                 {
@@ -204,7 +204,7 @@
                                                                     $pshortcode = $dyc1->catshortcode;
                                                                     ?>
                                                                     <?php echo $ptitle; ?><br><br>
-                                                                    <?php 
+                                                                    <?php
                                                                 }
                                                             ?>
                                                         </td>
@@ -240,7 +240,7 @@
                                                             <span class="custom-control-indicator"></span><?php echo $key; ?>
                                                         </label>
                                                     </td>
-                                                    <td> 
+                                                    <td>
                                                         <?php
                                                             foreach($dyc as $dyc1)
                                                             {
@@ -249,7 +249,7 @@
                                                                 $pshortcode = $dyc1->catshortcode;
                                                                 ?>
                                                                 <?php echo $ptitle; ?><br><br>
-                                                                <?php 
+                                                                <?php
                                                             }
                                                         ?>
                                                     </td>
@@ -258,8 +258,8 @@
                                                 </tr>
                                             <?php
                                             }
-                                        }   
-                                        //echo '<pre>';  print_r($json->articlelistnewarray); die;                                       
+                                        }
+                                        //echo '<pre>';  print_r($json->articlelistnewarray); die;
                                     }
                                     else if ( $json->message == 'Free API Key Articles' )
                                     {
@@ -285,7 +285,7 @@
                                                         <span class="custom-control-indicator"></span><?php echo $key; ?>
                                                     </label>
                                                 </td>
-                                                <td> 
+                                                <td>
                                                     <?php
                                                         foreach($dyc as $dyc1)
                                                         {
@@ -293,7 +293,7 @@
                                                             $pshortcode = $dyc1->catshortcode;
                                                             ?>
                                                             <?php echo $ptitle; ?><br><br>
-                                                            <?php 
+                                                            <?php
                                                         }
                                                     ?>
                                                 </td>
@@ -313,7 +313,7 @@
                                         </thead>
                                         <tr class="danger">
                                             <td colspan="3"><center>No articles found !</center></td>
-                                        </tr>  
+                                        </tr>
                                     <?php
                                     }
                                 ?>
@@ -327,7 +327,7 @@
                     </div>
                 </div>
                 <?php
-                    $class = new Post_Type_Dynamic_Post;                               
+                    $class = new Post_Type_Dynamic_Post;
                     $json = $class->return_result();
 
                     if( $json->message == 'Valid Licensed API Key; Articles found' )
@@ -339,10 +339,10 @@
                                 <div class="table-responsive">
                                     <table class="table table-striped">
                                         <thead>
-                                            <tr class="info">    
-                                                <th align="left">Categories</th>    
+                                            <tr class="info">
+                                                <th align="left">Categories</th>
                                                 <th align="left">Articles</th>
-                                                <th align="left">Shortcodes</th>    
+                                                <th align="left">Shortcodes</th>
                                             </tr>
                                         </thead>
                                         <?php
@@ -353,7 +353,7 @@
                                             { ?>
                                                 <tr>
                                                     <td><?php echo $key; ?></td>
-                                                    <td> 
+                                                    <td>
                                                         <?php
                                                             foreach($dyc as $dyc1)
                                                             {
@@ -361,7 +361,7 @@
                                                                 $particleshortcode = $dyc1->articleshortcode;
                                                                 ?>
                                                                 <?php echo $ptitle; ?><br><br>
-                                                                <?php 
+                                                                <?php
                                                             }
                                                         ?>
                                                     </td>
@@ -378,7 +378,7 @@
                     }
                 ?>
             </form>
-               
+
         </div><!-- DP Section div ends here -->
     </div><!-- div class="wrap" ends here -->
 </div>
@@ -409,9 +409,9 @@
 
 <script>
     jQuery(document).ready(function($)
-    {		    
+    {
         jQuery('#refreshButton').click(function()
-        {   
+        {
             var catname = [];
             $('.child').each(function(i,v)
             {
@@ -422,22 +422,22 @@
             {
                 var $this = $(this);
                 $this.button('loading');
-                
+
                 jQuery.ajax({
                                 type: 'POST',
                                 url: "<?php echo esc_url( home_url() ) ?>/wp-admin/admin-ajax.php",
-                                data : { 
+                                data : {
                                             data_catgname : catname,
                                             action : 'api_call',
-                                       },          
+                                       },
                                 success: function(data)
                                 {
                                     $('#refreshButton').show();
-                                    setTimeout(function() 
+                                    setTimeout(function()
                                     {
                                        $this.button('reset');
                                     });
-                                    $('#success-message').show();                                   
+                                    $('#success-message').show();
                                     $("#success-message").html("<i class='fa fa-check-circle fa-3'></i> Articles retrieved ! Please navigate to Posts->All Posts to view the articles.");
                                     $('input:checkbox').removeAttr('checked');
                                     $("#success-message").fadeTo(2000, 500).slideUp(500, function()
@@ -448,23 +448,23 @@
                                          //window.location.reload();
                                    // });
                                 }
-                            }); 
-            } 
+                            });
+            }
             else
             {
-                alert('Please select atleast one category to retrive articles !');  
+                alert('Please select atleast one category to retrive articles !');
                 return false;
             }
             //console.log(catname);
             //return false;
-            
+
         });
-        
+
     });
 
     jQuery(document).ready(function($)
-    {    
-        jQuery.ajax({             
+    {
+        jQuery.ajax({
                         type: 'POST',
                         url: "<?php echo esc_url( home_url() ) ?>/wp-admin/admin-ajax.php",
                         data : {
@@ -489,32 +489,32 @@
                                         $('div.settings_options_table tr:nth-child(5)').hide()
                                     }
                                 }
-                    }); 
+                    });
     });
 
-    jQuery(document).ready(function() 
+    jQuery(document).ready(function()
     {
-        jQuery("#parent").click(function() 
+        jQuery("#parent").click(function()
         {
             jQuery(".child").prop("checked", this.checked);
         });
         jQuery('.child').click(function()
         {
-            if (jQuery('.child:checked').length == jQuery('.child').length) 
+            if (jQuery('.child:checked').length == jQuery('.child').length)
             {
                 jQuery('#parent').prop('checked', true);
-            } 
-            else 
+            }
+            else
             {
                 jQuery('#parent').prop('checked', false);
             }
         });
     });
-    
-    
 
-    
-    jQuery("#terms_of_service").hover(function () 
+
+
+
+    jQuery("#terms_of_service").hover(function ()
     {
         jQuery('#terms_of_service_modal').modal(
         {
@@ -522,5 +522,5 @@
             backdrop: true
         })
     });
-    
+
 </script>
