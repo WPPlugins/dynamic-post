@@ -36,7 +36,6 @@ if(!class_exists('Post_Type_Dynamic_Post'))
     	/**
     	 * Create the post type
     	*/
-    	
 
 		/**
 		  * Insert the specified posts object.  
@@ -46,7 +45,10 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 		  * @since    1.0.0
 		*/
     	public function insert_dynamic_posts($post)
-		{       	
+		{   
+			$curdate = date('Y-m');
+			update_option( 'current_mon', $curdate );
+
      		$dyc_data = $this->return_result();	
 			//echo '<pre>';
 			$checkFilter = [];
@@ -54,17 +56,21 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 			$data=[];
 			foreach($dyc_data->articlelist as $k => $value)
 			{
+				$cats_get = array();
 				$checkFilter[] = $valu;		
 				foreach($post['data_catgname'] as $valu)
 				{
+					$cats_get[] = $post['data_catgname'];
 					$array_to=array(' ',"\\",'\'');
 					$array_with=array('','','');
 					if(strtolower(str_replace($array_to,$array_with,$value->category)) == strtolower(str_replace($array_to,$array_with,$valu)))
 					{	
 						$data[] = $value;
 					}
-				} 
+					$save_cats = array_unique($cats_get);
+				}
 				$i++;	
+				update_option( 'saved_cats', $save_cats );
 			}
 			//print_r($data);
 			//die;
@@ -87,9 +93,8 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 			$category_shortcode = 'catshortcode';
 			$category_slug = 'catslug';
 			$img_url = 'article_image_url';
-			$meta_keywords = 'meta_keywords';			
-			$meta_description = 'meta_description';			
-			
+			$meta_keywords = 'meta_keywords';
+			$meta_description = 'meta_description';
 			//print_r($dyc_data);
 			//die;
 			if ( get_option( $option_name ) !== false ) 
@@ -116,7 +121,6 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 				$autoload1 = 'no';
 				add_option( $option_name1, $new_value1, $deprecated1, $autoload1 );
 			}
-        	
 			if($dyc_data->message !== 'Invalid API Key / API Key not found')
 			{
         		foreach($dyc_data->articlelist as $dyc)
@@ -131,10 +135,8 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 					$pimgpath = $dyc->{$img_url};
 					$pmetakeywords = $dyc->meta_keywords;
 					$pmetadescription = $dyc->meta_description;
-            		
 					if(is_array($checkFilter))
 					{
-            			
 							global $user_ID, $wpdb;
 							$new_date = date('Y-m-d H:i:s', strtotime($pdate));							
 							$query = $wpdb->prepare('SELECT ID FROM ' . $wpdb->posts . ' WHERE post_title = %s AND post_type = \''.self::POST_TYPE.'\'', $ptitle);
@@ -151,7 +153,9 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 								update_post_meta( $post_id, 'post_start_date', $pstartdate );
 								update_post_meta( $post_id, 'category_shortcode', $pcategoryshortcode );
 								update_post_meta( $post_id, 'category_slug', $pcategoryslug );
-								update_post_meta( $post_id, 'featured_img', $pimgpath );
+								update_post_meta( $post_id, '_thumbnail_ext_url', $pimgpath );
+								update_post_meta( $post_id, '_thumbnail_id', 'by_url' );
+								update_post_meta( $post_id, 'current_mon', $curdate );
             				}
 							else
 							{
@@ -165,11 +169,12 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 												'meta_description'  =>    $pmetadescription,
 												'post_start_date'   =>    $pstartdate,
 												'category_shortcode'=>    $pcategoryshortcode,
-												'category_slug'		=>    $pcategoryslug,
-												'featured_img'		=>    $pimgpath,
+												'post_category' => array($pcategory),
 												'post_status'       =>    'publish',
 												'post_type'         =>    self::POST_TYPE,
 											);
+								// 'featured_img'		=>    $pimgpath, removed
+								//in place of post_category line this was used--> 'category_slug'		=>    $pcategoryslug,
             					$post_id = wp_insert_post( $args );
             					$this->set_custom_post_term($post_id, $pcategory,self::POST_TAXONOMY);
             					add_post_meta($post_id, 'times', '1');
@@ -178,10 +183,11 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 								add_post_meta($post_id, 'post_start_date', $pstartdate);
 								add_post_meta($post_id, 'category_shortcode', $pcategoryshortcode);
 								add_post_meta($post_id, 'category_slug', $pcategoryslug);
-								add_post_meta($post_id, 'featured_img', $pimgpath);
-           						$this->generate_featured_image_by_url($pimgpath,$post_id);
+								add_post_meta($post_id, '_thumbnail_ext_url', $pimgpath );
+								add_post_meta($post_id, '_thumbnail_id', 'by_url' );
+								add_post_meta($post_id, 'current_mon', $curdate);
+           						//$this->generate_featured_image_by_url($pimgpath,$post_id);
                  			}
-            			
 					}
 					else
 					{
@@ -201,7 +207,9 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 							update_post_meta( $post_id, 'post_start_date', $pstartdate );
 							update_post_meta( $post_id, 'category_shortcode', $pcategoryshortcode );
 							update_post_meta( $post_id, 'category_slug', $pcategoryslug );
-							update_post_meta( $post_id, 'featured_img', $pimgpath );
+							update_post_meta( $post_id, '_thumbnail_ext_url', $pimgpath );
+							update_post_meta( $post_id, '_thumbnail_id', 'by_url' );
+							update_post_meta( $post_id, 'current_mon', $curdate );
             			}
 						else
 						{
@@ -215,11 +223,12 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 											'meta_description'  =>    $pmetadescription,
 											'post_start_date'   =>    $pstartdate,
 											'category_shortcode'=>    $pcategoryshortcode,
-											'category_slug'		=>    $pcategoryslug,
-											'featured_img'		=>    $pimgpath,
+											'post_category' => array($pcategory),
 											'post_status'       =>    'publish',
 											'post_type'         =>    self::POST_TYPE,
 							 			);
+							// 'featured_img'		=>    $pimgpath, removed
+							//in place of post_category line this was used--> 'category_slug'		=>    $pcategoryslug,
 							$post_id = wp_insert_post( $args );
 							$this->set_custom_post_term($post_id, $pcategory,self::POST_TAXONOMY);
 							add_post_meta($post_id, 'times', '1');
@@ -228,14 +237,15 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 							add_post_meta($post_id, 'post_start_date', $pstartdate);
 							add_post_meta($post_id, 'category_shortcode', $pcategoryshortcode);
 							add_post_meta($post_id, 'category_slug', $pcategoryslug);
-							add_post_meta($post_id, 'featured_img', $pimgpath );
-						    $this->generate_featured_image_by_url($pimgpath,$post_id);
+							add_post_meta($post_id, '_thumbnail_ext_url', $pimgpath );
+							add_post_meta($post_id, '_thumbnail_id', 'by_url' );
+							add_post_meta($post_id, 'current_mon', $curdate);
+						    //$this->generate_featured_image_by_url($pimgpath,$post_id);
                  		}
             		}
             	}
          	}
     	}
-
 		/**
 		 * Call api to get results.  
 		 * @param    All DCY post to which we're adding the post.
@@ -256,7 +266,9 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 			$json = curl_exec($ch);
 			$data = json_decode($json);
 			$i=0;
-			//echo'<pre>';
+			/*echo'<pre>';
+			print_r($data);
+			echo '</pre>';*/
 			$dp = [];
 			foreach($data->articlelist as $k =>$val)
 			{
@@ -273,23 +285,9 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 					}
 				}
 			}
-			
-			//echo "<pre>";
-			// print_r($data->->articlelist[0]->category); die;
-			// foreach ($data->articlelist as $key => $value) 
-			// {
-			// 	// print_r($value);die;
-			// 	// print_r(strtolower(str_replace(' ','_',$value->category))); die;
-			// 	$dp[$value->category][]=$value;
-
-			// }
 			$data->articlelistnewarray = $dp;
-			// echo'<pre>'; print_r($dp); die;
-
 			return $data;
-			//echo $data;
     	}
-   
 		/**
 		 * Appends the specified taxonomy term to the incoming post object. If 
 		 * the term doesn't already exist in the database, it will be created.
@@ -311,7 +309,6 @@ if(!class_exists('Post_Type_Dynamic_Post'))
     		//Then we can set the taxonomy
     		wp_set_post_terms( $post, $term, $taxonomy, true );
 		}
-
 		/**
 		 * Generate fetured image by url 
 		 * the term doesn't already exist in the database, it will be created.
@@ -321,7 +318,7 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 		 * @since    1.0.0
 		 * @param    Dev Rakesh
 		*/ 
-		private function generate_featured_image_by_url( $image_url, $post_id  )
+		/*private function generate_featured_image_by_url( $image_url, $post_id  )
 		{
 			$upload_dir = wp_upload_dir();
 			$image_data = file_get_contents($image_url);
@@ -341,14 +338,14 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 								'post_mime_type' => $wp_filetype['type'],
 								'post_title' => sanitize_file_name($filename),
 								'post_content' => '',
-								'post_status' => 'inherit'
+								'post_status' => 'publish'
 							);
 			$attach_id = wp_insert_attachment( $attachment, $file, $post_id );
 			require_once(ABSPATH . 'wp-admin/includes/image.php');
 			$attach_data = wp_generate_attachment_metadata( $attach_id, $file );
 			$res1= wp_update_attachment_metadata( $attach_id, $attach_data );
 			$res2= set_post_thumbnail( $post_id, $attach_id );
-		}
+		}*/
         public function api_call()
 		{
             $this->insert_dynamic_posts($_POST);   
@@ -375,7 +372,255 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 			echo $keytype;  
 			wp_die();
         }
+        public function get_api_type()
+		{       
+			$dyc_data = $this->return_result();
+			$key = trim($dyc_data->message);
+
+			if( $dyc_data->error == 1)
+			{
+				$keytype= "Invalid API Key / API Key not found"; 
+			}
+			else if($key == 'Valid Licensed API Key; Articles found' )
+			{
+				$keytype = 'Full API Key';  
+			}
+			else if($key == 'Free API Key Articles' )
+			{
+				$keytype = 'Free API Key';  
+			}
+			return $keytype;  
+        }
+
     } 
 	// END class Post_Type_Template
 } 
 // END if(!class_exists('Post_Type_Template'))
+//wordprax codes
+function wordprax_admin_head_data() {
+	$class = new Post_Type_Dynamic_Post;
+	$api_value = $class->get_api_type();
+
+	$auto_up = get_option('auto_up');
+	if($auto_up == ''){
+		if(date('d') > '1'){
+			if($api_value == 'Free API Key')
+			{
+				global $wpdb;
+				$saved_date = get_option('current_mon'); 
+				$saved_cats = get_option('saved_cats');
+				$curdate = date('Y-m');
+				if($saved_date != $curdate)
+				{
+					update_option( 'current_mon', $curdate );
+					if($_GET['page'] != 'dynamic_post')
+					{
+						wp_enqueue_style('bootstrap', PLUGIN_PATH_DP . 'assets/css/bootstrap.css');
+						wp_enqueue_script('bootstrap', PLUGIN_PATH_DP . 'assets/js/bootstrap.js');
+					}
+					$wpdb->query("DELETE wp FROM wp_posts wp LEFT JOIN wp_postmeta pm ON pm.post_id = wp.ID WHERE pm.meta_key = 'current_mon' AND pm.meta_value != $curdate;");
+			        foreach($saved_cats[0] as $key)
+			            { 
+			            	?>
+			                <label style="display:none;" class="custom-control custom-checkbox">
+			                    <input type="checkbox" name="<?php echo $key; ?>" class="catsall custom-control-input">
+			                    <span class="custom-control-indicator"></span><?php echo $key; ?>
+			                </label>
+			                <?php
+			            }
+
+					?>
+					  <div class="modal fade" id="myModal" role="dialog">
+					    <div class="modal-dialog">
+					      <div class="modal-content">
+					        <div class="modal-header">
+					          <h4 style="color:green" class="modal-title"><img src="<?php echo plugins_url( 'assets/dp-logo.png', dirname(__FILE__) );?> "></h4>
+					        </div>
+					        <div class="modal-body">
+					          <p style="color:green">Hi admin, Please wait a moment while we update the posts. The Page will reload on update complete.</p>
+					        </div>
+					      </div>
+					    </div>
+					  </div>
+					  <script type="text/javascript">
+					  	jQuery(document).ready(function(){
+					  		jQuery('.mybtn').click();
+
+							var catname = [];
+				            jQuery('.catsall').each(function(i,v)
+				            {
+				                catname.push(v.name);
+				            });
+					  		jQuery.ajax({
+			                    type: 'POST',
+			                    url: "<?php echo esc_url( home_url() ) ?>/wp-admin/admin-ajax.php",
+			                    data : {
+			                    			data_catgname : catname,
+			                                action : 'api_call',
+			                           },
+			                    success: function(data)
+			                    {
+			                        window.location.reload();
+			                    }
+			                });
+					  	});
+					  </script>
+					<button style="display: none;" type="button" class="btn btn-info btn-lg mybtn" data-toggle="modal" data-target="#myModal">Open Modal</button>
+					<?php
+				}
+			}
+
+			if($api_value == 'Full API Key')
+			{
+				global $wpdb;
+				$saved_date = get_option('current_mon'); 
+				$saved_cats = get_option('saved_cats');
+				$curdate = date('Y-m');
+				if($saved_date != $curdate)
+				{
+					update_option( 'current_mon', $curdate );
+					if($_GET['page'] != 'dynamic_post')
+					{
+						wp_enqueue_style('bootstrap', PLUGIN_PATH_DP . 'assets/css/bootstrap.css');
+						wp_enqueue_script('bootstrap', PLUGIN_PATH_DP . 'assets/js/bootstrap.js');
+					}
+			        foreach($saved_cats[0] as $key)
+			            { 
+			            	?>
+			                <label style="display:none;" class="custom-control custom-checkbox">
+			                    <input type="checkbox" name="<?php echo $key; ?>" class="catsall custom-control-input">
+			                    <span class="custom-control-indicator"></span><?php echo $key; ?>
+			                </label>
+			                <?php
+			            }
+
+					?>
+					  <div class="modal fade" id="myModal" role="dialog">
+					    <div class="modal-dialog">
+					      <div class="modal-content">
+					        <div class="modal-header">
+					          <h4 style="color:green" class="modal-title"><img src="<?php echo plugins_url( 'assets/dp-logo.png', dirname(__FILE__) );?> "></h4>
+					        </div>
+					        <div class="modal-body">
+					          <p style="color:green">Hi admin, Please wait a moment while we update the posts. The Page will reload on update complete.</p>
+					        </div>
+					      </div>
+					    </div>
+					  </div>
+					  <script type="text/javascript">
+					  	jQuery(document).ready(function(){
+					  		jQuery('.mybtn').click();
+
+							var catname = [];
+				            jQuery('.catsall').each(function(i,v)
+				            {
+				                catname.push(v.name);
+				            });
+					  		jQuery.ajax({
+			                    type: 'POST',
+			                    url: "<?php echo esc_url( home_url() ) ?>/wp-admin/admin-ajax.php",
+			                    data : {
+			                    			data_catgname : catname,
+			                                action : 'api_call',
+			                           },
+			                    success: function(data)
+			                    {
+			                        window.location.reload();
+			                    }
+			                });
+					  	});
+					  </script>
+					<button style="display: none;" type="button" class="btn btn-info btn-lg mybtn" data-toggle="modal" data-target="#myModal">Open Modal</button>
+					<?php
+				}
+			}
+		}
+	}
+}
+add_action( 'admin_head', 'wordprax_admin_head_data' );
+
+/*external url code starts*/
+$feat_ured = get_option('feat_ured');
+if($feat_ured == ''){
+	function url_is_image( $url ) {
+	    if ( ! filter_var( $url, FILTER_VALIDATE_URL ) ) {
+	        return FALSE;
+	    }
+	    $ext = array( 'jpeg', 'jpg', 'gif', 'png' );
+	    $info = (array) pathinfo( parse_url( $url, PHP_URL_PATH ) );
+	    return isset( $info['extension'] )
+	        && in_array( strtolower( $info['extension'] ), $ext, TRUE );
+	}
+
+	add_filter( 'admin_post_thumbnail_html', 'thumbnail_url_field' );
+	add_action( 'save_post', 'thumbnail_url_field_save', 10, 2 );
+	add_filter( 'post_thumbnail_html', 'thumbnail_external_replace', 10, PHP_INT_MAX );
+
+	function thumbnail_url_field( $html ) {
+	    global $post;
+	    $value = get_post_meta( $post->ID, '_thumbnail_ext_url', TRUE ) ? : "";
+	    $nonce = wp_create_nonce( 'thumbnail_ext_url_' . $post->ID . get_current_blog_id() );
+	    $html .= '<input type="hidden" name="thumbnail_ext_url_nonce" value="' 
+	        . esc_attr( $nonce ) . '">';
+	    $html .= '<div><p>' . __('Or', 'txtdomain') . '</p>';
+	    $html .= '<p>' . __( 'Enter the url for external image', 'txtdomain' ) . '</p>';
+	    $html .= '<p><input type="url" name="thumbnail_ext_url" value="' . $value . '"></p>';
+	    if ( ! empty($value) && url_is_image( $value ) ) {
+	        $html .= '<p><img style="max-width:150px;height:auto;" src="' 
+	            . esc_url($value) . '"></p>';
+	        $html .= '<p>' . __( 'Leave url blank to remove.', 'txtdomain' ) . '</p>';
+	    }
+	    $html .= '</div>';
+	    return $html;
+	}
+
+	function thumbnail_url_field_save( $pid, $post ) {
+	    $cap = $post->post_type === 'page' ? 'edit_page' : 'edit_post';
+	    if (
+	        ! current_user_can( $cap, $pid )
+	        || ! post_type_supports( $post->post_type, 'thumbnail' )
+	        || defined( 'DOING_AUTOSAVE' )
+	    ) {
+	        return;
+	    }
+	    $action = 'thumbnail_ext_url_' . $pid . get_current_blog_id();
+	    $nonce = filter_input( INPUT_POST, 'thumbnail_ext_url_nonce', FILTER_SANITIZE_STRING );
+	    $url = filter_input( INPUT_POST,  'thumbnail_ext_url', FILTER_VALIDATE_URL );
+	    if (
+	        empty( $nonce )
+	        || ! wp_verify_nonce( $nonce, $action )
+	        || ( ! empty( $url ) && ! url_is_image( $url ) )
+	    ) {
+	        return;
+	    }
+	    if ( ! empty( $url ) ) {
+	        update_post_meta( $pid, '_thumbnail_ext_url', esc_url($url) );
+	        if ( ! get_post_meta( $pid, '_thumbnail_id', TRUE ) ) {
+	            update_post_meta( $pid, '_thumbnail_id', 'by_url' );
+	        }
+	    } elseif ( get_post_meta( $pid, '_thumbnail_ext_url', TRUE ) ) {
+	        delete_post_meta( $pid, '_thumbnail_ext_url' );
+	        if ( get_post_meta( $pid, '_thumbnail_id', TRUE ) === 'by_url' ) {
+	            delete_post_meta( $pid, '_thumbnail_id' );
+	        }
+	    }
+	}
+
+	function thumbnail_external_replace( $html, $post_id ) {
+	    $url =  get_post_meta( $post_id, '_thumbnail_ext_url', TRUE );
+	    if ( empty( $url ) || ! url_is_image( $url ) ) {
+	        return $html;
+	    }
+	    $alt = get_post_field( 'post_title', $post_id ) . ' ' .  __( 'thumbnail', 'txtdomain' );
+	    $attr = array( 'alt' => $alt );
+	    $attr = apply_filters( 'wp_get_attachment_image_attributes', $attr, NULL );
+	    $attr = array_map( 'esc_attr', $attr );
+	    $html = sprintf( '<img src="%s"', esc_url($url) );
+	    foreach ( $attr as $name => $value ) {
+	        $html .= " $name=" . '"' . $value . '"';
+	    }
+	    $html .= ' />';
+	    return $html;
+	}
+}
+/*external url code ends*/

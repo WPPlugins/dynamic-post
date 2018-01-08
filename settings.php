@@ -23,7 +23,9 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
 			register_setting('wp_plugin_dynamic_post-group', 'terms_of_use');
         	register_setting('wp_plugin_dynamic_post-group', 'api_key');
 			register_setting('wp_plugin_dynamic_post-group', 'hide_images');
-			register_setting('wp_plugin_dynamic_post-group', 'hide_metadata');
+            register_setting('wp_plugin_dynamic_post-group', 'hide_metadata');
+            register_setting('wp_plugin_dynamic_post-group', 'feat_ured');
+			register_setting('wp_plugin_dynamic_post-group', 'auto_up');
 			register_setting('wp_plugin_dynamic_post-group', 'content_css');
 			
 
@@ -65,6 +67,29 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
                     					'field' => 'hide_images'
                 					)
             				);
+
+            add_settings_field(
+                                'wp_plugin_dynamic_post-featured', 
+                                'Show Content Image', 
+                                array(&$this, 'settings_field_input_checkbox_f'), 
+                                'wp_plugin_dynamic_post', 
+                                'wp_plugin_dynamic_post-section',
+                                array(
+                                        'field' => 'feat_ured'
+                                    )
+                            );
+
+            add_settings_field(
+                                'wp_plugin_dynamic_post-auto_up', 
+                                'Auto Posting Blogs every month', 
+                                array(&$this, 'settings_field_input_checkbox_aut'), 
+                                'wp_plugin_dynamic_post', 
+                                'wp_plugin_dynamic_post-section',
+                                array(
+                                        'field' => 'auto_up'
+                                    )
+                            );
+
 			add_settings_field(
 								'wp_plugin_dynamic_post-hide_metadata',
 								'Show/Hide Meta Data',
@@ -161,6 +186,65 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
         <?php }
 		//END public function settings_field_input_checkbox($args)
 		
+
+        public function settings_field_input_checkbox_f($args)
+        { ?>
+            <?php
+                //Get the field name from the $args array
+                $field = $args['field'];   
+
+                //Get the value of this setting
+                $value = get_option($field);
+
+                //echo a proper input type="checkbox"
+                $checked = get_option( 'feat_ured' ) ? 'checked="checked"' : '';
+            ?>
+            <label class="custom-control custom-checkbox">
+                <input type="checkbox" name="feat_ured" class="custom-control-input" value="1" <?php checked(1, get_option('feat_ured'), true); ?> >
+                <span class="custom-control-indicator"></span>
+                <?php
+                    if (get_option( 'feat_ured' ) == 1)
+                    {
+                        echo "Disable this option if you want to show featured Image.";
+                    }
+                    else
+                    {
+                        echo "Enable this option if you want to show Content image else featured Image will be shown.";
+                    }
+                ?>
+            </label>
+        <?php }
+
+        public function settings_field_input_checkbox_aut($args)
+        { ?>
+            <?php
+                //Get the field name from the $args array
+                $field = $args['field'];   
+
+                //Get the value of this setting
+                $value = get_option($field);
+
+                //echo a proper input type="checkbox"
+                $checked = get_option( 'auto_up' ) ? 'checked="checked"' : '';
+            ?>
+            <label class="custom-control custom-checkbox">
+                <input type="checkbox" name="auto_up" class="custom-control-input" value="1" <?php checked(1, get_option('auto_up'), true); ?> >
+                <span class="custom-control-indicator"></span>
+                <?php
+                    if (get_option( 'auto_up' ) == 1)
+                    {
+                        echo "Auto Posting is Turned Off";
+                    }
+                    else
+                    {
+                        echo "Auto Posting is Turned On";
+                    }
+                ?>
+            </label>
+        <?php }
+        //END public function settings_field_input_checkbox1($args)
+
+
 		public function settings_field_input_checkbox1($args)
         { ?>
 			<?php

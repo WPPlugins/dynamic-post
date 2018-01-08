@@ -4,8 +4,8 @@ Contributors: cpa2client
 Donate link: https://www.service2client.com/dynamic-post-donation
 Tags: articles,financial content,seo content,free content,blog content,auto post plugin,dynamic content,articles for my blog,finacial news,financial articles,business articles
 Requires at least: 3.0
-Tested up to: 4.8.2
-Stable tag: 1.5.0
+Tested up to: 4.9.1
+Stable tag: 1.6.0
 License: GPLv2 or later, Contact sales@service2client.com for duel licensing options.
 
 Dynamic Post will automatically publish free articles to your blog once a month. 
@@ -131,6 +131,9 @@ If you want to display articles for a specific date, copy the archive shortcode 
 = 1.5 =
 *This version is 1.3 renamed 1.5 to correct error in 1.4 that was blocking the blog page* 
 
+= 1.6 =
+*This version fixes auto posting, blog formating issues, and adds image and auto post controls* 
+
 == Upgrade Notice ==
 
 = 1.1 =
@@ -147,3 +150,6 @@ This version is broken DONT USE
 
 = 1.5 =
 This version is 1.3 renamed 1.5 to correct error in 1.4 that was blocking the blog page
+
+= 1.6 =
+This version fixes auto posting, blog formating issues, and adds image and auto post controls

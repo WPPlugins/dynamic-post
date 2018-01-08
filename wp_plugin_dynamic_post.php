@@ -3,7 +3,7 @@
 Plugin Name: Dynamic Post
 Plugin URI: https://www.service2client.com/dynamicpost
 Description: Auto post Service2Clients Dynamic Content articles to your blog on a monthly basis.
-Version: 1.5
+Version: 1.6
 Author: Service2Client
 Author URI: https://www.service2client.com
 License: GPL2
@@ -219,7 +219,7 @@ function display_disclaimer_article_after_individual_post_content($content)
 }
 
 // Hook my above function to the pre_get_posts action
-add_filter( 'pre_get_posts', 'my_modify_main_query' );
+/*add_filter( 'pre_get_posts', 'my_modify_main_query' );
 // My function to modify the main query object
 function my_modify_main_query( $query )
 {
@@ -244,4 +244,4 @@ function my_modify_main_query( $query )
         }
     }
     return $query;
-}
+}*/
