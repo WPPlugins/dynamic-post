@@ -138,11 +138,12 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 			if($dyc_data->message !== 'Invalid API Key / API Key not found')
 			{
 
-
+				$tm = 1;
         		foreach($dyc_data->articlelist as $dyc)
 				{
 					$ptitle = $dyc->title;
 					$pdate = $dyc->{$date};
+					//$pdate = date('Y-m-d');
 					$pstartdate = $dyc->{$start_date};
 					$pcategory = $dyc->{$category};
 					$pcategoryshortcode = $dyc->{$category_shortcode};
@@ -160,7 +161,7 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 					if(is_array($checkFilter))
 					{
 							global $user_ID;
-							$new_date = date('Y-m-d H:i:s', strtotime($pdate));							
+							$new_date = date('Y-m-d h:i:s a', strtotime($pdate)+ $tm);							
 							$query = $wpdb->prepare('SELECT ID FROM ' . $wpdb->posts . ' WHERE post_title = %s AND post_type = \''.self::POST_TYPE.'\'', $ptitle);
 							$wpdb->query( $query );
 
@@ -218,7 +219,7 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 					else
 					{
                     	global $user_ID, $wpdb;
-              			$new_date = date('Y-m-d H:i:s', strtotime($pdate));
+              			$new_date = date('Y-m-d H:i:s', strtotime($pdate)+ $tm);
                 		$query = $wpdb->prepare('SELECT ID FROM ' . $wpdb->posts . ' WHERE post_title = %s AND post_type = \''.self::POST_TYPE.'\'', $ptitle);
 						$wpdb->query( $query );
 
@@ -273,6 +274,7 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 						    //$this->generate_featured_image_by_url($pimgpath,$post_id);
                  		}
             		}
+            	$tm++;
             	}
          	}
     	}

@@ -1,11 +1,11 @@
 <?php
 /*
 Plugin Name: Dynamic Post
-Plugin URI: https://www.service2client.com/dynamicpost
+Plugin URI: https://wordpress.org/plugins/dynamic-post/
 Description: Auto post Service2Clients Dynamic Content articles to your blog on a monthly basis.
-Version: 1.8
+Version: 1.9
 Author: Service2Client
-Author URI: https://www.service2client.com
+Author URI: https://www.service2client.com/dynamicpost
 License: GPL2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
@@ -128,7 +128,7 @@ function display_custom_css_to_hide_image()
         { ?>
             <style type="text/css">
                 <?php echo '/* Hide Content Image Custom CSS */' . "\n"; ?>
-                img.C2CArticleContentImageRight { display: none; }
+                img.S2CDCImage { display: none; }
             </style>
         <?php
         }
