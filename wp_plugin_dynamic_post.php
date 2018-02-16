@@ -1,11 +1,11 @@
 <?php
 /*
 Plugin Name: Dynamic Post
-Plugin URI: https://wordpress.org/plugins/dynamic-post/
+Plugin URI: https://www.service2client.com/dynamicpost
 Description: Auto post Service2Clients Dynamic Content articles to your blog on a monthly basis.
-Version: 1.9
+Version: 2.0
 Author: Service2Client
-Author URI: https://www.service2client.com/dynamicpost
+Author URI: https://www.service2client.com
 License: GPL2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
