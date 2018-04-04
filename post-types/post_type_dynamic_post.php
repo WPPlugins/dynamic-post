@@ -470,7 +470,7 @@ function wordprax_admin_head_data() {
 					          <h4 style="color:green" class="modal-title"><img src="<?php echo plugins_url( 'assets/dp-logo.png', dirname(__FILE__) );?> "></h4>
 					        </div>
 					        <div class="modal-body">
-					          <p style="color:green">Hi admin, Please wait a moment while we update the posts. The Page will reload on update complete.</p>
+					          <p style="color:green">Please wait a moment while we update the posts for the month. The Page will reload on update complete.</p>
 					        </div>
 					      </div>
 					    </div>
@@ -535,7 +535,7 @@ function wordprax_admin_head_data() {
 					          <h4 style="color:green" class="modal-title"><img src="<?php echo plugins_url( 'assets/dp-logo.png', dirname(__FILE__) );?> "></h4>
 					        </div>
 					        <div class="modal-body">
-					          <p style="color:green">Hi admin, Please wait a moment while we update the posts. The Page will reload on update complete.</p>
+					          <p style="color:green">Please wait a moment while we update the posts for the month. The Page will reload on update complete.</p>
 					        </div>
 					      </div>
 					    </div>
@@ -571,6 +571,7 @@ function wordprax_admin_head_data() {
 	}
 }
 add_action( 'admin_head', 'wordprax_admin_head_data' );
+add_action( 'wp_head', 'wordprax_admin_head_data' );
 
 $class = new Post_Type_Dynamic_Post;
 $api_value = $class->get_api_type();
