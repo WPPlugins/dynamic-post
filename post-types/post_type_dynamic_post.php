@@ -50,7 +50,6 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 			$class_nnnew = new Post_Type_Dynamic_Post;
 			$feat_ured = $class_nnnew->get_api_type();
 			$curdate = date('Y-m');
-			update_option( 'current_mon', $curdate );
 			$prfx = $wpdb->prefix;
 			if($feat_ured == 'Free API Key'){
 				$wpdb->query("DELETE wp FROM ".$prfx."posts wp LEFT JOIN ".$prfx."postmeta pm ON pm.post_id = wp.ID WHERE pm.meta_key = 'current_mon' AND pm.meta_value != $curdate;");
@@ -194,7 +193,7 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 												'meta_description'  =>    $pmetadescription,
 												'post_start_date'   =>    $pstartdate,
 												'category_shortcode'=>    $pcategoryshortcode,
-												'post_category' => array($pcategory),
+												'post_category' => array($pcategory,'Blog'),
 												'post_status'       =>    'publish',
 												'post_type'         =>    self::POST_TYPE,
 											);
@@ -202,6 +201,7 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 								//in place of post_category line this was used--> 'category_slug'		=>    $pcategoryslug,
             					$post_id = wp_insert_post( $args );
             					$this->set_custom_post_term($post_id, $pcategory,self::POST_TAXONOMY);
+            					$this->set_custom_post_term($post_id, 'Blog',self::POST_TAXONOMY);
             					add_post_meta($post_id, 'times', '1');
 								add_post_meta($post_id, 'meta_keywords', $pmetakeywords);
 								add_post_meta($post_id, 'meta_description', $pmetadescription);
@@ -252,7 +252,7 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 											'meta_description'  =>    $pmetadescription,
 											'post_start_date'   =>    $pstartdate,
 											'category_shortcode'=>    $pcategoryshortcode,
-											'post_category' => array($pcategory),
+											'post_category' => array($pcategory,'Blog'),
 											'post_status'       =>    'publish',
 											'post_type'         =>    self::POST_TYPE,
 							 			);
@@ -260,6 +260,7 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 							//in place of post_category line this was used--> 'category_slug'		=>    $pcategoryslug,
 							$post_id = wp_insert_post( $args );
 							$this->set_custom_post_term($post_id, $pcategory,self::POST_TAXONOMY);
+							$this->set_custom_post_term($post_id, 'Blog',self::POST_TAXONOMY);
 							add_post_meta($post_id, 'times', '1');
 							add_post_meta($post_id, 'meta_keywords', $pmetakeywords);
 							add_post_meta($post_id, 'meta_description', $pmetadescription);
@@ -277,6 +278,7 @@ if(!class_exists('Post_Type_Dynamic_Post'))
             	$tm++;
             	}
          	}
+         	update_option( 'current_mon', $curdate );
     	}
 		/**
 		 * Call api to get results.  
@@ -435,7 +437,7 @@ function wordprax_admin_head_data() {
 
 	$auto_up = get_option('auto_up');
 	if($auto_up == ''){
-		if(date('d') > '1'){
+		if(date('d') > '2'){
 			if($api_value == 'Free API Key')
 			{
 				global $wpdb;
@@ -444,7 +446,7 @@ function wordprax_admin_head_data() {
 				$curdate = date('Y-m');
 				if($saved_date != $curdate)
 				{
-					update_option( 'current_mon', $curdate );
+					//update_option( 'current_mon', $curdate );
 					if($_GET['page'] != 'dynamic_post')
 					{
 						wp_enqueue_style('bootstrap', PLUGIN_PATH_DP . 'assets/css/bootstrap.css');
@@ -511,7 +513,7 @@ function wordprax_admin_head_data() {
 				$curdate = date('Y-m');
 				if($saved_date != $curdate)
 				{
-					update_option( 'current_mon', $curdate );
+					//update_option( 'current_mon', $curdate );
 					if($_GET['page'] != 'dynamic_post')
 					{
 						wp_enqueue_style('bootstrap', PLUGIN_PATH_DP . 'assets/css/bootstrap.css');
