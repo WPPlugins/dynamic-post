@@ -1,4 +1,5 @@
 <?php
+error_reporting(0);
 if(!class_exists('Post_Type_Dynamic_Post'))
 {
 	/**
@@ -661,4 +662,24 @@ if($api_value == 'Full API Key')
 	    return $html;
 	}
 	/*external url code ends*/
+}
+
+add_action( 'wp_head', 'wordprax_show_contentimage' );
+function wordprax_show_contentimage(){
+
+$class_nnnew = new Post_Type_Dynamic_Post;
+$value_api = $class_nnnew->get_api_type();
+if($value_api == 'Full API Key'){
+    $hide_images = get_option( 'hide_images' );
+    if ( $hide_images != 1 )
+    { 	
+    	?>
+		<script type="text/javascript">
+		jQuery(document).ready(function(){
+			jQuery('.S2CDCImage').removeAttr("style");
+		});
+		</script>
+		<?php
+    }
+}
 }

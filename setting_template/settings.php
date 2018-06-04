@@ -1,3 +1,4 @@
+<?php error_reporting(0); ?>
 <?php include_dynamic_post_scripts_for_backend(); ?>
 <div class="main-plugin-container">
     <div class="wrap">

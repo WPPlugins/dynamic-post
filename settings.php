@@ -1,4 +1,5 @@
 <?php
+error_reporting(0);
 if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
 {
 	class WP_Plugin_Dynamic_Post_Settings
