@@ -4,7 +4,7 @@ error_reporting(0);
 Plugin Name: Dynamic Post
 Plugin URI: https://www.service2client.com/dynamicpost
 Description: Auto post Service2Clients Dynamic Content articles to your blog on a monthly basis.
-Version: 2.5
+Version: 2.6
 Author: Service2Client
 Author URI: https://www.service2client.com
 License: GPL2
@@ -213,13 +213,22 @@ function display_disclaimer_article_after_individual_post_content($content)
         $class = new Post_Type_Dynamic_Post;
         $json = $class->return_result();
         $category = get_the_category();
-        $get_curr_cat = $category[0]->cat_name;
+
+        //echo '<pre>';
+        //print_r($category);
+        $catArray = array();
+        foreach ($category as $catNames) {
+            $catArray[] = $catNames->cat_name;
+        }
+
+        //$get_curr_cat = $category[0]->cat_name;
         $display_disclaimer_article='';
 
         foreach($json->articlelist as $dyc)
         {
             $get_api_cat = $dyc->category;
-            if($get_curr_cat == $get_api_cat)
+            //if($get_curr_cat == $get_api_cat)
+            if (in_array($get_api_cat, $catArray))
             {
                 $get_disclaimer_article =  '<hr>'.get_option( 'disclaimer_article' );
                 $display_disclaimer_article = $get_disclaimer_article;
