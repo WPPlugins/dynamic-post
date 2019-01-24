@@ -2,10 +2,10 @@
 
 Contributors: cpa2client
 Donate link: https://www.service2client.com/dynamic-post-donation
-Tags: articles,financial content,free seo content,syndicate articles,blog content,auto post plugin,dynamic content,articles for my blog,finacial news,financial articles,business articles
+Tags: financial articles,financial content,constant on content,free seo content,syndicate articles,blog content,articles for my blog,financial news,business articles,cpa content,cpa articles,accounting news,newsletter,cpa newsletter,business newsletter,financial newsletter,accountant newsletter
 Requires at least: 3.0
-Tested up to: 4.9.5
-Stable tag: 2.6.0
+Tested up to: 5.0.0
+Stable tag: 2.7.0
 License: GPLv2 or later, Contact sales@service2client.com for duel licensing options.
 
 Dynamic Post will automatically publish free articles or syndicate articles to your blog once a month. 
@@ -105,11 +105,16 @@ If you want to display articles for a specific date, copy the archive shortcode 
 
 == Screenshots ==
 
-1. dynamic post common settings.
-2. dynamic post article settings.
-3. dynamic post archives.
-4. dynamic post help options.
-5. dynamic post demo site front blog
+1. Dynamic Post - common settings.
+2. Dynamic Post - article settings.
+3. Dynamic Post - archives.
+4. Dynamic Post - help options.
+5. Dynamic Post - demo front end blog summary
+6. Dynamic Post - demo front end blog individual article
+7. Dynamic Post - demo front end blog list article
+8. Dynamic Post - demo front end widget list articles shortcodes
+9. Dynamic Post - demo front end slider widget using shortcodes
+10. dynamic post - SEO meta tags and Images Settings
 
 == Changelog ==
 
@@ -164,6 +169,9 @@ If you want to display articles for a specific date, copy the archive shortcode 
 = 2.6 =
 *This version fixes some issue with cron and disclaimer display.*
 
+= 2.7 =
+*This version uninstall message.*
+
 == Upgrade Notice ==
 
 = 1.1 =
@@ -213,3 +221,6 @@ This version fixes some issue with images.
 
 = 2.6 =
 This version fixes some issue with cron and disclaimer display.
+
+= 2.7 =
+This version uninstall message.

@@ -4,7 +4,7 @@ error_reporting(0);
 Plugin Name: Dynamic Post
 Plugin URI: https://www.service2client.com/dynamicpost
 Description: Auto post Service2Clients Dynamic Content articles to your blog on a monthly basis.
-Version: 2.6
+Version: 2.7
 Author: Service2Client
 Author URI: https://www.service2client.com
 License: GPL2
@@ -51,16 +51,154 @@ if(!class_exists("WP_Plugin_Dynamic_Post"))
 
         /**
          * Deactivate the plugin
-        */
+        */          
         public static function deactivate()
         {
-            // Do nothing
+            //die();
         }
         // END public static function deactivate
 
         // Add the settings link to the plugins page
         function plugin_settings_link($links)
         {
+            ?>
+            <style type="text/css">
+            #runDynamic_deact {display: none;
+                position: fixed;text-align: center;;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                top: 0;
+                left: 0;padding: 20px;z-index: 99999;box-sizing: border-box;overflow: scroll;
+            }
+            #runDynamic_deact .modal_body{max-width: 520px;
+                background-color: #fff;
+                border-radius: 10px;
+                margin: 0 auto;
+                text-align: left;
+                position: relative;
+                top: 50%;
+                transform: translateY(-50%);-webkit-transform: translateY(-50%);-moz-transform: translateY(-50%);
+                padding:20px 30px;
+                min-height: 200px;
+                z-index: 9999;
+                box-sizing: border-box;
+                        }
+                        #runDynamic_deact.showDyna{display: block;}
+                        #runDynamic_deact .modal_body .input-row {
+                padding: 5px 0;
+                display: block;
+                clear: both;
+            }
+            #runDynamic_deact .modal_body h3{    color: #737373;
+                font-size: 20px;
+                line-height: 25px;}
+            #runDynamic_deact .modal_body .input-row input.dynaRadio {
+                display: inline-block;
+                vertical-align: middle;
+                margin-right: 10px;
+            }
+            #runDynamic_deact .modal_body .input-row input.dynaRadio {
+                display: inline-block;
+                vertical-align: middle;
+                margin: 0;
+                margin-right: 10px;
+            }
+            #runDynamic_deact .modal_body .input-row.textarea textarea {
+                margin-top: 10px;
+                display: block;
+                width: 100%;
+                height: 90px;
+            }
+            #runDynamic_deact .modal_body .input-row.submit-row a {
+               background: #61b5ff;
+                display: inline-block;
+                padding: 10px;
+                border: none;
+                text-decoration: none;
+                color: #fff;
+                border-radius: 3px;
+                box-shadow: none;
+            }
+            #runDynamic_deact .modal_body .input-row.submit-row img#dynaAjax {
+                display: inline-block;
+                vertical-align: middle;
+                opacity: 0.5;
+            }
+            @media (max-width: 767px){
+                #runDynamic_deact .modal_body{ top:20px; transform: none;-webkit-transform:none;-moz-transform: none;padding: 10px;
+            }
+            </style>
+            <div class="dynaHeadClass" id="runDynamic_deact" role="dialog">
+                <div class="modal_body">
+                    <h3>Please share why you are uninstalling/deactivating Dynamic Post.</h3>
+                    <div class="input-row"><input class="dynaRadio" name="dynaRadio" type="radio" value="website problems"><label>Website problems.</label></div>
+                     <div class="input-row"><input class="dynaRadio" name="dynaRadio" type="radio" value="formatting problems"><label>Formatting problems.</label></div>
+                     <div class="input-row"><input class="dynaRadio" name="dynaRadio" type="radio" value="Content not right for your site/blog"><label>Content not right for your site/blog.</label></div>
+                     <div class="input-row"><input class="dynaRadio" name="dynaRadio" type="radio" value="Full API too expensive"><label>Full API too expensive.</label></div>
+                     <div class="input-row"><input class="dynaRadio" name="dynaRadio" type="radio" value="other"><label>Other.</label></div>
+                    <div class="input-row textarea"><label>Please send us your thoughts about the plugin. Things you didn’t like or ways to improve it.</label><textarea id="dynaContent"></textarea></div>
+                   <div class="input-row submit-row">                    
+                    <a onclick="DynaDeactProcess()" href="javascript:void(0)">Submit and Deactivate</a>
+                    <img style="display: none;" id="dynaAjax" src="<?php echo PLUGIN_PATH_DP. 'assets/ajaxloader.gif'; ?>">
+                    <p style="color:red;" class="dynaError"></p>
+                    
+                </div>
+            </div>
+            <script type="text/javascript">
+            function DynaDeactProcess(){
+                        var count = 0;
+                        var DynaCon = jQuery('#dynaContent').val();
+                        if (!jQuery(".dynaRadio:checked").val()) {
+                           jQuery('.dynaError').html('Please select an option to proceed!');
+                        }
+                        else {
+                            if((jQuery(".dynaRadio:checked").val() == 'other') && (DynaCon == '')){
+                                jQuery('.dynaError').html('Please provide your thoughts to improve the plugin!');
+                                var count = 0;
+                            }
+                            else{
+                                jQuery('.dynaError').html('');
+                                var count = 1;
+                            }
+                            if(count == 1){
+                                jQuery('#dynaAjax').css({display: "block"});
+                                jQuery.ajax({
+                                    type:'POST',
+                                    url:"<?php echo esc_url( home_url() ) ?>/wp-admin/admin-ajax.php",
+                                    data:{
+                                            action : 'dynaDeactivatefinal',
+                                            reason : jQuery(".dynaRadio:checked").val(),
+                                            textReason : DynaCon
+                                           },
+                                    success: function(response)
+                                    {
+                                        var myObj = jQuery.parseJSON(response);
+                                        if(myObj.success === true){
+                                            location.reload();
+                                        }else if(myObj.success === false){
+                                            jQuery('.dynaError').html('Could not deactivate.');
+                                        }
+                                        else{
+                                            jQuery('.dynaError').html('Some Error occurred!');
+                                        }
+                                        jQuery('#dynaAjax').css({display: "block"});
+                                        jQuery('.dynaError').html('');
+                                    }
+                                });
+                            }
+                        }
+                    }
+               jQuery(document).ready(function(){
+                    jQuery('.deactDynaClick').click(function(){
+                        jQuery('.dynaError').html('');
+                        jQuery('#runDynamic_deact').addClass('showDyna');
+                    });
+                });
+            </script>
+            <?php
+            //$links['deactivate'] = '<a href="plugins.php?action=deactivate&amp;plugin=dynamic-post%2Fwp_plugin_dynamic_post.php&amp;plugin_status=all&amp;paged=1&amp;s&amp;_wpnonce=7f2b03ade0" aria-label="Deactivate Dynamic Post">Deactivate</a>'; 
+            $links['deactivate'] = '<a class="deactDynaClick" href="javascript:void(0)" aria-label="Deactivate Dynamic Post">Deactivate</a>';
             $settings_link = '<a href="admin.php?page=dynamic_post">Settings</a>';
             array_unshift($links, $settings_link);
             return $links;
@@ -278,3 +416,310 @@ function my_modify_main_query( $query )
     }
     return $query;
 }*/
+
+add_action('wp_ajax_dynaDeactivatefinal', 'dynaDeactivatefinal');
+function dynaDeactivatefinal(){
+    $reason = $_POST['reason'];
+    if($_POST['textReason'] == ''){ $textReason = ''; }else{ $textReason = $_POST['textReason'];}
+    if($reason != ''){
+        $email = 'dynamicpost@service2client.com';
+        $subject = 'Dynamic Content Plugin Deactivated';
+        $body = '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+    <html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      <title>Dynamic Post</title>
+      <style type="text/css">
+      body {
+       padding-top: 0 !important;
+       padding-bottom: 0 !important;
+       padding-top: 0 !important;
+       padding-bottom: 0 !important;
+       margin:0 !important;
+       width: 100% !important;
+       -webkit-text-size-adjust: 100% !important;
+       -ms-text-size-adjust: 100% !important;
+       -webkit-font-smoothing: antialiased !important;
+     }
+     .tableContent img {
+       border: 0 !important;
+       display: block !important;
+       outline: none !important;
+     }
+     a{
+      color:#382F2E;
+    }
+
+    p, h1{
+      color:#382F2E;
+      margin:0;
+    }
+    p{
+      text-align:left;
+      color:#999999;
+      font-size:14px;
+      font-weight:normal;
+      line-height:19px;
+    }
+
+    a.link1{
+      color:#382F2E;
+    }
+    a.link2{
+      font-size:16px;
+      text-decoration:none;
+      color:#ffffff;
+    }
+
+    h2{
+      text-align:left;
+       color:#222222; 
+       font-size:19px;
+      font-weight:normal;
+    }
+    div,p,ul,h1{
+      margin:0;
+    }
+
+    .bgBody{
+      background: #ffffff;
+    }
+    .bgItem{
+      background: #ffffff;
+    }
+    
+@media only screen and (max-width:480px)
+        
+{
+        
+table[class="MainContainer"], td[class="cell"] 
+    {
+        width: 100% !important;
+        height:auto !important; 
+    }
+td[class="specbundle"] 
+    {
+        width:100% !important;
+        float:left !important;
+        font-size:13px !important;
+        line-height:17px !important;
+        display:block !important;
+        padding-bottom:15px !important;
+    }
+        
+td[class="spechide"] 
+    {
+        display:none !important;
+    }
+        img[class="banner"] 
+    {
+              width: 100% !important;
+              height: auto !important;
+    }
+        td[class="left_pad"] 
+    {
+            padding-left:15px !important;
+            padding-right:15px !important;
+    }
+         
+}
+    
+@media only screen and (max-width:540px) 
+
+{
+        
+table[class="MainContainer"], td[class="cell"] 
+    {
+        width: 100% !important;
+        height:auto !important; 
+    }
+td[class="specbundle"] 
+    {
+        width:100% !important;
+        float:left !important;
+        font-size:13px !important;
+        line-height:17px !important;
+        display:block !important;
+        padding-bottom:15px !important;
+    }
+        
+td[class="spechide"] 
+    {
+        display:none !important;
+    }
+        img[class="banner"] 
+    {
+              width: 100% !important;
+              height: auto !important;
+    }
+    .font {
+        font-size:18px !important;
+        line-height:22px !important;
+        
+        }
+        .font1 {
+        font-size:18px !important;
+        line-height:22px !important;
+        
+        }
+}
+
+    </style>
+
+<script type="colorScheme" class="swatch active">
+{
+    "name":"Default",
+    "bgBody":"ffffff",
+    "link":"382F2E",
+    "color":"999999",
+    "bgItem":"ffffff",
+    "title":"222222"
+}
+</script>
+
+  </head>
+  <body paddingwidth="0" paddingheight="0"   style="padding-top: 0; padding-bottom: 0; padding-top: 0; padding-bottom: 0; background-repeat: repeat; width: 100% !important; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; -webkit-font-smoothing: antialiased;" offset="0" toppadding="0" leftpadding="0">
+    <table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0" class="tableContent" align="center"  style="font-family:Helvetica, Arial,serif;">
+  <tbody>
+    <tr>
+      <td><table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#ffffff" class="MainContainer">
+  <tbody>
+    <tr>
+      <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+  <tbody>
+    <tr>
+      <td valign="top" width="40">&nbsp;</td>
+      <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+  <tbody>
+  <!-- =============================== Header ====================================== -->   
+    <tr>
+        <td height="75" class="spechide"></td>
+        
+        <!-- =============================== Body ====================================== -->
+    </tr>
+    <tr>
+      <td class="movableContentContainer " valign="top">
+        <div class="movableContent" style="border: 0px; padding-top: 0px; position: relative;">
+            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+  <tbody>
+    <tr>
+      <td height="35"></td>
+    </tr>
+    <tr>
+      <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+</table>
+</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+        <div class="movableContent" style="border: 0px; padding-top: 0px; position: relative;">
+            <table width="100%" border="0" cellspacing="0" cellpadding="0" align="center">
+                          <tr>
+                            <td valign="top" align="center">
+                              <div class="contentEditableContainer contentImageEditable">
+                                <div class="contentEditable">
+                                  <img src="images/line.png" width="251" height="43" alt="" data-default="placeholder" data-max-width="560">
+                                </div>
+                              </div>
+                            </td>
+                          </tr>
+                        </table>
+        </div>
+        <div class="movableContent" style="border: 0px; padding-top: 0px; position: relative;">
+            <table width="100%" border="0" cellspacing="0" cellpadding="0" align="center">
+                          <tr><td height="55"></td></tr>
+                          <tr>
+                            <td align="left">
+                              <div class="contentEditableContainer contentTextEditable">
+                                <div class="contentEditable" align="center">
+                                  <h2 >Plugin has been deactivated in a website</h2>
+                                </div>
+                              </div>
+                            </td>
+                          </tr>
+
+                          <tr><td height="15"> </td></tr>
+
+                          <tr>
+                            <td align="left">
+                              <div class="contentEditableContainer contentTextEditable">
+                                <div class="contentEditable" align="center">
+                                    <p>Website : '.get_site_url().'</p>
+                                    <p>Date : '.date('Y-m-d').'</p>
+                                    <p>Reason : '.$reason.'</p>
+                                    <p>Reason Text: '.$textReason.'</p>
+                                </div>
+                              </div>
+                            </td>
+                          </tr>
+
+                          <tr><td height="55"></td></tr>
+                        </table>
+        </div>
+        <div class="movableContent" style="border: 0px; padding-top: 0px; position: relative;">
+            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+  <tbody>
+    <tr>
+      <td height="65">
+    </tr>
+    <tr>
+      <td  style="border-bottom:1px solid #DDDDDD;"></td>
+    </tr>
+    <tr><td height="25"></td></tr>
+    <tr>
+      <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+  <tbody>
+    <tr>
+      
+      <td valign="top" width="30" class="specbundle">&nbsp;</td>
+      <td valign="top" class="specbundle"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+  
+</table>
+</td>
+    </tr>
+  </tbody>
+</table>
+</td>
+    </tr>
+    <tr><td height="88"></td></tr>
+  </tbody>
+</table>
+
+        </div>
+        
+        <!-- =============================== footer ====================================== -->
+      
+      </td>
+    </tr>
+  </tbody>
+</table>
+</td>
+      <td valign="top" width="40">&nbsp;</td>
+    </tr>
+  </tbody>
+</table>
+</td>
+    </tr>
+  </tbody>
+</table>
+</td>
+    </tr>
+  </tbody>
+</table>
+      </body>
+      </html>
+';
+        $headers = 'MIME-Version: 1.0'."\r\n";
+        $headers.= 'Content-type: text/html; charset=iso-8859-1'."\r\n"; 
+        wp_mail( $email, $subject, $body,$headers);
+        deactivate_plugins( '/dynamic-post/wp_plugin_dynamic_post.php' );
+        $response = array('success'=>true,'emailsent' => true,'plugin' => 'deactivated');
+    }
+    else{
+        $response = array('success'=>false,'email' => false,'plugin' => 'activated');
+    }
+    echo json_encode($response);
+
+    wp_die();
+}
