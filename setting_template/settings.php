@@ -1,9 +1,7 @@
-<?php error_reporting(0); ?>
-<?php include_dynamic_post_scripts_for_backend(); ?>
+<?php error_reporting(0); include_dynamic_post_scripts_for_backend(); ?>
 <div class="main-plugin-container">
     <div class="wrap">
         <div class="dp-section">
-
             <div class="row">
                 <div class="col-md-12">
                     <div class="dp-logo">
@@ -11,8 +9,6 @@
                     </div>
                 </div>
             </div>
-
-            <!--home-content-top starts from here-->
             <div class="row">
                 <div class="col-md-12">
                     <div class="clearfix"></div>
@@ -26,13 +22,10 @@
                             <div class="col-md-12">
                                 <h4>API Pull Date</h4>
                                 <p>Dynamic Post plugin will auto pull your selected article categories every month on the 2nd of that month at 2 AM your time.</p>
-
                                 <h4>API Key</h4>
                                 <p>Enter your <strong>Free/Full</strong> API Key and click "Save Changes", wait while new setting load.</p>
-
                                 <h4>Custom CSS</h4>
                                 <p>If you want to add your custom CSS you can write in the custom CSS field and then click on "Save Changes", wait while new setting load.</p>
-
                                 <h4>Free Key</h4>
                                 <p>The Free Key will only display current months articles. If you want to accumulate articles over time and have images for a more expansive user experience and/or for SEO purposes, please upgrade to Full Version.</p>
                             </div>
@@ -41,10 +34,8 @@
                             <div class="col-md-12">
                                 <h4>Display Single Category Articles in Frontend</h4>
                                 <p>If you want to display the articles of a particular category on the website, select the category from the list by clicking on the checkbox and then click on <kbd>Display Articles in Frontend</kbd> button. This will add your selectioned Dynamic Post articles to your blog and Save your choices for next months auto pull.</p>
-
                                 <h4>Retrive all Category Articles</h4>
                                 <p>If you want to retrive the articles of all categories, select all categories from the list by clicking on the checkbox and then click on <kbd>Display Articles in Frontend</kbd> button to make the changes. This all add the Dynamic Post articles to your blog. This will add all Dynamic Post articles to your blog and Save your choice for next months auto pull.</p>
-
                                 <h4>Removing &amp; Reloading Articles</h4>
                                 <p>If you don't want a particular article to display in your blog, you will need to go into Posts and move it to the Trash.</p>
                                 <div class="alert-message alert-message-info">
@@ -61,13 +52,10 @@
                             <div class="col-md-12">
                                 <h4>Category Shortcode</h4>
                                 <p>If you want to display articles in a <strong>post/page</strong>, copy the category shortcode <kbd>( eg. [dynamic-post cat="your_category_name"] )</kbd> and paste it in a post/page and save the changes.</p>
-
                                 <h4>View All Shortcode</h4>
                                 <p><strong>[dynamic-post]</strong></p>
-
                                 <h4>Archive Shortcode</h4>
                                 <p>If you want to display articles for a specific date, copy the archive shortocode <kbd>( eg. [dynamic-posts cat="your_category_name" month="month_name" year="year"] )</kbd> and paste it in a post/page you want to display and save the changes.</p>
-
                                 <div class="alert-message alert-message-info">
                                     <h5>Important</h5>
                                     <p>Note that the Archive Shortcode will only work for the Full API Key.</p>
@@ -77,16 +65,12 @@
                     </div>
                 </div>
             </div>
-            <!--home-content-top ends here-->
-
             <hr>
-
             <div class="row">
                 <?php
                     $get_full_api_key_from_database = get_option('api_key');
                     $class = new Post_Type_Dynamic_Post;
                     $json = $class->return_result();
-
                     if( $json->message == 'Valid Licensed API Key; Articles found' )
                     { ?>
                         <div class="col-md-6">
@@ -133,14 +117,14 @@
                     }
                 ?>
             </div>
-
             <form method="post" action="options.php">
                 <div class="panel panel-primary">
                     <div class="panel-heading">Common Settings</div>
                     <div class="panel-body">
                         <div class="settings_options_table">
                             <?php @settings_fields('wp_plugin_dynamic_post-group'); ?>
-                            <?php @do_settings_fields('wp_plugin_dynamic_post-group'); ?>
+                            <?php /*changed settings field*/ ?>
+                            <?php @do_settings_fields('dynamic_post','wp_plugin_dynamic_post-group'); ?>
                             <?php do_settings_sections('wp_plugin_dynamic_post'); ?>
                         </div>
                         <div class="plugin-buttons">
@@ -151,7 +135,6 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="panel panel-primary">
                     <div class="panel-heading">Article Settings</div>
                     <div class="panel-body">
@@ -166,7 +149,6 @@
                                     $time_format = $time->format('h:i:s a m/d/Y');
                                     $get_12_hour_time = date('h:i A', strtotime($time_format));
                                     $json = $class->return_result();
-
                                     if ( $json->message == 'Valid Licensed API Key; Articles found' )
                                     {
                                         if ($date == '2' || $date == '02')
@@ -186,7 +168,6 @@
                                                                 <th>Shortcodes</th>
                                                             </tr>
                                                     </thead>';
-
                                                 foreach($json->articlelistnewarray as $key=> $dyc)
                                                 { ?>
                                                     <tr>
@@ -231,7 +212,6 @@
                                                         <th>Shortcodes</th>
                                                     </tr>
                                                 </thead>';
-
                                             foreach($json->articlelistnewarray as $key=> $dyc)
                                             { ?>
                                                 <tr>
@@ -330,7 +310,6 @@
                 <?php
                     $class = new Post_Type_Dynamic_Post;
                     $json = $class->return_result();
-
                     if( $json->message == 'Valid Licensed API Key; Articles found' )
                     { ?>
                         <div class="panel panel-primary">
@@ -379,12 +358,10 @@
                     }
                 ?>
             </form>
-
         </div><!-- DP Section div ends here -->
     </div><!-- div class="wrap" ends here -->
 </div>
 <!-- Main Pugin Container div ends here -->
-
 <div class="modal fade product_view" id="terms_of_service_modal">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -407,7 +384,6 @@
         </div>
     </div>
 </div>
-
 <script>
     jQuery(document).ready(function($)
     {
@@ -423,7 +399,6 @@
             {
                 var $this = $(this);
                 $this.button('loading');
-
                 jQuery.ajax({
                                 type: 'POST',
                                 url: "<?php echo esc_url( home_url() ) ?>/wp-admin/admin-ajax.php",
@@ -455,11 +430,8 @@
             }
             //console.log(catname);
             //return false;
-
         });
-
     });
-
     jQuery(document).ready(function($)
     {
         jQuery.ajax({
@@ -491,7 +463,6 @@
                                 }
                     });
     });
-
     jQuery(document).ready(function()
     {
         jQuery("#parent").click(function()
@@ -510,10 +481,6 @@
             }
         });
     });
-
-
-
-
     jQuery("#terms_of_service").hover(function ()
     {
         jQuery('#terms_of_service_modal').modal(
@@ -522,5 +489,4 @@
             backdrop: true
         })
     });
-
 </script>

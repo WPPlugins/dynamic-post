@@ -14,7 +14,6 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
         	add_action('admin_menu', array(&$this, 'add_menu'));    
 		} 
         //END public function __construct
-		
         /**
          * hook into WP's admin_init action hook
         */
@@ -28,8 +27,6 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
             register_setting('wp_plugin_dynamic_post-group', 'feat_ured');
 			register_setting('wp_plugin_dynamic_post-group', 'auto_up');
 			register_setting('wp_plugin_dynamic_post-group', 'content_css');
-			
-
         	//add your settings section
         	add_settings_section(
 								'wp_plugin_dynamic_post-section', 
@@ -68,7 +65,6 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
                     					'field' => 'hide_images'
                 					)
             				);
-
             add_settings_field(
                                 'wp_plugin_dynamic_post-featured', 
                                 'Show/Hide Featured Image', 
@@ -79,7 +75,6 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
                                         'field' => 'feat_ured'
                                     )
                             );
-
             add_settings_field(
                                 'wp_plugin_dynamic_post-auto_up', 
                                 'Auto Posting Blogs every month', 
@@ -90,7 +85,6 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
                                         'field' => 'auto_up'
                                     )
                             );
-
 			add_settings_field(
 								'wp_plugin_dynamic_post-hide_metadata',
 								'Show/Hide Meta Data',
@@ -111,16 +105,13 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
 										'field' => 'content_css'
 									)
 			 					);
-           
 		} 
         //END public static function activate
-        
 		public function settings_section_wp_plugin_dynamic_post()
         {
 			//Think of this as help text for the section.
 			echo '<kbd class="pluging-type">Loading...</kbd>';
         }
-        
 		/**
          * This function provides text inputs for settings fields
         */
@@ -136,7 +127,6 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
             echo sprintf('<input type="text" class="form-control" placeholder="/* Enter Your Paid/Free API Key Here */" name="%s" id="%s" value="%s" />', $field, $field, $value);
         }
 		//END public function settings_field_input_text($args)
-		
 		public function settings_field_input_checkbox2($args)
         { ?>
 			<?php
@@ -156,8 +146,6 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
 			</label>
         <?php }
 		//END public function settings_field_input_checkbox($args)
-		
-		
 		public function settings_field_input_checkbox($args)
         { ?>
 			<?php
@@ -186,8 +174,6 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
 			</label>
         <?php }
 		//END public function settings_field_input_checkbox($args)
-		
-
         public function settings_field_input_checkbox_f($args)
         { ?>
             <?php
@@ -215,7 +201,6 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
                 ?>
             </label>
         <?php }
-
         public function settings_field_input_checkbox_aut($args)
         { ?>
             <?php
@@ -244,8 +229,6 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
             </label>
         <?php }
         //END public function settings_field_input_checkbox1($args)
-
-
 		public function settings_field_input_checkbox1($args)
         { ?>
 			<?php
@@ -274,27 +257,22 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
 			</label>
         <?php }
 		//END public function settings_field_input_checkbox1($args)
-
         public function settings_field_input_textarea($args)
         {
-             //Get the field name from the $args array
-             $field = $args['field']; 
-			
-             //Get the value of this setting
-             $value = get_option($field);
-			
-             //echo a proper input type="text" 
-             echo sprintf('<textarea class="form-control" placeholder="/* Enter Your Custom CSS Here */" rows="6" cols="120" name="%s" id="%s" />%s</textarea>', $field, $field, $value);
+            //Get the field name from the $args array
+            $field = $args['field']; 
+            //Get the value of this setting
+            $value = get_option($field);
+            //echo a proper input type="text" 
+            echo sprintf('<textarea class="form-control" placeholder="/* Enter Your Custom CSS Here */" rows="6" cols="120" name="%s" id="%s" />%s</textarea>', $field, $field, $value);
         } 
         //END public function settings_field_input_textarea($args)
-		
         public function add_menu()
         {            
             add_menu_page(__('Dynamic Post'), 'Dynamic Post', 'manage_options', 'dynamic_post', array(&$this, 'plugin_settings_page'),'dashicons-visibility');
             //add_submenu_page('dynamic_post', __('Dynamic Post Submenu'), 'Dynamic Post Submenu', 'manage_options', 'dynamic_post_submenu', array(&$this, 'plugin_submenu_page'), 'dashicons-visibility' );
         } 
         //END public function add_menu()
-
         /**
          * Menu Callback
         */		
@@ -317,20 +295,15 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
             include(sprintf("%s/submenu_template/submenu_options.php", dirname(__FILE__)));    
         }*/       
         // END public function plugin_settings_page()
-
     } 
     // END class WP_Plugin_Dynamic_Post_Settings
 } 
 // END if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
-
-
 /******************** Shortcodes ************************************/
-
 // Function to create Shortcode for Articles
 function create_dynamic_post_shortcode($atts)
 {
     global $post;
-
     $get_current_month = date('n');
     $get_current_year = date('Y');
     $post_start_date = get_option( 'post_start_date' );
@@ -345,7 +318,6 @@ function create_dynamic_post_shortcode($atts)
     array(
         'cat' => '',
     ), $atts );
-
     $args = array(
                     'category_name' => $get_shortcode_atts['cat'], 
                     'monthnum' => $get_current_month,
@@ -355,12 +327,9 @@ function create_dynamic_post_shortcode($atts)
                     'category__in' => $exclude_uncategorized,
                     'post_status'=>'publish',
                     'posts_per_page'=>-1
-                );	
-	
+                );
     $output = '';
-
     $posts = get_posts($args);
-	
     if ($posts && $post_start_date == $json->start_date && $json->message == 'Valid Licensed API Key; Articles found')
     {
         foreach ($posts as $post) 
@@ -372,7 +341,6 @@ function create_dynamic_post_shortcode($atts)
             $text = wp_trim_words( $text, $excerpt_length );
             $read_full_article = '<p class="link-more"><a href="'.get_permalink( $post->ID ).'" class="more-link">Read Full Article</a><p>';
             //$meta_img = get_post_meta( get_the_ID(), 'featured_img', TRUE );
-
             $output .= '<article id="post-'.$post->ID.'" class="post-'.$post->ID.'">
                                 <div class="entry-meta">
                                         <span class="screen-reader-text">Posted on</span>
@@ -423,31 +391,23 @@ function create_dynamic_post_shortcode($atts)
     return $output;
 }
 add_shortcode('dynamic-post', 'create_dynamic_post_shortcode');
-
-
-
 // Function to create Shortcode for Archives
 function create_dynamic_post_shortcode_archive($atts_archive)
 {
     global $post_archive;
-
     $get_cat_name_archive = get_the_category( $post->ID );
     $get_current_month_archive = date("M", strtotime( $post_archive->post_date ));
     $get_current_year_archive = date("Y", strtotime( $post_archive->post_date ));
-
     $class = new Post_Type_Dynamic_Post;                               
     $json = $class->return_result();
-
     $get_shortcode_atts_archive = shortcode_atts(
     array(
         'cat' => $get_cat_name_archive,
         'month' => $get_current_month_archive,
         'year' => $get_current_year_archive,
     ), $atts_archive );	
-
     $exclude_args = array ('exclude'=>1,'fields'=>'ids');   
     $exclude_uncategorized = get_terms('category',$exclude_args);
-
     $args_archive = array(
                             'category_name' => $get_shortcode_atts_archive['cat'], 
                             'monthnum' => $get_shortcode_atts_archive['month'], 
@@ -457,12 +417,9 @@ function create_dynamic_post_shortcode_archive($atts_archive)
                             'category__in' => $exclude_uncategorized,
                             'post_status'=>'publish',
                             'posts_per_page'=>-1 
-                        );	
-				
+                        );
     $output_archive = '';
-    
     $posts_archive = get_posts($args_archive);
-
     if ( $posts_archive && $json->message == 'Valid Licensed API Key; Articles found' )
     {
         foreach ($posts_archive as $post_archive) 
@@ -473,7 +430,6 @@ function create_dynamic_post_shortcode_archive($atts_archive)
             $excerpt_length_archive = apply_filters( 'excerpt_length', 55 );
             $text_archive = wp_trim_words( $text_archive, $excerpt_length_archive );
             $read_full_article_archive = '<p class="link-more"><a href="'.get_permalink( $post_archive->ID ).'" class="more-link">Read Full Article</a><p>';
-
             $output_archive .= '<article id="post-'.$post->ID.'" class="post-'.$post->ID.'">
                                         <div class="entry-meta">
                                                 <span class="screen-reader-text">Posted on</span>
@@ -498,5 +454,4 @@ function create_dynamic_post_shortcode_archive($atts_archive)
     return $output_archive;
 }
 add_shortcode('dynamic-posts', 'create_dynamic_post_shortcode_archive');
-
 ?>

@@ -1,22 +1,17 @@
 <?php
-error_reporting(0);
 /*
 Plugin Name: Dynamic Post
 Plugin URI: https://www.service2client.com/dynamicpost
 Description: Auto post Service2Clients Dynamic Content articles to your blog on a monthly basis.
-Version: 2.7
+Version: 2.8
 Author: Service2Client
 Author URI: https://www.service2client.com
 License: GPL2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
-
-//error_reporting(E_ALL ^ E_NOTICE);
-//error_reporting(E_ALL);
-
+error_reporting(0);
 $pluginpath= plugin_dir_url(__FILE__);
 define('PLUGIN_PATH_DP', $pluginpath );
-
 if(!class_exists("WP_Plugin_Dynamic_Post"))
 {
     class WP_Plugin_Dynamic_Post
@@ -30,16 +25,13 @@ if(!class_exists("WP_Plugin_Dynamic_Post"))
             // Initialize Settings
             require_once plugin_dir_path(__FILE__)."settings.php";
             $WP_Plugin_Dynamic_Post_Settings = new WP_Plugin_Dynamic_Post_Settings();
-
             // Register custom post type dynamic post
             require_once(sprintf("%s/post-types/post_type_dynamic_post.php", dirname(__FILE__)));
             $Post_Type_Dynamic_Post = new Post_Type_Dynamic_Post();
-
             $plugin = plugin_basename(__FILE__);
             add_filter("plugin_action_links_$plugin", array( $this, 'plugin_settings_link' ));
         }
         // END public function __construct
-
         /**
          * Activate the plugin
         */
@@ -48,7 +40,6 @@ if(!class_exists("WP_Plugin_Dynamic_Post"))
             // Do nothing
         }
         // END public static function activate
-
         /**
          * Deactivate the plugin
         */          
@@ -57,7 +48,6 @@ if(!class_exists("WP_Plugin_Dynamic_Post"))
             //die();
         }
         // END public static function deactivate
-
         // Add the settings link to the plugins page
         function plugin_settings_link($links)
         {
@@ -203,24 +193,18 @@ if(!class_exists("WP_Plugin_Dynamic_Post"))
             array_unshift($links, $settings_link);
             return $links;
         }
-
-
     }
     // END class WP_Plugin_Dynamic_Post
 }
 // END if(!class_exists('WP_Plugin_Dynamic_Post'))
-
-
 if(class_exists('WP_Plugin_Dynamic_Post'))
 {
     // Installation and uninstallation hooks
     register_activation_hook(__FILE__, array('WP_Plugin_Dynamic_Post', 'activate'));
     register_deactivation_hook(__FILE__, array('WP_Plugin_Dynamic_Post', 'deactivate'));
-
     // instantiate the plugin class
     $wp_plugin_dynamic_post = new WP_Plugin_Dynamic_Post();
 }
-
 // Function to include Plugin Admin CSS & JS
 function include_dynamic_post_scripts_for_backend()
 {
@@ -231,13 +215,11 @@ function include_dynamic_post_scripts_for_backend()
 	wp_enqueue_script('bootstrap-toggle.min', PLUGIN_PATH_DP . 'assets/js/bootstrap-toggle.min.js');
 	wp_enqueue_script('bootstrap', PLUGIN_PATH_DP . 'assets/js/bootstrap.js');
 }
-
 function include_dynamic_post_scripts_for_frontend(){
     wp_register_style( 'dc-frontend-stlye', PLUGIN_PATH_DP. 'assets/css/dc-frontend-style.css');
     wp_enqueue_style( 'dc-frontend-stlye' );
 }
 add_action( 'wp_enqueue_scripts', 'include_dynamic_post_scripts_for_frontend' );
-
 //Function to display Custom CSS
 add_action( 'wp_head', 'display_custom_css' );
 function display_custom_css()
@@ -254,7 +236,6 @@ function display_custom_css()
     <?php
     }
 }
-
 //Function to Hide Images inside the post content
 add_action( 'wp_head', 'display_custom_css_to_hide_image' );
 function display_custom_css_to_hide_image()
@@ -271,7 +252,6 @@ function display_custom_css_to_hide_image()
             </style>
         <?php
         }
-
         $featured = get_option( 'feat_ured' );
         if ( $featured == 1 )
         { ?>
@@ -283,7 +263,6 @@ function display_custom_css_to_hide_image()
         }
     }
 }
-
 //Function to add Meta Data in Header
 add_action( 'wp_head', 'meta_keywords_and_desc' );
 function meta_keywords_and_desc()
@@ -309,13 +288,11 @@ function wpse8170_get_posts_count() {
     global $wp_query;
     return $wp_query->post_count;
 }
-
 //Function to Add disclaimer text after post content
 add_action( 'wp_footer', 'display_disclaimer_summary' );
 function display_disclaimer_summary($content)
 {
     global $post;
-
     if ( is_page() )
     {
         if( isset($post->post_content) )
@@ -325,22 +302,18 @@ function display_disclaimer_summary($content)
                 $array_to = array('\'',"\\",'<script>','</script>','<p>');
                 $array_with = array('"','','','','<p class="disc">');
                 $get_disclaimer_summary =  str_replace($array_to, $array_with, get_option( 'disclaimer_summary' ));
-
                 if (have_posts()) :
-
                     echo '<script>';
                     echo "var get_disclaimer_summary = '$get_disclaimer_summary';";
                     echo 'jQuery( ".articles" ).';
                     echo "append(get_disclaimer_summary)";
                     echo '</script>';
-
                 endif;
             }
         }
     }
     return $content;
 }
-
 //Function to display disclaimer article after individual post content
 add_filter('the_content', 'display_disclaimer_article_after_individual_post_content');
 function display_disclaimer_article_after_individual_post_content($content)
@@ -351,17 +324,14 @@ function display_disclaimer_article_after_individual_post_content($content)
         $class = new Post_Type_Dynamic_Post;
         $json = $class->return_result();
         $category = get_the_category();
-
         //echo '<pre>';
         //print_r($category);
         $catArray = array();
         foreach ($category as $catNames) {
             $catArray[] = $catNames->cat_name;
         }
-
         //$get_curr_cat = $category[0]->cat_name;
         $display_disclaimer_article='';
-
         foreach($json->articlelist as $dyc)
         {
             $get_api_cat = $dyc->category;
@@ -378,7 +348,6 @@ function display_disclaimer_article_after_individual_post_content($content)
     else
         return $content;
 }
-
 /*add_action( 'wp_head', 'update_if_free' );
 function update_if_free()
 {
@@ -386,7 +355,6 @@ function update_if_free()
     $api_value = $class->get_api_type();
     if($api_value == 'Free API Key')
     {
-
     }
 }*/
 // Hook my above function to the pre_get_posts action
@@ -397,7 +365,6 @@ function my_modify_main_query( $query )
     $current_month = date('n');
     $class = new Post_Type_Dynamic_Post;
     $json = $class->return_result();
-
     if ( is_home() )
     {
         if($json->message == 'Free API Key Articles')
@@ -416,7 +383,6 @@ function my_modify_main_query( $query )
     }
     return $query;
 }*/
-
 add_action('wp_ajax_dynaDeactivatefinal', 'dynaDeactivatefinal');
 function dynaDeactivatefinal(){
     $reason = $_POST['reason'];
@@ -449,7 +415,6 @@ function dynaDeactivatefinal(){
      a{
       color:#382F2E;
     }
-
     p, h1{
       color:#382F2E;
       margin:0;
@@ -461,7 +426,6 @@ function dynaDeactivatefinal(){
       font-weight:normal;
       line-height:19px;
     }
-
     a.link1{
       color:#382F2E;
     }
@@ -470,7 +434,6 @@ function dynaDeactivatefinal(){
       text-decoration:none;
       color:#ffffff;
     }
-
     h2{
       text-align:left;
        color:#222222; 
@@ -480,7 +443,6 @@ function dynaDeactivatefinal(){
     div,p,ul,h1{
       margin:0;
     }
-
     .bgBody{
       background: #ffffff;
     }
@@ -525,7 +487,6 @@ td[class="spechide"]
 }
     
 @media only screen and (max-width:540px) 
-
 {
         
 table[class="MainContainer"], td[class="cell"] 
@@ -563,9 +524,7 @@ td[class="spechide"]
         
         }
 }
-
     </style>
-
 <script type="colorScheme" class="swatch active">
 {
     "name":"Default",
@@ -576,7 +535,6 @@ td[class="spechide"]
     "title":"222222"
 }
 </script>
-
   </head>
   <body paddingwidth="0" paddingheight="0"   style="padding-top: 0; padding-bottom: 0; padding-top: 0; padding-bottom: 0; background-repeat: repeat; width: 100% !important; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; -webkit-font-smoothing: antialiased;" offset="0" toppadding="0" leftpadding="0">
     <table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0" class="tableContent" align="center"  style="font-family:Helvetica, Arial,serif;">
@@ -638,9 +596,7 @@ td[class="spechide"]
                               </div>
                             </td>
                           </tr>
-
                           <tr><td height="15"> </td></tr>
-
                           <tr>
                             <td align="left">
                               <div class="contentEditableContainer contentTextEditable">
@@ -653,7 +609,6 @@ td[class="spechide"]
                               </div>
                             </td>
                           </tr>
-
                           <tr><td height="55"></td></tr>
                         </table>
         </div>
@@ -685,7 +640,6 @@ td[class="spechide"]
     <tr><td height="88"></td></tr>
   </tbody>
 </table>
-
         </div>
         
         <!-- =============================== footer ====================================== -->
@@ -708,8 +662,7 @@ td[class="spechide"]
   </tbody>
 </table>
       </body>
-      </html>
-';
+      </html>';
         $headers = 'MIME-Version: 1.0'."\r\n";
         $headers.= 'Content-type: text/html; charset=iso-8859-1'."\r\n"; 
         wp_mail( $email, $subject, $body,$headers);
@@ -720,6 +673,5 @@ td[class="spechide"]
         $response = array('success'=>false,'email' => false,'plugin' => 'activated');
     }
     echo json_encode($response);
-
     wp_die();
 }

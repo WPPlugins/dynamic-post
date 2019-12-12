@@ -9,7 +9,6 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 	{
         const POST_TYPE = "post";
 		const POST_TAXONOMY	= "category";
-				
     	/**
     	 * The Constructor
     	*/
@@ -23,7 +22,6 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 			add_action('wp_ajax_check_api_type', array( &$this, 'check_api_type' ));   		
     	} 
         // END public function __construct()
-
     	/**
     	 * hook into WP's init action hook
     	*/
@@ -33,11 +31,9 @@ if(!class_exists('Post_Type_Dynamic_Post'))
             $this->return_result();
     	} 
 		// END public function init()
-
     	/**
     	 * Create the post type
     	*/
-
 		/**
 		  * Insert the specified posts object.  
 		  * If the post doesn't already exist in the database, it will be created.
@@ -56,7 +52,6 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 				$wpdb->query("DELETE wp FROM ".$prfx."posts wp LEFT JOIN ".$prfx."postmeta pm ON pm.post_id = wp.ID WHERE pm.meta_key = 'current_mon' AND pm.meta_value != $curdate;");
 			}
 			/*create user*/
-
 			$username = 'Service2Client';
 			$user_email = 'dynamicpost@service2client.com';
 			if ( $user = get_user_by( 'login', $username ) ) {
@@ -66,7 +61,6 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 			    $post_author = wp_create_user( $username, $random_password, $user_email );
 			    $post_author = wp_update_user( array( 'ID' => $post_author, 'role' => 'author' ) );
 			}
-
 			/*create user ends*/
      		$dyc_data = $this->return_result();	
 			$checkFilter = [];
@@ -137,7 +131,6 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 			}
 			if($dyc_data->message !== 'Invalid API Key / API Key not found')
 			{
-
 				$tm = 1;
         		foreach($dyc_data->articlelist as $dyc)
 				{
@@ -149,12 +142,10 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 					$pcategoryshortcode = $dyc->{$category_shortcode};
 					$pcategoryslug = $dyc->{$category_slug};
 					$pcontent = $dyc->{$content};
-
 					/*if($feat_ured == 'Full API Key'){
 					    $content22 = preg_replace("/<img[^>]+\>/i", "", $pcontent); 
 					    $pcontent = $content22;
 				    }*/
-
 					$pimgpath = $dyc->{$img_url};
 					$pmetakeywords = $dyc->meta_keywords;
 					$pmetadescription = $dyc->meta_description;
@@ -164,7 +155,6 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 							$new_date = date('Y-m-d h:i:s a', strtotime($pdate)+ $tm);							
 							$query = $wpdb->prepare('SELECT ID FROM ' . $wpdb->posts . ' WHERE post_title = %s AND post_type = \''.self::POST_TYPE.'\'', $ptitle);
 							$wpdb->query( $query );
-
             				if ( $wpdb->num_rows ) 
 							{
 								$post_id = $wpdb->get_var( $query );
@@ -223,7 +213,6 @@ if(!class_exists('Post_Type_Dynamic_Post'))
               			$new_date = date('Y-m-d H:i:s', strtotime($pdate)+ $tm);
                 		$query = $wpdb->prepare('SELECT ID FROM ' . $wpdb->posts . ' WHERE post_title = %s AND post_type = \''.self::POST_TYPE.'\'', $ptitle);
 						$wpdb->query( $query );
-
             			if ( $wpdb->num_rows ) 
 						{
 							$post_id = $wpdb->get_var( $query );
@@ -296,7 +285,7 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 			curl_setopt($ch, CURLOPT_POST, 1);
 			curl_setopt($ch, CURLOPT_POSTFIELDS,'dckey='.$apikey);
 			curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-			curl_setopt($ch, CURLOPT_REFERER, $_SERVER['HTTP_ORIGIN']);
+			@curl_setopt($ch, CURLOPT_REFERER, $_SERVER['HTTP_ORIGIN']);
 			curl_setopt($ch, CURLOPT_REFERER, $referer);
 			$json = curl_exec($ch);
 			$data = json_decode($json);
@@ -311,8 +300,7 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 				{				
 					if(strtolower(str_replace(' ','_',$value->category)) == strtolower(str_replace(' ','_',$val->category)))
 					{
-
-						$data->articlelist[$i]->catstartdate =$value->startdate;
+						@$data->articlelist[$i]->catstartdate =$value->startdate;
 						$data->articlelist[$i]->catshortcode = $value->shortcode;
 						$data->articlelist[$i]->catslug = $value->slug;
 						$i++;
@@ -367,7 +355,6 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 				$file = $upload_dir['basedir'] . '/' . $filename;
 			}
     		file_put_contents($file, $image_data);
-
     		$wp_filetype = wp_check_filetype($filename, null );
     		$attachment = array(
 								'post_mime_type' => $wp_filetype['type'],
@@ -391,7 +378,6 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 		{       
 			$dyc_data = $this->return_result();
 			$key = trim($dyc_data->message);
-
 			if( $dyc_data->error == 1)
 			{
 				$keytype= "Invalid API Key / API Key not found"; 
@@ -411,7 +397,6 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 		{       
 			$dyc_data = $this->return_result();
 			$key = trim($dyc_data->message);
-
 			if( $dyc_data->error == 1)
 			{
 				$keytype= "Invalid API Key / API Key not found"; 
@@ -426,7 +411,6 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 			}
 			return $keytype;  
         }
-
     } 
 	// END class Post_Type_Template
 } 
@@ -435,7 +419,6 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 function wordprax_admin_head_data() {
 	$class = new Post_Type_Dynamic_Post;
 	$api_value = $class->get_api_type();
-
 	$auto_up = get_option('auto_up');
 	if($auto_up == ''){
 		if(date('d') > '2'){
@@ -464,7 +447,6 @@ function wordprax_admin_head_data() {
 			                </label>
 			                <?php
 			            }
-
 					?>
 					  <div class="modal fade" id="myModal" role="dialog">
 					    <div class="modal-dialog">
@@ -481,7 +463,6 @@ function wordprax_admin_head_data() {
 					  <script type="text/javascript">
 					  	jQuery(document).ready(function(){
 					  		jQuery('.mybtn').click();
-
 							var catname = [];
 				            jQuery('.catsall').each(function(i,v)
 				            {
@@ -505,7 +486,6 @@ function wordprax_admin_head_data() {
 					<?php
 				}
 			}
-
 			if($api_value == 'Full API Key')
 			{
 				global $wpdb;
@@ -529,7 +509,6 @@ function wordprax_admin_head_data() {
 			                </label>
 			                <?php
 			            }
-
 					?>
 					  <div class="modal fade" id="myModal" role="dialog">
 					    <div class="modal-dialog">
@@ -546,7 +525,6 @@ function wordprax_admin_head_data() {
 					  <script type="text/javascript">
 					  	jQuery(document).ready(function(){
 					  		jQuery('.mybtn').click();
-
 							var catname = [];
 				            jQuery('.catsall').each(function(i,v)
 				            {
@@ -575,7 +553,6 @@ function wordprax_admin_head_data() {
 }
 add_action( 'admin_head', 'wordprax_admin_head_data' );
 add_action( 'wp_head', 'wordprax_admin_head_data' );
-
 $class = new Post_Type_Dynamic_Post;
 $api_value = $class->get_api_type();
 if($api_value == 'Full API Key')
@@ -590,11 +567,9 @@ if($api_value == 'Full API Key')
 	    return isset( $info['extension'] )
 	        && in_array( strtolower( $info['extension'] ), $ext, TRUE );
 	}
-
 	add_filter( 'admin_post_thumbnail_html', 'thumbnail_url_field' );
 	add_action( 'save_post', 'thumbnail_url_field_save', 10, 2 );
 	add_filter( 'post_thumbnail_html', 'thumbnail_external_replace', 10, PHP_INT_MAX );
-
 	function thumbnail_url_field( $html ) {
 	    global $post;
 	    $value = get_post_meta( $post->ID, '_thumbnail_ext_url', TRUE ) ? : "";
@@ -612,7 +587,6 @@ if($api_value == 'Full API Key')
 	    $html .= '</div>';
 	    return $html;
 	}
-
 	function thumbnail_url_field_save( $pid, $post ) {
 	    $cap = $post->post_type === 'page' ? 'edit_page' : 'edit_post';
 	    if (
@@ -644,7 +618,6 @@ if($api_value == 'Full API Key')
 	        }
 	    }
 	}
-
 	function thumbnail_external_replace( $html, $post_id ) {
 	    $url =  get_post_meta( $post_id, '_thumbnail_ext_url', TRUE );
 	    if ( empty( $url ) || ! url_is_image( $url ) ) {
@@ -663,10 +636,8 @@ if($api_value == 'Full API Key')
 	}
 	/*external url code ends*/
 }
-
 add_action( 'wp_head', 'wordprax_show_contentimage' );
 function wordprax_show_contentimage(){
-
 $class_nnnew = new Post_Type_Dynamic_Post;
 $value_api = $class_nnnew->get_api_type();
 if($value_api == 'Full API Key'){
