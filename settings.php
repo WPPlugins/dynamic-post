@@ -24,6 +24,7 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
         	register_setting('wp_plugin_dynamic_post-group', 'api_key');
 			register_setting('wp_plugin_dynamic_post-group', 'hide_images');
             register_setting('wp_plugin_dynamic_post-group', 'hide_metadata');
+            register_setting('wp_plugin_dynamic_post-group', 'canonical_metadata');
             register_setting('wp_plugin_dynamic_post-group', 'feat_ured');
 			register_setting('wp_plugin_dynamic_post-group', 'auto_up');
 			register_setting('wp_plugin_dynamic_post-group', 'content_css');
@@ -95,6 +96,18 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
 										'field' => 'hide_metadata'
 									)
 			 					); 
+            
+            add_settings_field(
+                                'wp_plugin_dynamic_post-canonical_metadata',
+                                'Canonical Option',
+                                array(&$this, 'settings_field_input_canonical'),
+                                'wp_plugin_dynamic_post',
+                                'wp_plugin_dynamic_post-section',
+                                array(
+                                        'field' => 'canonical_metadata'
+                                    )
+                                ); 
+
 			add_settings_field(
 								'wp_plugin_dynamic_post-content_css', 
 								'Custom CSS', 
@@ -134,13 +147,19 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
 				$field = $args['field'];   
 
 				//Get the value of this setting
-				$value = get_option($field);
+				//$value = get_option($field);
+                $value = get_option( 'terms_of_use' );
 
 				//echo a proper input type="checkbox"
 				$checked = get_option( 'terms_of_use' ) ? 'checked="checked"' : '';
 		 	?>
 			<label class="custom-control custom-checkbox">
-				<input type="checkbox" id="terms_of_use" name="terms_of_use" class="custom-control-input" <?php if (get_option( 'terms_of_use' ) == 1) { ?> disabled <?php } ?> value="1" <?php checked(1, get_option('terms_of_use'), true); ?> >
+				<input type="checkbox" id="terms_of_use" name="terms_of_use" class="custom-control-input" 
+                value="1" 
+                <?php checked( 1, get_option('terms_of_use'), true );
+                //echo ( get_option( 'terms_of_use' ) == 1 ) ? " disabled" : "";
+                ?>
+                >
 				<span class="custom-control-indicator"></span>
 				I have read and accept the <a href="#" data-toggle="modal" data-target="#terms_of_service_modal" id="terms_of_service">Terms of Service</a>
 			</label>
@@ -256,7 +275,35 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
 				?>
 			</label>
         <?php }
-		//END public function settings_field_input_checkbox1($args)
+        public function settings_field_input_canonical($args)
+        { ?>
+            <?php
+                //Get the field name from the $args array
+                $field = $args['field'];   
+
+                //Get the value of this setting
+                $value = get_option($field);
+
+                //echo a proper input type="checkbox"
+                $checked = get_option( 'canonical_metadata' ) ? 'checked="checked"' : '';
+            ?>
+            <label class="custom-control custom-checkbox">
+                <input type="checkbox" name="canonical_metadata" class="custom-control-input" value="1" 
+                <?php checked(1, get_option('canonical_metadata'), true); ?> >
+                <span class="custom-control-indicator"></span>
+                <?php
+                    if( get_option( 'canonical_metadata' ) == 1 )
+                    {
+                        echo "Turn off Dynamicontent.net canonical. (Leave on if concerned about Google Duplicate Content)";
+                    }
+                    else
+                    {
+                        //echo "Turn off Dynamicontent.net canonical. (Leave on if concerned about Google Duplicate Content)";
+                    }
+                ?>
+            </label>
+        <?php }
+		//END public function settings_field_input_canonical($args)
         public function settings_field_input_textarea($args)
         {
             //Get the field name from the $args array

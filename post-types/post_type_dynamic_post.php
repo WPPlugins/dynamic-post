@@ -44,28 +44,33 @@ if(!class_exists('Post_Type_Dynamic_Post'))
     	public function insert_dynamic_posts($post)
 		{   
 			global $wpdb;
-			$class_nnnew = new Post_Type_Dynamic_Post;
-			$feat_ured = $class_nnnew->get_api_type();
-			$curdate = date('Y-m');
+			$class_nnnew 	= new Post_Type_Dynamic_Post;
+			$feat_ured 		= $class_nnnew->get_api_type();
+			$curdate 		= date('Y-m');
+			$nxtMonths 		= date('Y-m', strtotime('+3 month', time()));
 			$prfx = $wpdb->prefix;
-			if($feat_ured == 'Free API Key'){
+			if( $feat_ured == 'Free API Key' ){
 				$wpdb->query("DELETE wp FROM ".$prfx."posts wp LEFT JOIN ".$prfx."postmeta pm ON pm.post_id = wp.ID WHERE pm.meta_key = 'current_mon' AND pm.meta_value != $curdate;");
 			}
 			/*create user*/
-			$username = 'Service2Client';
+			$username 	= 'Service2Client';
 			$user_email = 'dynamicpost@service2client.com';
-			if ( $user = get_user_by( 'login', $username ) ) {
+			if( $user = get_user_by( 'login', $username ) ){
 				$post_author = $user->ID;
-			} else {
+			}else{
 			    $random_password = wp_generate_password( $length=12, $include_standard_special_chars=false );
 			    $post_author = wp_create_user( $username, $random_password, $user_email );
 			    $post_author = wp_update_user( array( 'ID' => $post_author, 'role' => 'author' ) );
 			}
 			/*create user ends*/
-     		$dyc_data = $this->return_result();	
-			$checkFilter = [];
-			$i=0;	
-			$data=[];
+     		$dyc_data 		= $this->return_result();
+			$checkFilter 	= [];
+			$i 				= 0;
+			$data 			= [];
+			/*
+			print_r( $dyc_data ); 
+			exit();
+			*/
 			foreach($dyc_data->articlelist as $k => $value)
 			{
 				$cats_get = array();
@@ -134,21 +139,24 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 				$tm = 1;
         		foreach($dyc_data->articlelist as $dyc)
 				{
-					$ptitle = $dyc->title;
-					$pdate = $dyc->{$date};
+					$ptitle 	= $dyc->title;
+					$pdate 		= $dyc->{$date};
 					//$pdate = date('Y-m-d');
 					$pstartdate = $dyc->{$start_date};
-					$pcategory = $dyc->{$category};
+					$pcategory 	= $dyc->{$category};
 					$pcategoryshortcode = $dyc->{$category_shortcode};
 					$pcategoryslug = $dyc->{$category_slug};
 					$pcontent = $dyc->{$content};
-					/*if($feat_ured == 'Full API Key'){
-					    $content22 = preg_replace("/<img[^>]+\>/i", "", $pcontent); 
-					    $pcontent = $content22;
-				    }*/
-					$pimgpath = $dyc->{$img_url};
-					$pmetakeywords = $dyc->meta_keywords;
-					$pmetadescription = $dyc->meta_description;
+					/*
+					if($feat_ured == 'Full API Key'){
+				    $content22 = preg_replace("/<img[^>]+\>/i", "", $pcontent); 
+				    $pcontent = $content22;
+				    }
+				    */
+					$pimgpath 			= $dyc->{$img_url};
+					$pmetakeywords 		= $dyc->meta_keywords;
+					$pmetadescription 	= $dyc->meta_description;
+					$canonical_url 		= isset( $dyc->canonical_url ) ? $dyc->canonical_url : '';
 					if(is_array($checkFilter))
 					{
 							global $user_ID;
@@ -166,11 +174,12 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 								update_post_meta( $post_id, 'post_start_date', $pstartdate );
 								update_post_meta( $post_id, 'category_shortcode', $pcategoryshortcode );
 								update_post_meta( $post_id, 'category_slug', $pcategoryslug );
+								update_post_meta( $post_id, 'canonical_url', $canonical_url );
 								if($feat_ured == 'Full API Key'){
 									update_post_meta( $post_id, '_thumbnail_ext_url', $pimgpath );
 									update_post_meta( $post_id, '_thumbnail_id', 'by_url' );
-								}
-								update_post_meta( $post_id, 'current_mon', $curdate );
+								}								
+								update_post_meta( $post_id, 'current_mon', $nxtMonths ); //$curdate
             				}
 							else
 							{
@@ -199,11 +208,12 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 								add_post_meta($post_id, 'post_start_date', $pstartdate);
 								add_post_meta($post_id, 'category_shortcode', $pcategoryshortcode);
 								add_post_meta($post_id, 'category_slug', $pcategoryslug);
+								add_post_meta( $post_id, 'canonical_url', $canonical_url );
 								if($feat_ured == 'Full API Key'){
 									add_post_meta($post_id, '_thumbnail_ext_url', $pimgpath );
 									add_post_meta($post_id, '_thumbnail_id', 'by_url' );
 								}
-								add_post_meta($post_id, 'current_mon', $curdate);
+								add_post_meta($post_id, 'current_mon', $nxtMonths); //$curdate
            						//$this->generate_featured_image_by_url($pimgpath,$post_id);
                  			}
 					}
@@ -224,27 +234,29 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 							update_post_meta( $post_id, 'post_start_date', $pstartdate );
 							update_post_meta( $post_id, 'category_shortcode', $pcategoryshortcode );
 							update_post_meta( $post_id, 'category_slug', $pcategoryslug );
+							update_post_meta( $post_id, 'canonical_url', $canonical_url );
 							if($feat_ured == 'Full API Key'){
 								update_post_meta( $post_id, '_thumbnail_ext_url', $pimgpath );
 								update_post_meta( $post_id, '_thumbnail_id', 'by_url' );
 							}
-							update_post_meta( $post_id, 'current_mon', $curdate );
+							
+							update_post_meta( $post_id, 'current_mon', $nxtMonths ); //$curdate
             			}
 						else
 						{
 							$args =  array(
-											'post_author'       =>    $post_author,
-											'post_name'         =>    $ptitle,
-											'post_title'        =>    $ptitle,
-											'post_content'      =>    $pcontent,
-											'post_date'         =>    $new_date,
-											'meta_keywords'     =>    $pmetakeywords,
-											'meta_description'  =>    $pmetadescription,
-											'post_start_date'   =>    $pstartdate,
-											'category_shortcode'=>    $pcategoryshortcode,
-											'post_category' => array($pcategory,'Blog'),
-											'post_status'       =>    'publish',
-											'post_type'         =>    self::POST_TYPE,
+											'post_author'       => $post_author,
+											'post_name'         => $ptitle,
+											'post_title'        => $ptitle,
+											'post_content'      => $pcontent,
+											'post_date'         => $new_date,
+											'meta_keywords'     => $pmetakeywords,
+											'meta_description'  => $pmetadescription,
+											'post_start_date'   => $pstartdate,
+											'category_shortcode'=> $pcategoryshortcode,
+											'post_category' 	=> array($pcategory,'Blog'),
+											'post_status'       => 'publish',
+											'post_type'         => self::POST_TYPE,
 							 			);
 							// 'featured_img'		=>    $pimgpath, removed
 							//in place of post_category line this was used--> 'category_slug'		=>    $pcategoryslug,
@@ -257,11 +269,12 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 							add_post_meta($post_id, 'post_start_date', $pstartdate);
 							add_post_meta($post_id, 'category_shortcode', $pcategoryshortcode);
 							add_post_meta($post_id, 'category_slug', $pcategoryslug);
+							add_post_meta( $post_id, 'canonical_url', $canonical_url );
 							if($feat_ured == 'Full API Key'){
 								add_post_meta($post_id, '_thumbnail_ext_url', $pimgpath );
 								add_post_meta($post_id, '_thumbnail_id', 'by_url' );
 							}
-							add_post_meta($post_id, 'current_mon', $curdate);
+							add_post_meta($post_id, 'current_mon', $nxtMonths); //$curdate
 						    //$this->generate_featured_image_by_url($pimgpath,$post_id);
                  		}
             		}
@@ -375,20 +388,24 @@ if(!class_exists('Post_Type_Dynamic_Post'))
             wp_die();
         }
         public function check_api_type()
-		{       
+		{   
+
 			$dyc_data = $this->return_result();
 			$key = trim($dyc_data->message);
 			if( $dyc_data->error == 1)
 			{
 				$keytype= "Invalid API Key / API Key not found"; 
+				update_option( 'dyc_api_type', 'invalid' );
 			}
 			else if($key == 'Valid Licensed API Key; Articles found' )
 			{
 				$keytype = 'Full API Key';  
+				update_option( 'dyc_api_type', 'full' );
 			}
 			else if($key == 'Free API Key Articles' )
 			{
 				$keytype = 'Free API Key';  
+				update_option( 'dyc_api_type', 'free' );
 			}
 			echo $keytype;  
 			wp_die();
@@ -567,9 +584,9 @@ if($api_value == 'Full API Key')
 	    return isset( $info['extension'] )
 	        && in_array( strtolower( $info['extension'] ), $ext, TRUE );
 	}
-	add_filter( 'admin_post_thumbnail_html', 'thumbnail_url_field' );
+	//add_filter( 'admin_post_thumbnail_html', 'thumbnail_url_field' );
 	add_action( 'save_post', 'thumbnail_url_field_save', 10, 2 );
-	add_filter( 'post_thumbnail_html', 'thumbnail_external_replace', 10, PHP_INT_MAX );
+	//add_filter( 'post_thumbnail_html', 'thumbnail_external_replace', 10, PHP_INT_MAX );
 	function thumbnail_url_field( $html ) {
 	    global $post;
 	    $value = get_post_meta( $post->ID, '_thumbnail_ext_url', TRUE ) ? : "";

@@ -1,4 +1,12 @@
-<?php error_reporting(0); include_dynamic_post_scripts_for_backend(); ?>
+<?php 
+error_reporting(0); 
+include_dynamic_post_scripts_for_backend(); 
+$class  = new Post_Type_Dynamic_Post;
+$json   = $class->return_result();
+/*$saved_cats = get_option('saved_cats');
+print_r( $saved_cats ); 
+exit();*/
+?>
 <div class="main-plugin-container">
     <div class="wrap">
         <div class="dp-section">
@@ -68,9 +76,7 @@
             <hr>
             <div class="row">
                 <?php
-                    $get_full_api_key_from_database = get_option('api_key');
-                    $class = new Post_Type_Dynamic_Post;
-                    $json = $class->return_result();
+                    $get_full_api_key_from_database = get_option('api_key');                   
                     if( $json->message == 'Valid Licensed API Key; Articles found' )
                     { ?>
                         <div class="col-md-6">
@@ -143,12 +149,16 @@
                         <div class="table-responsive">
                             <table class="table table-striped second_options">
                                 <?php
-                                    $class = new Post_Type_Dynamic_Post;
+                                    $saved_cats = get_option('saved_cats');
+                                    /*
+                                    echo '<pre>';
+                                    print_r( $saved_cats );
+                                    echo '</pre>';
+                                    */
                                     $date = date("d");
                                     $time = new DateTime('now', new DateTimeZone('Asia/Kolkata'));
                                     $time_format = $time->format('h:i:s a m/d/Y');
                                     $get_12_hour_time = date('h:i A', strtotime($time_format));
-                                    $json = $class->return_result();
                                     if ( $json->message == 'Valid Licensed API Key; Articles found' )
                                     {
                                         if ($date == '2' || $date == '02')
@@ -159,7 +169,7 @@
                                                             <tr class="info">
                                                                 <th>
                                                                     <label class="custom-control custom-checkbox">
-                                                                        <input type="checkbox" id="parent" name="check-all" class="custom-control-input">
+                                                                        <input type="checkbox" id="parent" name="check-all" class="custom-control-input" value="1">
                                                                         <span class="custom-control-indicator"></span>Categories
                                                                     </label>
                                                                 </th>
@@ -173,7 +183,7 @@
                                                     <tr>
                                                         <td>
                                                             <label class="custom-control custom-checkbox">
-                                                                <input type="checkbox" name="<?php echo $key; ?>" class="child custom-control-input">
+                                                                <input type="checkbox" name="<?php echo $key; ?>" class="child custom-control-input" value="1">
                                                                 <span class="custom-control-indicator"></span><?php echo $key; ?>
                                                             </label>
                                                         </td>
@@ -203,7 +213,7 @@
                                                     <tr class="info">
                                                         <th>
                                                             <label class="custom-control custom-checkbox">
-                                                                <input type="checkbox" id="parent" name="check-all" class="custom-control-input">
+                                                                <input type="checkbox" id="parent" name="check-all" class="custom-control-input" value="1">
                                                                 <span class="custom-control-indicator"></span>Categories
                                                             </label>
                                                         </th>
@@ -217,7 +227,10 @@
                                                 <tr>
                                                     <td>
                                                         <label class="custom-control custom-checkbox">
-                                                            <input type="checkbox" name="<?php echo $key; ?>" class="child custom-control-input">
+                                                            <input type="checkbox" name="<?php echo $key; ?>" class="child custom-control-input" value="1"
+                                                            <?php 
+                                                            echo ( is_array( $saved_cats ) && in_array( addslashes($key), $saved_cats[0]) ) ? " checked" : " "; ?>
+                                                            >
                                                             <span class="custom-control-indicator"></span><?php echo $key; ?>
                                                         </label>
                                                     </td>
@@ -248,7 +261,7 @@
                                                 <tr class="info">
                                                     <th>
                                                         <label class="custom-control custom-checkbox">
-                                                            <input type="checkbox" id="parent" name="check-all" class="custom-control-input">
+                                                            <input type="checkbox" id="parent" name="check-all" class="custom-control-input" value="1">
                                                             <span class="custom-control-indicator"></span>Categories
                                                         </label>
                                                     </th>
@@ -256,13 +269,12 @@
                                                     <th>Shortcodes</th>
                                                 </tr>
                                             </thead>';
-                                        $json = $class->return_result();
-                                        foreach($json->articlelistnewarray as $key=> $dyc)
+                                        foreach( $json->articlelistnewarray as $key=> $dyc )
                                         { ?>
                                             <tr>
                                                 <td>
                                                     <label class="custom-control custom-checkbox">
-                                                        <input type="checkbox" name="<?php echo $key; ?>" class="child custom-control-input">
+                                                        <input type="checkbox" name="<?php echo $key; ?>" class="child custom-control-input" value="1">
                                                         <span class="custom-control-indicator"></span><?php echo $key; ?>
                                                     </label>
                                                 </td>
@@ -302,14 +314,12 @@
                         </div>
                         <div id="success-message" class="alert alert-success fade in alert-dismissable"></div>
                         <div id="con-refreshButton">
-                            <button type="button" id="refreshButton" class="button button-primary" data-loading-text="<i class='fa fa-refresh fa-spin'></i> Processing articles, Please wait..."> Display Articles in Frontend</button>
+                            <button type="button" id="refreshButton" class="button button-primary" data-loading-text="<i class='fa fa-refresh fa-spin'></i> Processing articles, Please wait..."> Display Articles in Frontends</button>
                             <!--<div class="uil-reload-css hide" style="-webkit-transform:scale(0.19)"><div>-->
                         </div>
                     </div>
                 </div>
-                <?php
-                    $class = new Post_Type_Dynamic_Post;
-                    $json = $class->return_result();
+                <?php                  
                     if( $json->message == 'Valid Licensed API Key; Articles found' )
                     { ?>
                         <div class="panel panel-primary">
@@ -325,9 +335,7 @@
                                                 <th align="left">Shortcodes</th>
                                             </tr>
                                         </thead>
-                                        <?php
-                                            $class = new Post_Type_Dynamic_Post;
-                                            $json = $class->return_result();
+                                        <?php                                            
                                             //echo '<pre>';  print_r($json);die;
                                             foreach($json->articlelistnewarray as $key=> $dyc)
                                             { ?>
@@ -386,9 +394,9 @@
 </div>
 <script>
     jQuery(document).ready(function($)
-    {
+    {//alert('test');
         jQuery('#refreshButton').click(function()
-        {
+        { 
             var catname = [];
             $('.child').each(function(i,v)
             {
@@ -400,28 +408,28 @@
                 var $this = $(this);
                 $this.button('loading');
                 jQuery.ajax({
-                                type: 'POST',
-                                url: "<?php echo esc_url( home_url() ) ?>/wp-admin/admin-ajax.php",
-                                data : {
-                                            data_catgname : catname,
-                                            action : 'api_call',
-                                       },
-                                success: function(data)
-                                {
-                                    $('#refreshButton').show();
-                                    setTimeout(function()
-                                    {
-                                       $this.button('reset');
-                                    });
-                                    $('#success-message').show();
-                                    $("#success-message").html("<i class='fa fa-check-circle fa-3'></i> Articles retrieved ! Please navigate to Posts->All Posts to view the articles.");
-                                    $('.second_options input:checkbox').removeAttr('checked');
-                                    $("#success-message").fadeTo(6000, 500).slideUp(500, function()
-                                    {
-                                        $("#success-message").slideUp(500);
-                                    });
-                                }
-                            });
+                    type: 'POST',
+                    url: "<?php echo esc_url( home_url() ) ?>/wp-admin/admin-ajax.php",
+                    data : {
+                                data_catgname : catname,
+                                action : 'api_call',
+                           },
+                    success: function(data)
+                    {
+                        $('#refreshButton').show();
+                        setTimeout(function()
+                        {
+                           $this.button('reset');
+                        });
+                        $('#success-message').show();
+                        $("#success-message").html("<i class='fa fa-check-circle fa-3'></i> Articles retrieved ! Please navigate to Posts->All Posts to view the articles.");
+                        //$('.second_options input:checkbox').removeAttr('checked');
+                        $("#success-message").fadeTo(6000, 500).slideUp(500, function()
+                        {
+                            $("#success-message").slideUp(500);
+                        });
+                    }
+                });
             }
             else
             {
@@ -435,33 +443,34 @@
     jQuery(document).ready(function($)
     {
         jQuery.ajax({
-                        type: 'POST',
-                        url: "<?php echo esc_url( home_url() ) ?>/wp-admin/admin-ajax.php",
-                        data : {
-                                    action : 'check_api_type',
-                                },
-                                success: function(data)
-                                {
-                                    $('.pluging-type').text(data);
-                                    if(data == 'Free API Key')
-                                    {
-                                        $('div.settings_options_table tr:nth-child(2)').hide()
-                                        $('div.settings_options_table tr:nth-child(3)').hide()
-                                        $('div.settings_options_table tr:nth-child(4)').hide()
-                                    }
-                                    else if(data == 'Full API Key')
-                                    {
-                                        $('div.settings_options_table tr:nth-child(2)').hide()
-                                    }
-                                    else if(data == 'Invalid API Key / API Key not found')
-                                    {
-                                        $('div.settings_options_table tr:nth-child(3)').hide()
-                                        $('div.settings_options_table tr:nth-child(4)').hide()
-                                        $('div.settings_options_table tr:nth-child(5)').hide()
-                                        $('div.settings_options_table tr:nth-child(6)').hide()
-                                    }
-                                }
-                    });
+        type: 'POST',
+        url: "<?php echo esc_url( home_url() ) ?>/wp-admin/admin-ajax.php",
+        data:{
+             action : 'check_api_type',
+             },
+                success: function(data)
+                {
+                    $('.pluging-type').text(data);
+                    if(data == 'Free API Key')
+                    {
+                        //$('div.settings_options_table tr:nth-child(2)').hide()
+                        $('div.settings_options_table tr:nth-child(3)').hide()
+                        $('div.settings_options_table tr:nth-child(4)').hide()
+                        $('div.settings_options_table tr:nth-child(7)').hide()
+                    }
+                    else if(data == 'Full API Key')
+                    {
+                        //$('div.settings_options_table tr:nth-child(2)').hide()
+                    }
+                    else if(data == 'Invalid API Key / API Key not found')
+                    {
+                        $('div.settings_options_table tr:nth-child(3)').hide()
+                        $('div.settings_options_table tr:nth-child(4)').hide()
+                        $('div.settings_options_table tr:nth-child(5)').hide()
+                        $('div.settings_options_table tr:nth-child(6)').hide()
+                    }
+                }
+    });
     });
     jQuery(document).ready(function()
     {

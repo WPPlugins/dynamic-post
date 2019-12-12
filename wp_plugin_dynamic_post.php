@@ -3,7 +3,7 @@
 Plugin Name: Dynamic Post
 Plugin URI: https://www.service2client.com/dynamicpost
 Description: Auto post Service2Clients Dynamic Content articles to your blog on a monthly basis.
-Version: 2.8
+Version: 2.9
 Author: Service2Client
 Author URI: https://www.service2client.com
 License: GPL2
@@ -37,6 +37,7 @@ if(!class_exists("WP_Plugin_Dynamic_Post"))
         */
         public static function activate()
         {
+            update_option( 'canonical_metadata', 1 );
             // Do nothing
         }
         // END public static function activate
@@ -45,6 +46,7 @@ if(!class_exists("WP_Plugin_Dynamic_Post"))
         */          
         public static function deactivate()
         {
+            delete_option( 'terms_of_use' );
             //die();
         }
         // END public static function deactivate
@@ -264,6 +266,21 @@ function display_custom_css_to_hide_image()
     }
 }
 //Function to add Meta Data in Header
+add_filter( 'get_canonical_url', function( $canonical_url, $post ){
+    if(is_single()||is_page()){
+        $canonical_metadata = get_option( 'canonical_metadata' );
+        $apiType =  get_option( 'dyc_api_type' );
+        if( $apiType == "full" ){
+            if( ($canonical_metadata == 1) && (get_post_meta($post->ID,'canonical_url',true) != '') ){
+                $canonical_url = get_post_meta($post->ID,'canonical_url',true);
+            }
+        }else{
+            $canonical_url = get_post_meta($post->ID,'canonical_url',true);
+        }
+    }
+    return $canonical_url;
+}, 10, 2);
+
 add_action( 'wp_head', 'meta_keywords_and_desc' );
 function meta_keywords_and_desc()
 {
@@ -281,9 +298,11 @@ function meta_keywords_and_desc()
             {
                 echo '<meta name="description" content="'.get_post_meta($post->ID,'meta_description',true).'">';
             }
-        }
+        }       
     }
 }
+
+
 function wpse8170_get_posts_count() {
     global $wp_query;
     return $wp_query->post_count;
@@ -675,3 +694,4 @@ td[class="spechide"]
     echo json_encode($response);
     wp_die();
 }
+
