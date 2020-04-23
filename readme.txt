@@ -5,7 +5,7 @@ Donate link: https://www.service2client.com/dynamic-post-donation
 Tags: financial articles,financial content,constant on content,free seo content,syndicate articles,blog content,articles for my blog,financial news,business articles,cpa content,cpa articles,accounting news,newsletter,cpa newsletter,business newsletter,financial newsletter,accountant newsletter
 Requires at least: 3.0
 Tested up to: 5.3.0
-Stable tag: 2.9.0
+Stable tag: 2.10.0
 License: GPLv2 or later, Contact sales@service2client.com for duel licensing options.
 
 Dynamic Post will automatically publish free articles or syndicate articles to your blog once a month. 
@@ -178,6 +178,9 @@ If you want to display articles for a specific date, copy the archive shortcode 
 = 2.9 =
 *This version updates conflicts with JetPack, Elementor Themes, Adds Canonical field, increase free api to 3 months*
 
+= 2.10 =
+*This version updates Auto adds Free API Key*
+
 == Upgrade Notice ==
 
 = 1.1 =
@@ -235,4 +238,7 @@ This version uninstall message.
 This version updates for php 7.2.
 
 = 2.9 =
-*This version updates conflicts with JetPack, Elementor Themes, Adds Canonical field, increase free api to 3 months*
+This version updates conflicts with JetPack, Elementor Themes, Adds Canonical field, increase free api to 3 months
+
+= 2.10 =
+This version updates Auto adds Free API Key

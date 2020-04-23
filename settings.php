@@ -134,10 +134,11 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
             $field = $args['field'];   
 			
             //Get the value of this setting
-            $value = get_option($field);
+            $value = ( get_option($field) ) ? get_option($field) : '79C6DA03-9130-4649-8448-15B4AB2CC7DF';
 			
 			//echo a proper input type="text"
-            echo sprintf('<input type="text" class="form-control" placeholder="/* Enter Your Paid/Free API Key Here */" name="%s" id="%s" value="%s" />', $field, $field, $value);
+            echo sprintf('<input type="text" class="form-control" placeholder="/* Enter Your Paid/Free API Key Here */" 
+                name="%s" id="%s" value="%s" />', $field, $field, $value);
         }
 		//END public function settings_field_input_text($args)
 		public function settings_field_input_checkbox2($args)

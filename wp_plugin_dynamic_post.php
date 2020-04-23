@@ -3,7 +3,7 @@
 Plugin Name: Dynamic Post
 Plugin URI: https://www.service2client.com/dynamicpost
 Description: Auto post Service2Clients Dynamic Content articles to your blog on a monthly basis.
-Version: 2.9
+Version: 2.10
 Author: Service2Client
 Author URI: https://www.service2client.com
 License: GPL2
