@@ -27,9 +27,25 @@ if(!class_exists('Post_Type_Dynamic_Post'))
     	*/
     	public function init()
     	{
-    		// Initialize Post Type and Taxonomy for paid user
-            $this->return_result();
-    	} 
+
+    		//$this->return_result();
+
+    		global $wpdb;
+    		$table_name = $wpdb->prefix.'api_status';
+    		$current_date	= date("Y-m-d");
+    		$results = [];
+			$results = $wpdb->get_results("SELECT * FROM $table_name WHERE `date`= '$current_date' AND `status`= 1");
+			
+			if( empty($results )){
+   				$data_rt = $wpdb->insert($table_name, array(
+					'date' => current_time('mysql', 1),
+					'status' => 1
+				));
+					if($data_rt = true ){
+						$this->return_result();
+					}
+				} 
+		} 
 		// END public function init()
     	/**
     	 * Create the post type
@@ -71,7 +87,9 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 			print_r( $dyc_data ); 
 			exit();
 			*/
-			foreach($dyc_data->articlelist as $k => $value)
+
+			$articlelists = array_reverse($dyc_data->articlelist);
+			foreach($articlelists as $k => $value)
 			{
 				$cats_get = array();
 				$checkFilter[] = $valu;		

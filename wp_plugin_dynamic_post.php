@@ -3,7 +3,7 @@
 Plugin Name: Dynamic Post
 Plugin URI: https://www.service2client.com/dynamicpost
 Description: Auto post Service2Clients Dynamic Content articles to your blog on a monthly basis.
-Version: 2.10
+Version: 2.11
 Author: Service2Client
 Author URI: https://www.service2client.com
 License: GPL2
@@ -38,12 +38,28 @@ if(!class_exists("WP_Plugin_Dynamic_Post"))
         public static function activate()
         {
             update_option( 'canonical_metadata', 1 );
+            global $table_prefix, $wpdb;
+
+            $tblname = 'api_status';
+            $wp_track_table = $wpdb->prefix."$tblname";
+
+            if($wpdb->get_var( "show tables like '$wp_track_table'" ) != $wp_track_table)
+            {
+                $sql = "CREATE TABLE `". $wp_track_table . "` ( ";
+                $sql .= "  `id`  int(11)   NOT NULL auto_increment, ";
+                $sql .= "  `date`  date   NOT NULL, ";
+                $sql .= "  `status`  tinyint(4)  NOT NULL, ";
+                $sql .= "  PRIMARY KEY `order_id` (`id`) ";
+                $sql .= ") ENGINE=MyISAM DEFAULT CHARSET=latin1 AUTO_INCREMENT=1 ; ";
+                require_once( ABSPATH . '/wp-admin/includes/upgrade.php' );
+                dbDelta($sql);
+            }
             // Do nothing
         }
         // END public static function activate
         /**
          * Deactivate the plugin
-        */          
+        */
         public static function deactivate()
         {
             delete_option( 'terms_of_use' );
@@ -130,11 +146,11 @@ if(!class_exists("WP_Plugin_Dynamic_Post"))
                      <div class="input-row"><input class="dynaRadio" name="dynaRadio" type="radio" value="Full API too expensive"><label>Full API too expensive.</label></div>
                      <div class="input-row"><input class="dynaRadio" name="dynaRadio" type="radio" value="other"><label>Other.</label></div>
                     <div class="input-row textarea"><label>Please send us your thoughts about the plugin. Things you didn’t like or ways to improve it.</label><textarea id="dynaContent"></textarea></div>
-                   <div class="input-row submit-row">                    
+                   <div class="input-row submit-row">
                     <a onclick="DynaDeactProcess()" href="javascript:void(0)">Submit and Deactivate</a>
                     <img style="display: none;" id="dynaAjax" src="<?php echo PLUGIN_PATH_DP. 'assets/ajaxloader.gif'; ?>">
                     <p style="color:red;" class="dynaError"></p>
-                    
+
                 </div>
             </div>
             <script type="text/javascript">
@@ -189,7 +205,7 @@ if(!class_exists("WP_Plugin_Dynamic_Post"))
                 });
             </script>
             <?php
-            //$links['deactivate'] = '<a href="plugins.php?action=deactivate&amp;plugin=dynamic-post%2Fwp_plugin_dynamic_post.php&amp;plugin_status=all&amp;paged=1&amp;s&amp;_wpnonce=7f2b03ade0" aria-label="Deactivate Dynamic Post">Deactivate</a>'; 
+            //$links['deactivate'] = '<a href="plugins.php?action=deactivate&amp;plugin=dynamic-post%2Fwp_plugin_dynamic_post.php&amp;plugin_status=all&amp;paged=1&amp;s&amp;_wpnonce=7f2b03ade0" aria-label="Deactivate Dynamic Post">Deactivate</a>';
             $links['deactivate'] = '<a class="deactDynaClick" href="javascript:void(0)" aria-label="Deactivate Dynamic Post">Deactivate</a>';
             $settings_link = '<a href="admin.php?page=dynamic_post">Settings</a>';
             array_unshift($links, $settings_link);
@@ -298,7 +314,7 @@ function meta_keywords_and_desc()
             {
                 echo '<meta name="description" content="'.get_post_meta($post->ID,'meta_description',true).'">';
             }
-        }       
+        }
     }
 }
 
@@ -455,7 +471,7 @@ function dynaDeactivatefinal(){
     }
     h2{
       text-align:left;
-       color:#222222; 
+       color:#222222;
        font-size:19px;
       font-weight:normal;
     }
@@ -468,17 +484,17 @@ function dynaDeactivatefinal(){
     .bgItem{
       background: #ffffff;
     }
-    
+
 @media only screen and (max-width:480px)
-        
+
 {
-        
-table[class="MainContainer"], td[class="cell"] 
+
+table[class="MainContainer"], td[class="cell"]
     {
         width: 100% !important;
-        height:auto !important; 
+        height:auto !important;
     }
-td[class="specbundle"] 
+td[class="specbundle"]
     {
         width:100% !important;
         float:left !important;
@@ -487,33 +503,33 @@ td[class="specbundle"]
         display:block !important;
         padding-bottom:15px !important;
     }
-        
-td[class="spechide"] 
+
+td[class="spechide"]
     {
         display:none !important;
     }
-        img[class="banner"] 
+        img[class="banner"]
     {
               width: 100% !important;
               height: auto !important;
     }
-        td[class="left_pad"] 
+        td[class="left_pad"]
     {
             padding-left:15px !important;
             padding-right:15px !important;
     }
-         
+
 }
-    
-@media only screen and (max-width:540px) 
+
+@media only screen and (max-width:540px)
 {
-        
-table[class="MainContainer"], td[class="cell"] 
+
+table[class="MainContainer"], td[class="cell"]
     {
         width: 100% !important;
-        height:auto !important; 
+        height:auto !important;
     }
-td[class="specbundle"] 
+td[class="specbundle"]
     {
         width:100% !important;
         float:left !important;
@@ -522,12 +538,12 @@ td[class="specbundle"]
         display:block !important;
         padding-bottom:15px !important;
     }
-        
-td[class="spechide"] 
+
+td[class="spechide"]
     {
         display:none !important;
     }
-        img[class="banner"] 
+        img[class="banner"]
     {
               width: 100% !important;
               height: auto !important;
@@ -535,12 +551,12 @@ td[class="spechide"]
     .font {
         font-size:18px !important;
         line-height:22px !important;
-        
+
         }
         .font1 {
         font-size:18px !important;
         line-height:22px !important;
-        
+
         }
 }
     </style>
@@ -568,10 +584,10 @@ td[class="spechide"]
       <td valign="top" width="40">&nbsp;</td>
       <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
   <tbody>
-  <!-- =============================== Header ====================================== -->   
+  <!-- =============================== Header ====================================== -->
     <tr>
         <td height="75" class="spechide"></td>
-        
+
         <!-- =============================== Body ====================================== -->
     </tr>
     <tr>
@@ -645,10 +661,10 @@ td[class="spechide"]
       <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
   <tbody>
     <tr>
-      
+
       <td valign="top" width="30" class="specbundle">&nbsp;</td>
       <td valign="top" class="specbundle"><table width="100%" border="0" cellspacing="0" cellpadding="0">
-  
+
 </table>
 </td>
     </tr>
@@ -660,9 +676,9 @@ td[class="spechide"]
   </tbody>
 </table>
         </div>
-        
+
         <!-- =============================== footer ====================================== -->
-      
+
       </td>
     </tr>
   </tbody>
@@ -683,7 +699,7 @@ td[class="spechide"]
       </body>
       </html>';
         $headers = 'MIME-Version: 1.0'."\r\n";
-        $headers.= 'Content-type: text/html; charset=iso-8859-1'."\r\n"; 
+        $headers.= 'Content-type: text/html; charset=iso-8859-1'."\r\n";
         wp_mail( $email, $subject, $body,$headers);
         deactivate_plugins( '/dynamic-post/wp_plugin_dynamic_post.php' );
         $response = array('success'=>true,'emailsent' => true,'plugin' => 'deactivated');

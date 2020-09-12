@@ -3,6 +3,12 @@ error_reporting(0);
 include_dynamic_post_scripts_for_backend(); 
 $class  = new Post_Type_Dynamic_Post;
 $json   = $class->return_result();
+
+// echo '<pre>';
+//     print_r($json);
+// echo '</pre>';
+
+
 /*$saved_cats = get_option('saved_cats');
 print_r( $saved_cats ); 
 exit();*/
@@ -150,15 +156,20 @@ exit();*/
                             <table class="table table-striped second_options">
                                 <?php
                                     $saved_cats = get_option('saved_cats');
-                                    /*
-                                    echo '<pre>';
-                                    print_r( $saved_cats );
-                                    echo '</pre>';
-                                    */
+                                    
+                                    // echo '<pre>';
+                                    // print_r( $saved_cats );
+                                    // echo '</pre>';
+                                    
                                     $date = date("d");
                                     $time = new DateTime('now', new DateTimeZone('Asia/Kolkata'));
                                     $time_format = $time->format('h:i:s a m/d/Y');
                                     $get_12_hour_time = date('h:i A', strtotime($time_format));
+
+                                    // echo '<pre>';
+                                    //     print_r($json->articlelistnewarray);
+                                    // echo '</pre>';
+
                                     if ( $json->message == 'Valid Licensed API Key; Articles found' )
                                     {
                                         if ($date == '2' || $date == '02')
@@ -189,7 +200,8 @@ exit();*/
                                                         </td>
                                                         <td>
                                                             <?php
-                                                                foreach($dyc as $dyc1)
+                                                               
+                                                               foreach($dyc as $dyc1)
                                                                 {
                                                                     $ptitle = $dyc1->title;
                                                                     $pcatstartdate = $dyc1->catstartdate;

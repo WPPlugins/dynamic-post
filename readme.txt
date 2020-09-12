@@ -4,15 +4,15 @@ Contributors: cpa2client
 Donate link: https://www.service2client.com/dynamic-post-donation
 Tags: financial articles,financial content,constant on content,free seo content,syndicate articles,blog content,articles for my blog,financial news,business articles,cpa content,cpa articles,accounting news,newsletter,cpa newsletter,business newsletter,financial newsletter,accountant newsletter
 Requires at least: 3.0
-Tested up to: 5.3.0
-Stable tag: 2.10.0
+Tested up to: 5.4.0
+Stable tag: 2.11.0
 License: GPLv2 or later, Contact sales@service2client.com for duel licensing options.
 
 Dynamic Post will automatically publish free articles or syndicate articles to your blog once a month. 
 
 == Description ==
 
-Dynamic Post Plugin went live 09/21/17. 
+Dynamic Post Plugin went live 09/21/19. 
 
 Get the Glue You Need to Boost Your WordPress Blog! From the creators of Dynamic Content! 
 
@@ -114,7 +114,7 @@ If you want to display articles for a specific date, copy the archive shortcode 
 7. Dynamic Post - demo front end blog list article
 8. Dynamic Post - demo front end widget list articles shortcodes
 9. Dynamic Post - demo front end slider widget using shortcodes
-10. dynamic post - SEO meta tags and Images Settings
+10. Dynamic post - SEO meta tags and Images Settings
 
 == Changelog ==
 
@@ -181,6 +181,9 @@ If you want to display articles for a specific date, copy the archive shortcode 
 = 2.10 =
 *This version updates Auto adds Free API Key*
 
+= 2.11 =
+*This version updates re-sorts article order by importance, resolves ping issues*
+
 == Upgrade Notice ==
 
 = 1.1 =
@@ -242,3 +245,7 @@ This version updates conflicts with JetPack, Elementor Themes, Adds Canonical fi
 
 = 2.10 =
 This version updates Auto adds Free API Key
+
+= 2.10 =
+This version updates re-sorts article order by importance, resolves ping issues
+
