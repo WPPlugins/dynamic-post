@@ -3,7 +3,7 @@
 Plugin Name: Dynamic Post
 Plugin URI: https://www.service2client.com/dynamicpost
 Description: Auto post Service2Clients Dynamic Content articles to your blog on a monthly basis.
-Version: 2.13
+Version: 2.19
 Author: Service2Client
 Author URI: https://www.service2client.com
 License: GPL2
@@ -38,6 +38,7 @@ if(!class_exists("WP_Plugin_Dynamic_Post"))
         public static function activate()
         {
             update_option( 'canonical_metadata', 1 );
+            update_option( 'feat_ured', 1 );
             global $table_prefix, $wpdb;
 
             $tblname = 'api_status';
@@ -134,7 +135,7 @@ if(!class_exists("WP_Plugin_Dynamic_Post"))
                 opacity: 0.5;
             }
             @media (max-width: 767px){
-                #runDynamic_deact .modal_body{ top:20px; transform: none;-webkit-transform:none;-moz-transform: none;padding: 10px;
+                #runDynamic_deact .modal_body{ top:20px; transform: none;-webkit-transform:none;-moz-transform: none;padding: 10px;}
             }
             </style>
             <div class="dynaHeadClass" id="runDynamic_deact" role="dialog">
@@ -279,6 +280,21 @@ function display_custom_css_to_hide_image()
             </style>
         <?php
         }
+
+        $featured = get_option( 'feat_ured2' );
+        if ( $featured == 1 )
+        { ?>
+            <style type="text/css">
+                <?php echo '/* Hide Featured Image Custom CSS */' . "\n"; ?>
+                .single-post img.dc_img_fea { display: none !important; }
+            </style>
+        <?php
+        }else{ ?>
+            <style type="text/css">
+                <?php echo '/* Hide Featured Image Custom CSS */' . "\n"; ?>
+                .single-post img.dc_img_fea { display: block !important; }
+            </style>
+        <?php }
     }
 }
 //Function to add Meta Data in Header

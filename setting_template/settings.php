@@ -326,7 +326,7 @@ exit();*/
                         </div>
                         <div id="success-message" class="alert alert-success fade in alert-dismissable"></div>
                         <div id="con-refreshButton">
-                            <button type="button" id="refreshButton" class="button button-primary" data-loading-text="<i class='fa fa-refresh fa-spin'></i> Processing articles, Please wait..."> Display Articles in Frontends</button>
+                            <button type="button" id="refreshButton" class="button button-primary" data-loading-text="<i class='fa fa-refresh fa-spin'></i> Processing articles, Please wait..."> Post Articles</button>
                             <!--<div class="uil-reload-css hide" style="-webkit-transform:scale(0.19)"><div>-->
                         </div>
                     </div>

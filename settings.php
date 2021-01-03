@@ -26,6 +26,7 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
             register_setting('wp_plugin_dynamic_post-group', 'hide_metadata');
             register_setting('wp_plugin_dynamic_post-group', 'canonical_metadata');
             register_setting('wp_plugin_dynamic_post-group', 'feat_ured');
+            register_setting('wp_plugin_dynamic_post-group', 'feat_ured2');
 			register_setting('wp_plugin_dynamic_post-group', 'auto_up');
 			register_setting('wp_plugin_dynamic_post-group', 'content_css');
         	//add your settings section
@@ -68,7 +69,7 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
             				);
             add_settings_field(
                                 'wp_plugin_dynamic_post-featured', 
-                                'Show/Hide Featured Image', 
+                                'Show/Hide Featured Image Thumbnail', 
                                 array(&$this, 'settings_field_input_checkbox_f'), 
                                 'wp_plugin_dynamic_post', 
                                 'wp_plugin_dynamic_post-section',
@@ -76,6 +77,18 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
                                         'field' => 'feat_ured'
                                     )
                             );
+
+            add_settings_field(
+                                'wp_plugin_dynamic_single-featured', 
+                                'Show/Hide Featured Image Article', 
+                                array(&$this, 'settings_field_input_checkbox_single'), 
+                                'wp_plugin_dynamic_post', 
+                                'wp_plugin_dynamic_post-section',
+                                array(
+                                        'field' => 'feat_ured2'
+                                    )
+                            );
+
             add_settings_field(
                                 'wp_plugin_dynamic_post-auto_up', 
                                 'Auto Posting Blogs every month', 
@@ -212,7 +225,8 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
                 <?php
                     if (get_option( 'feat_ured' ) == 1)
                     {
-                        echo "Featured Image is hidden now.";
+                        //echo "Featured Image is hidden now.";
+                        echo "Featured Thumbnail is hidden now.";
                     }
                     else
                     {
@@ -221,6 +235,37 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
                 ?>
             </label>
         <?php }
+
+        public function settings_field_input_checkbox_single($args)
+        { ?>
+            <?php
+                //Get the field name from the $args array
+                $field = $args['field'];   
+
+                //Get the value of this setting
+                $value = get_option($field);
+
+                //echo a proper input type="checkbox"
+                $checked = get_option( 'feat_ured2' ) ? 'checked="checked"' : '';
+            ?>
+            <label class="custom-control custom-checkbox">
+                <input type="checkbox" name="feat_ured2" class="custom-control-input" value="1" <?php checked(1, get_option('feat_ured2'), true); ?> >
+                <span class="custom-control-indicator"></span>
+                <?php
+                    if (get_option( 'feat_ured2' ) == 1)
+                    {
+                        echo "Featured Thumbnail is hidden now.";
+                    }
+                    else
+                    {
+                       //echo "Featured Thumbnail is shown now";
+                        echo "Featured Image Article is shown now";
+                        
+                    }
+                ?>
+            </label>
+        <?php }
+
         public function settings_field_input_checkbox_aut($args)
         { ?>
             <?php

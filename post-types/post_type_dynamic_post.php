@@ -232,7 +232,7 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 									add_post_meta($post_id, '_thumbnail_id', 'by_url' );
 								}
 								add_post_meta($post_id, 'current_mon', $nxtMonths); //$curdate
-           						//$this->generate_featured_image_by_url($pimgpath,$post_id);
+           						$this->generate_featured_image_by_url($pimgpath,$post_id);
                  			}
 					}
 					else
@@ -293,7 +293,7 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 								add_post_meta($post_id, '_thumbnail_id', 'by_url' );
 							}
 							add_post_meta($post_id, 'current_mon', $nxtMonths); //$curdate
-						    //$this->generate_featured_image_by_url($pimgpath,$post_id);
+						    $this->generate_featured_image_by_url($pimgpath,$post_id);
                  		}
             		}
             	$tm++;
@@ -372,7 +372,7 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 		 * @since    1.0.0
 		 * @param    Dev Rakesh
 		*/ 
-		/*private function generate_featured_image_by_url( $image_url, $post_id  )
+		private function generate_featured_image_by_url( $image_url, $post_id  )
 		{
 			$upload_dir = wp_upload_dir();
 			$image_data = file_get_contents($image_url);
@@ -398,7 +398,7 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 			$attach_data = wp_generate_attachment_metadata( $attach_id, $file );
 			$res1= wp_update_attachment_metadata( $attach_id, $attach_data );
 			$res2= set_post_thumbnail( $post_id, $attach_id );
-		}*/
+		}
         public function api_call()
 		{
             $this->insert_dynamic_posts($_POST);   
@@ -602,9 +602,9 @@ if($api_value == 'Full API Key')
 	    return isset( $info['extension'] )
 	        && in_array( strtolower( $info['extension'] ), $ext, TRUE );
 	}
-	//add_filter( 'admin_post_thumbnail_html', 'thumbnail_url_field' );
+	add_filter( 'admin_post_thumbnail_html', 'thumbnail_url_field' );
 	add_action( 'save_post', 'thumbnail_url_field_save', 10, 2 );
-	//add_filter( 'post_thumbnail_html', 'thumbnail_external_replace', 10, PHP_INT_MAX );
+	add_filter( 'post_thumbnail_html', 'thumbnail_external_replace', 10, PHP_INT_MAX );
 	function thumbnail_url_field( $html ) {
 	    global $post;
 	    $value = get_post_meta( $post->ID, '_thumbnail_ext_url', TRUE ) ? : "";
@@ -660,8 +660,8 @@ if($api_value == 'Full API Key')
 	    }
 	    $alt = get_post_field( 'post_title', $post_id ) . ' ' .  __( 'thumbnail', 'txtdomain' );
 	    $attr = array( 'alt' => $alt );
-	    $attr = apply_filters( 'wp_get_attachment_image_attributes', $attr, NULL );
-	    $attr = array_map( 'esc_attr', $attr );
+	    //$attr = apply_filters( 'wp_get_attachment_image_attributes', $attr, NULL );
+	    //$attr = array_map( 'esc_attr', $attr );
 	    $html = sprintf( '<img class="dc_img_fea" src="%s"', esc_url($url) );
 	    foreach ( $attr as $name => $value ) {
 	        $html .= " $name=" . '"' . $value . '"';
