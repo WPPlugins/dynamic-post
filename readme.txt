@@ -1,11 +1,11 @@
 ﻿=== Dynamic Post ===
 
-Contributors: service2client
+Contributors: cpa2client
 Donate link: https://www.service2client.com/dynamic-post-donation
 Tags: financial articles,financial content,constant on content,free seo content,syndicate articles,blog content,articles for my blog,financial news,business articles,cpa content,cpa articles,accounting news,newsletter,cpa newsletter,business newsletter,financial newsletter,accountant newsletter
 Requires at least: 3.0
-Tested up to: 5.5.3
-Stable tag: 2.19.0
+Tested up to: 5.6.0
+Stable tag: 2.20.0
 License: GPLv2 or later, Contact sales@service2client.com for duel licensing options.
 
 Dynamic Post will automatically publish free articles or syndicate articles to your blog once a month. 
@@ -181,14 +181,14 @@ If you want to display articles for a specific date, copy the archive shortcode 
 = 2.10 =
 *This version updates Auto adds Free API Key*
 
-= 2.11 =
-*This version updates re-sorts article order by importance, resolves ping issues*
-
 = 2.13 =
 *Repeat - This version updates re-sorts article order by importance, resolves ping issues*
 
 = 2.19 =
 *This version improves featured image thumbnail*
+
+= 2.20 =
+*Fixes plugin conflicts and improves featured image thumbnail*
 
 == Upgrade Notice ==
 
@@ -252,11 +252,12 @@ This version updates conflicts with JetPack, Elementor Themes, Adds Canonical fi
 = 2.10 =
 This version updates Auto adds Free API Key
 
-= 2.10 =
-This version updates re-sorts article order by importance, resolves ping issues
-
 = 2.13 =
 Repeat - This version updates re-sorts article order by importance, resolves ping issues
 
 = 2.19 =
 This version improves featured image thumbnail
+
+= 2.20 =
+Fixes plugin conflicts and improves featured image thumbnail
+

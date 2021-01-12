@@ -69,7 +69,7 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
             				);
             add_settings_field(
                                 'wp_plugin_dynamic_post-featured', 
-                                'Show/Hide Featured Image Thumbnail', 
+                                'Show/Hide Featured Thumbnail',
                                 array(&$this, 'settings_field_input_checkbox_f'), 
                                 'wp_plugin_dynamic_post', 
                                 'wp_plugin_dynamic_post-section',
@@ -80,7 +80,7 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
 
             add_settings_field(
                                 'wp_plugin_dynamic_single-featured', 
-                                'Show/Hide Featured Image Article', 
+                                'Show/Hide Featured Image', 
                                 array(&$this, 'settings_field_input_checkbox_single'), 
                                 'wp_plugin_dynamic_post', 
                                 'wp_plugin_dynamic_post-section',
@@ -226,11 +226,11 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
                     if (get_option( 'feat_ured' ) == 1)
                     {
                         //echo "Featured Image is hidden now.";
-                        echo "Featured Thumbnail is hidden now.";
+                        echo "Feature Image Thumbnail is Hidden";
                     }
                     else
                     {
-                        echo "Featured Image is shown now.";
+                        echo "Feature Image Thumbnail is Shown";
                     }
                 ?>
             </label>
@@ -254,12 +254,12 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
                 <?php
                     if (get_option( 'feat_ured2' ) == 1)
                     {
-                        echo "Featured Thumbnail is hidden now.";
+                        echo "Feature Image is Hidden";
                     }
                     else
                     {
                        //echo "Featured Thumbnail is shown now";
-                        echo "Featured Image Article is shown now";
+                        echo "Feature Image is Shown";
                         
                     }
                 ?>
@@ -344,7 +344,7 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
                     }
                     else
                     {
-                        //echo "Turn off Dynamicontent.net canonical. (Leave on if concerned about Google Duplicate Content)";
+                        echo "Turn on WordPress canonical.";
                     }
                 ?>
             </label>
