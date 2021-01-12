@@ -6521,25 +6521,19 @@ button.close {
   float: right !important;
 }
 .pull-left {
-  float: left !important;
+float: left !important;
 }
 .hide {
-  display: none !important;
+display: none !important;
 }
 .show {
-  display: block !important;
+display: block !important;
 }
 .invisible {
-  visibility: hidden;
+visibility: hidden;
 }
-.text-hide {
-  font: 0/0 a;
-  color: transparent;
-  text-shadow: none;
-  background-color: transparent;
-  border: 0;
-}
-.hidden {
+.text-hide{font: 0/0 a;color: transparent;text-shadow: none;background-color: transparent;border: 0;}
+.hidden{
   display: none !important;
 }
 .affix {
@@ -6750,9 +6744,7 @@ button.close {
     display: inline-block !important;
   }
 }
-@media print {
-  .hidden-print {
-    display: none !important;
-  }
+@media print{
+  .hidden-print{display: none !important;}
 }
 /*# sourceMappingURL=bootstrap.css.map */

@@ -5,14 +5,14 @@ Donate link: https://www.service2client.com/dynamic-post-donation
 Tags: financial articles,financial content,constant on content,free seo content,syndicate articles,blog content,articles for my blog,financial news,business articles,cpa content,cpa articles,accounting news,newsletter,cpa newsletter,business newsletter,financial newsletter,accountant newsletter
 Requires at least: 3.0
 Tested up to: 5.6.0
-Stable tag: 2.20.0
+Stable tag: 2.3.0
 License: GPLv2 or later, Contact sales@service2client.com for duel licensing options.
 
 Dynamic Post will automatically publish free articles or syndicate articles to your blog once a month. 
 
 == Description ==
 
-Dynamic Post Plugin went live 09/21/19. 
+Dynamic Post Plugin
 
 Get the Glue You Need to Boost Your WordPress Blog! From the creators of Dynamic Content! 
 
@@ -190,6 +190,9 @@ If you want to display articles for a specific date, copy the archive shortcode 
 = 2.20 =
 *Fixes plugin conflicts and improves featured image thumbnail*
 
+= 2.30 =
+*Fixes plugin conflicts and improves featured image thumbnail, fixed saved categories*
+
 == Upgrade Notice ==
 
 = 1.1 =
@@ -260,4 +263,7 @@ This version improves featured image thumbnail
 
 = 2.20 =
 Fixes plugin conflicts and improves featured image thumbnail
+
+= 2.30 =
+Fixes plugin conflicts and improves featured image thumbnail, fixed saved categories
 

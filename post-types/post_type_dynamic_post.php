@@ -232,7 +232,9 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 									add_post_meta($post_id, '_thumbnail_id', 'by_url' );
 								}
 								add_post_meta($post_id, 'current_mon', $nxtMonths); //$curdate
-           						$this->generate_featured_image_by_url($pimgpath,$post_id);
+								if(!empty($pimgpath)) {
+	           						$this->generate_featured_image_by_url($pimgpath,$post_id);
+	           					}
                  			}
 					}
 					else
@@ -293,7 +295,9 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 								add_post_meta($post_id, '_thumbnail_id', 'by_url' );
 							}
 							add_post_meta($post_id, 'current_mon', $nxtMonths); //$curdate
-						    $this->generate_featured_image_by_url($pimgpath,$post_id);
+							if(!empty($pimgpath)) {
+						   		$this->generate_featured_image_by_url($pimgpath,$post_id);
+					   		}
                  		}
             		}
             	$tm++;
@@ -372,17 +376,13 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 		 * @since    1.0.0
 		 * @param    Dev Rakesh
 		*/ 
-		private function generate_featured_image_by_url( $image_url, $post_id  )
-		{
+		private function generate_featured_image_by_url($image_url, $post_id){
 			$upload_dir = wp_upload_dir();
 			$image_data = file_get_contents($image_url);
 			$filename = basename($image_url);
-    		if(wp_mkdir_p($upload_dir['path']))
-			{
+    		if(wp_mkdir_p($upload_dir['path'])){
 				$file = $upload_dir['path'] . '/' . $filename;
-			}
-			else
-			{
+			}else{
 				$file = $upload_dir['basedir'] . '/' . $filename;
 			}
     		file_put_contents($file, $image_data);
@@ -393,10 +393,10 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 								'post_content' => '',
 								'post_status' => 'publish'
 							);
-			$attach_id = wp_insert_attachment( $attachment, $file, $post_id );
-			require_once(ABSPATH . 'wp-admin/includes/image.php');
-			$attach_data = wp_generate_attachment_metadata( $attach_id, $file );
-			$res1= wp_update_attachment_metadata( $attach_id, $attach_data );
+			//$attach_id = wp_insert_attachment( $attachment, $file, $post_id );
+			//require_once(ABSPATH . 'wp-admin/includes/image.php');
+			//$attach_data = wp_generate_attachment_metadata($attach_id, $file);
+			//$res1= wp_update_attachment_metadata($attach_id, $attach_data);
 			$res2= set_post_thumbnail( $post_id, $attach_id );
 		}
         public function api_call()
@@ -586,15 +586,13 @@ function wordprax_admin_head_data() {
 		}
 	}
 }
-add_action( 'admin_head', 'wordprax_admin_head_data' );
-add_action( 'wp_head', 'wordprax_admin_head_data' );
+add_action('admin_head', 'wordprax_admin_head_data');
+add_action('wp_head', 'wordprax_admin_head_data');
 $class = new Post_Type_Dynamic_Post;
 $api_value = $class->get_api_type();
-if($api_value == 'Full API Key')
-{
-	/*external url code starts*/
-	function url_is_image( $url ) {
-	    if ( ! filter_var( $url, FILTER_VALIDATE_URL ) ) {
+if($api_value == 'Full API Key'){
+	function url_is_image($url){
+	    if (! filter_var($url, FILTER_VALIDATE_URL)){
 	        return FALSE;
 	    }
 	    $ext = array( 'jpeg', 'jpg', 'gif', 'png' );
@@ -622,6 +620,7 @@ if($api_value == 'Full API Key')
 	    $html .= '</div>';
 	    return $html;
 	}
+
 	function thumbnail_url_field_save( $pid, $post ) {
 	    $cap = $post->post_type === 'page' ? 'edit_page' : 'edit_post';
 	    if (
