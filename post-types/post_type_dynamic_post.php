@@ -393,10 +393,10 @@ if(!class_exists('Post_Type_Dynamic_Post'))
 								'post_content' => '',
 								'post_status' => 'publish'
 							);
-			//$attach_id = wp_insert_attachment( $attachment, $file, $post_id );
-			//require_once(ABSPATH . 'wp-admin/includes/image.php');
-			//$attach_data = wp_generate_attachment_metadata($attach_id, $file);
-			//$res1= wp_update_attachment_metadata($attach_id, $attach_data);
+			$attach_id = wp_insert_attachment( $attachment, $file, $post_id );
+			require_once(ABSPATH . 'wp-admin/includes/image.php');
+			$attach_data = wp_generate_attachment_metadata( $attach_id, $file );
+			$res1= wp_update_attachment_metadata( $attach_id, $attach_data );
 			$res2= set_post_thumbnail( $post_id, $attach_id );
 		}
         public function api_call()
@@ -620,7 +620,6 @@ if($api_value == 'Full API Key'){
 	    $html .= '</div>';
 	    return $html;
 	}
-
 	function thumbnail_url_field_save( $pid, $post ) {
 	    $cap = $post->post_type === 'page' ? 'edit_page' : 'edit_post';
 	    if (
