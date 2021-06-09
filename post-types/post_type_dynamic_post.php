@@ -724,7 +724,7 @@ if($api_value == 'Full API Key'){
 	function thumbnail_external_replace( $html, $post_id, $post_thumbnail_id, $size, $attr ) {
         $url =  get_post_meta( $post_id, '_thumbnail_ext_url', TRUE );
         if(empty($url)){
-         $url = get_the_post_thumbnail_url($post_id, 'full');
+          $url = get_the_post_thumbnail_url($post_id, 'full');
         }
         $class_nnnew = new Post_Type_Dynamic_Post;
         $value_api = $class_nnnew->get_api_type();
@@ -751,28 +751,26 @@ if($api_value == 'Full API Key'){
 	/*external url code ends*/
 
 	function add_responsive_class($content){
+			global $post;
+			if($post->post_type=='post'){
 		    $hide_images = get_option( 'hide_images' );
 		    $hide_post_content_thumbnail = get_option( 'feat_ured' );
-			$content = mb_convert_encoding($content, 'HTML-ENTITIES', "UTF-8");
-			$document = new DOMDocument();
-			libxml_use_internal_errors(true);
-			$document->loadHTML(utf8_decode($content));
-			$imgs = $document->getElementsByTagName('img');
-			foreach ($imgs as $img) {
 				 if( $hide_images==1 && !is_single()){
-					$img->setAttribute('style','display:block!important');
+					$content = preg_replace( '/display\h*:\h*none\h*;?/', "", $content );
+					return $content;
 				 }elseif($hide_post_content_thumbnail==1 && is_single() && 'post'== get_post_type() ){
-					$img->setAttribute('style','display:block!important');
+					$content = preg_replace( '/display\h*:\h*none\h*;?/', "", $content );
+					return $content;
 				 }
 				 else{
-					$img->setAttribute('style','display:none!important');
+					$content = preg_replace("/<img[^>]+\>/i", " ", $content);
+   					return $content;
 				 }
-			}
-			$html = $document->saveHTML();
-				return $html;	
-				
+			}else{
+				return $content;
+			}	
 	}
-	add_filter('the_content', 'add_responsive_class');
+	add_filter('the_content', 'add_responsive_class',100);
 
 }
 
@@ -782,7 +780,20 @@ function wordprax_show_contentimage(){
 $class_nnnew = new Post_Type_Dynamic_Post;
 $value_api = $class_nnnew->get_api_type();
 if($value_api == 'Full API Key'){
-    $hide_images = get_option( 'hide_images' );
+	global $post;
+	$hide_images = get_option( 'hide_images' );
+	
+	if($hide_images==1 && is_singular('page')){ ?>
+			<style>
+				.has-post-thumbnail img,.post-thumbnail img{display:block!important;}
+			</style> 
+	<?php } elseif($hide_images!==1 && is_singular('page')) { ?>
+			<style>
+			.has-post-thumbnail img,.post-thumbnail img{display:none!important;}
+		</style> 
+		<?php	
+	   }else{}
+
 	$hide_post_content_thumbnail = get_option( 'feat_ured' );
 	  if($hide_post_content_thumbnail==1){ ?>
 			<style>
@@ -802,15 +813,6 @@ if($value_api == 'Full API Key'){
 			  		jQuery('body.archive.category img.S2CDCImage').remove();
 			  </script>
 	  <?php }	
-
-		if ( $hide_images != 1 ){ 	
-			?>
-			<!-- <script type="text/javascript">
-			jQuery(document).ready(function(){
-				jQuery('.S2CDCImage').removeAttr("style");
-			});
-			</script> -->
-			<?php
-		}
+		
    }
  }
