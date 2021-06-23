@@ -137,7 +137,7 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
 		public function settings_section_wp_plugin_dynamic_post()
         {
 			//Think of this as help text for the section.
-			echo '<kbd class="pluging-type">Loading...</kbd>';
+			echo '<kbd class="pluging-type api-key-msg">Loading...</kbd>';
         }
 		/**
          * This function provides text inputs for settings fields

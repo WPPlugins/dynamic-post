@@ -478,6 +478,9 @@ exit();*/
                     $('div.settings_options_table tr:nth-child(7)').hide();//Hide Content Image
                     $('div.settings_options_table tr:nth-child(8)').hide();//Featured Thumbnail
                     $('div.settings_options_table tr:nth-child(9)').hide();//Featured Image
+					$('.settings_options_table .pluging-type.api-key-msg').text('Invalid API Key');
+                }else if(data.trim()=='' || $('#api_key').val().length ==0){
+                    $('.settings_options_table .pluging-type.api-key-msg').text('Invalid API Key');
                 }
             }
         });
