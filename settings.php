@@ -57,39 +57,7 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
                     					'field' => 'terms_of_use'
                 					)
             				);
-			add_settings_field(
-                				'wp_plugin_dynamic_post-hide_images', 
-                				'Show/Hide Content Image', 
-                				array(&$this, 'settings_field_input_checkbox'), 
-                				'wp_plugin_dynamic_post', 
-                				'wp_plugin_dynamic_post-section',
-                				array(
-                    					'field' => 'hide_images'
-                					)
-            				);
-            add_settings_field(
-                                'wp_plugin_dynamic_post-featured', 
-                                'Show/Hide Featured Thumbnail',
-                                array(&$this, 'settings_field_input_checkbox_f'), 
-                                'wp_plugin_dynamic_post', 
-                                'wp_plugin_dynamic_post-section',
-                                array(
-                                        'field' => 'feat_ured'
-                                    )
-                            );
-
-            add_settings_field(
-                                'wp_plugin_dynamic_single-featured', 
-                                'Show/Hide Featured Image', 
-                                array(&$this, 'settings_field_input_checkbox_single'), 
-                                'wp_plugin_dynamic_post', 
-                                'wp_plugin_dynamic_post-section',
-                                array(
-                                        'field' => 'feat_ured2'
-                                    )
-                            );
-
-            add_settings_field(
+                            add_settings_field(
                                 'wp_plugin_dynamic_post-auto_up', 
                                 'Auto Posting Blogs every month', 
                                 array(&$this, 'settings_field_input_checkbox_aut'), 
@@ -99,7 +67,8 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
                                         'field' => 'auto_up'
                                     )
                             );
-			add_settings_field(
+
+                            add_settings_field(
 								'wp_plugin_dynamic_post-hide_metadata',
 								'Show/Hide Meta Data',
 								array(&$this, 'settings_field_input_checkbox1'),
@@ -110,7 +79,7 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
 									)
 			 					); 
             
-            add_settings_field(
+                         add_settings_field(
                                 'wp_plugin_dynamic_post-canonical_metadata',
                                 'Canonical Option',
                                 array(&$this, 'settings_field_input_canonical'),
@@ -121,7 +90,39 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
                                     )
                                 ); 
 
-			add_settings_field(
+                                add_settings_field(
+                                    'wp_plugin_dynamic_post-featured', 
+                                    'Show/Hide Content Image of a Post on Post Page',
+                                    array(&$this, 'settings_field_input_checkbox_f'), 
+                                    'wp_plugin_dynamic_post', 
+                                    'wp_plugin_dynamic_post-section',
+                                    array(
+                                            'field' => 'feat_ured'
+                                        )
+                                );
+		            	add_settings_field(
+                				'wp_plugin_dynamic_post-hide_images', 
+                				'Show/Hide Thumbnail Image of Pages', 
+                				array(&$this, 'settings_field_input_checkbox'), 
+                				'wp_plugin_dynamic_post', 
+                				'wp_plugin_dynamic_post-section',
+                				array(
+                    					'field' => 'hide_images'
+                					)
+            			    	);
+                    
+                        add_settings_field(
+                                'wp_plugin_dynamic_single-featured', 
+                                'Show/Hide Featured Image of Post', 
+                                array(&$this, 'settings_field_input_checkbox_single'), 
+                                'wp_plugin_dynamic_post', 
+                                'wp_plugin_dynamic_post-section',
+                                array(
+                                        'field' => 'feat_ured2'
+                                    )
+                               );
+           
+			            add_settings_field(
 								'wp_plugin_dynamic_post-content_css', 
 								'Custom CSS', 
 								array(&$this, 'settings_field_input_textarea'), 
@@ -136,7 +137,7 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
 		public function settings_section_wp_plugin_dynamic_post()
         {
 			//Think of this as help text for the section.
-			echo '<kbd class="pluging-type">Loading...</kbd>';
+			echo '<kbd class="pluging-type api-key-msg">Loading...</kbd>';
         }
 		/**
          * This function provides text inputs for settings fields
@@ -167,18 +168,54 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
 				//echo a proper input type="checkbox"
 				$checked = get_option( 'terms_of_use' ) ? 'checked="checked"' : '';
 		 	?>
-			<label class="custom-control custom-checkbox">
+			<label class="custom-control custom-checkbox <?php echo (get_option('terms_of_use')== 1) ? "rt-fal" : '' ?>">
 				<input type="checkbox" id="terms_of_use" name="terms_of_use" class="custom-control-input" 
                 value="1" 
                 <?php checked( 1, get_option('terms_of_use'), true );
-                //echo ( get_option( 'terms_of_use' ) == 1 ) ? " disabled" : "";
+                    //echo get_option( 'terms_of_use' ); 
+                     //echo (get_option('terms_of_use')== 1) ? "disabled" : '';
                 ?>
                 >
+                  <script type="text/javascript">
+                        var ref_false= '<?php echo get_option( 'terms_of_use' );  ?>';
+                          if(ref_false==1){
+                               jQuery('.rt-fal').click(function() { return false; })
+                          }else{
+                          }
+                  </script>
 				<span class="custom-control-indicator"></span>
-				I have read and accept the <a href="#" data-toggle="modal" data-target="#terms_of_service_modal" id="terms_of_service">Terms of Service</a>
+				I have read and accept the Terms of Service
 			</label>
         <?php }
 		//END public function settings_field_input_checkbox($args)
+            
+        //Auto Posting
+            public function settings_field_input_checkbox_aut($args){ 
+                //Get the field name from the $args array
+                $field = $args['field'];   
+                //Get the value of this setting
+                $value = get_option($field);
+
+                //echo a proper input type="checkbox"
+                $checked = get_option( 'auto_up' ) ? 'checked="checked"' : '';
+             ?>
+                <label class="custom-control custom-checkbox">
+                    <input type="checkbox" id="auto_up" name="auto_up" class="custom-control-input" value="1" <?php checked(1, get_option('auto_up'), true); ?> >
+                    <span class="custom-control-indicator"></span>
+                    <?php
+                        if (get_option( 'auto_up' ) == 1)
+                        {
+                            echo "<span class='cus-sp toggle_auto_up'>Auto Posting is Turned On</span>";
+                        }
+                        else
+                        {
+                            echo "<span class='cus-sp toggle_auto_up'>Auto Posting is Turned Off</span>";
+                        }
+                    ?>
+                </label>
+           <?php }
+         //Auto Posting Ends
+
 		public function settings_field_input_checkbox($args)
         { ?>
 			<?php
@@ -192,16 +229,16 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
 				$checked = get_option( 'hide_images' ) ? 'checked="checked"' : '';
 		 	?>
 			<label class="custom-control custom-checkbox">
-				<input type="checkbox" name="hide_images" class="custom-control-input" value="1" <?php checked(1, get_option('hide_images'), true); ?> >
+				<input type="checkbox" id="hide_images" name="hide_images" class="custom-control-input" value="1" <?php checked(1, get_option('hide_images'), true); ?> >
 				<span class="custom-control-indicator"></span>
 				<?php
 					if (get_option( 'hide_images' ) == 1)
 					{
-						echo "Content Image is hidden now.";
+						echo "<span class='cus-sp toggle_hide_images'>Pages Thumbnail Image is visible (Belongs to Pages using Page Builder like Elementor, Divi etc).</span>";
 					}
 					else
 					{
-						echo "Content Image is shown now.";
+						echo "<span class='cus-sp toggle_hide_images'>Pages Thumbnail Image is not visible (Belongs to Pages using Page Builder like Elementor, Divi etc).</span>";
 					}
 				?>
 			</label>
@@ -220,17 +257,18 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
                 $checked = get_option( 'feat_ured' ) ? 'checked="checked"' : '';
             ?>
             <label class="custom-control custom-checkbox">
-                <input type="checkbox" name="feat_ured" class="custom-control-input" value="1" <?php checked(1, get_option('feat_ured'), true); ?> >
+                <input type="checkbox" id="feat_ured" name="feat_ured" class="custom-control-input" value="1" <?php checked(1, get_option('feat_ured'), true); ?> >
                 <span class="custom-control-indicator"></span>
                 <?php
                     if (get_option( 'feat_ured' ) == 1)
                     {
                         //echo "Featured Image is hidden now.";
-                        echo "Feature Image Thumbnail is Hidden";
+                        echo "<span class='cus-sp toggle_feat_ured'>Post Content Thumbnail Image is visible.</span>";
+                      
                     }
                     else
                     {
-                        echo "Feature Image Thumbnail is Shown";
+                        echo "<span class='cus-sp toggle_feat_ured'>Post Content Thumbnail Image is not visible.</span>";
                     }
                 ?>
             </label>
@@ -249,50 +287,24 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
                 $checked = get_option( 'feat_ured2' ) ? 'checked="checked"' : '';
             ?>
             <label class="custom-control custom-checkbox">
-                <input type="checkbox" name="feat_ured2" class="custom-control-input" value="1" <?php checked(1, get_option('feat_ured2'), true); ?> >
+                <input type="checkbox" id="feat_ured2" name="feat_ured2" class="custom-control-input" value="1" <?php checked(1, get_option('feat_ured2'), true); ?> >
                 <span class="custom-control-indicator"></span>
                 <?php
                     if (get_option( 'feat_ured2' ) == 1)
                     {
-                        echo "Feature Image is Hidden";
+                        echo "<span class='cus-sp toggle_feat_ured2'>Post Feature Image is visible.</span>";
                     }
                     else
                     {
                        //echo "Featured Thumbnail is shown now";
-                        echo "Feature Image is Shown";
+                        echo "<span class='cus-sp toggle_feat_ured2'>Post Featured Image is not visible.</span>";
                         
                     }
                 ?>
             </label>
         <?php }
 
-        public function settings_field_input_checkbox_aut($args)
-        { ?>
-            <?php
-                //Get the field name from the $args array
-                $field = $args['field'];   
-
-                //Get the value of this setting
-                $value = get_option($field);
-
-                //echo a proper input type="checkbox"
-                $checked = get_option( 'auto_up' ) ? 'checked="checked"' : '';
-            ?>
-            <label class="custom-control custom-checkbox">
-                <input type="checkbox" name="auto_up" class="custom-control-input" value="1" <?php checked(1, get_option('auto_up'), true); ?> >
-                <span class="custom-control-indicator"></span>
-                <?php
-                    if (get_option( 'auto_up' ) == 1)
-                    {
-                        echo "Auto Posting is Turned Off";
-                    }
-                    else
-                    {
-                        echo "Auto Posting is Turned On";
-                    }
-                ?>
-            </label>
-        <?php }
+       
         //END public function settings_field_input_checkbox1($args)
 		public function settings_field_input_checkbox1($args)
         { ?>
@@ -307,16 +319,16 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
 				$checked = get_option( 'hide_metadata' ) ? 'checked="checked"' : '';
 		 	?>
 			<label class="custom-control custom-checkbox">
-				<input type="checkbox" name="hide_metadata" class="custom-control-input" value="1" <?php checked(1, get_option('hide_metadata'), true); ?> >
+				<input type="checkbox" id="hide_metadata" name="hide_metadata" class="custom-control-input" value="1" <?php checked(1, get_option('hide_metadata'), true); ?> >
 				<span class="custom-control-indicator"></span>
 				<?php
 					if (get_option( 'hide_metadata' ) == 1)
 					{
-						echo "Disable this option if you want to show the meta keywords & description for the articles.";
+                        echo "<span class='cus-sp toggle_hide_metadata'>Preoptimized Meta keywords & Description.</span>";
 					}
 					else
 					{
-						echo "Enable this option if you want to hide the meta keywords & description for the articles.";
+						echo "<span class='cus-sp toggle_hide_metadata'>Use this option if you are doing your own SEO on these posts.</span>";	
 					}
 				?>
 			</label>
@@ -334,17 +346,17 @@ if(!class_exists('WP_Plugin_Dynamic_Post_Settings'))
                 $checked = get_option( 'canonical_metadata' ) ? 'checked="checked"' : '';
             ?>
             <label class="custom-control custom-checkbox">
-                <input type="checkbox" name="canonical_metadata" class="custom-control-input" value="1" 
+                <input type="checkbox" id="canonical_metadata" name="canonical_metadata" class="custom-control-input" value="1" 
                 <?php checked(1, get_option('canonical_metadata'), true); ?> >
                 <span class="custom-control-indicator"></span>
                 <?php
                     if( get_option( 'canonical_metadata' ) == 1 )
                     {
-                        echo "Turn off Dynamicontent.net canonical. (Leave on if concerned about Google Duplicate Content)";
+                        echo "<span class='cus-sp toggle_canonical_metadata'>WordPress canonical.</span>";
                     }
                     else
                     {
-                        echo "Turn on WordPress canonical.";
+                        echo "<span class='cus-sp toggle_canonical_metadata'>Dynamicontent.net canonical.</span>";
                     }
                 ?>
             </label>

@@ -129,7 +129,7 @@ exit();*/
                     }
                 ?>
             </div>
-            <form method="post" action="options.php">
+            <form method="post" action="options.php" >
                 <div class="panel panel-primary">
                     <div class="panel-heading">Common Settings</div>
                     <div class="panel-body">
@@ -169,6 +169,8 @@ exit();*/
                                     // echo '<pre>';
                                     //     print_r($json->articlelistnewarray);
                                     // echo '</pre>';
+                                     
+                               
 
                                     if ( $json->message == 'Valid Licensed API Key; Articles found' )
                                     {
@@ -194,7 +196,7 @@ exit();*/
                                                     <tr>
                                                         <td>
                                                             <label class="custom-control custom-checkbox">
-                                                                <input type="checkbox" checked name="<?php echo $key; ?>" class="child custom-control-input" value="1">
+                                                                <input type="checkbox" <?php in_array($key, $saved_cats) ? ' checked' : ''; ?> name="<?php echo $key; ?>" class="child custom-control-input" value="1">
                                                                 <span class="custom-control-indicator"></span><?php echo $key; ?>
                                                             </label>
                                                         </td>
@@ -239,7 +241,7 @@ exit();*/
                                                 <tr>
                                                     <td>
                                                         <label class="custom-control custom-checkbox">
-                                                            <input type="checkbox" checked name="<?php echo $key; ?>" class="child custom-control-input" value="1"
+                                                            <input type="checkbox" <?php in_array($key, $saved_cats) ? ' checked' : ''; ?> name="<?php echo $key; ?>" class="child custom-control-input" value="1"
                                                             <?php 
                                                             echo ( is_array( $saved_cats ) && in_array( addslashes($key), $saved_cats[0]) ) ? " checked" : " "; ?>
                                                             >
@@ -286,7 +288,11 @@ exit();*/
                                             <tr>
                                                 <td>
                                                     <label class="custom-control custom-checkbox">
-                                                        <input type="checkbox" checked name="<?php echo $key; ?>" class="child custom-control-input" value="1">
+                                                          
+                                                        <input type="checkbox" <?php in_array($key, $saved_cats) ? 'checked' : 'c'; ?> name="<?php echo $key; ?>" class="child custom-control-input asd" value="1"
+                                                        <?php 
+                                                            echo ( is_array( $saved_cats ) && in_array( addslashes($key), $saved_cats[0]) ) ? " checked" : " "; ?>
+                                                        >
                                                         <span class="custom-control-indicator"></span><?php echo $key; ?>
                                                     </label>
                                                 </td>
@@ -382,6 +388,8 @@ exit();*/
     </div>
 </div>
 <!-- Main Pugin Container div ends here -->
+
+
 <div class="modal fade product_view" id="terms_of_service_modal">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -399,6 +407,10 @@ exit();*/
                             <li>You are also agreeing to the Terms of Service for <a href="https://www.service2client.com/terms-and-conditions">Service2Client.com</a></li>
                         </ul>
                     </div>
+                </div>
+                <div class="modal-footer ng-scope">
+                <button class="btn btn-primary" id="agree">Agree</button>
+                <button class="btn btn-warning" id="disagree">Disagree</button>
                 </div>
             </div>
         </div>
@@ -441,6 +453,7 @@ exit();*/
             //console.log(catname);
             //return false;
         });
+        jQuery('#feat_ured').parent().parent().parent().before('<tr class="cache-message"><th></th><td class="message" style="position:relative; left:-215px"><strong>When changes these settings after saving, you will need to clear the WordPress cache and/or cache plugin to see these updates!</strong></td></tr>');
     });
     jQuery(document).ready(function($){
         jQuery.ajax({
@@ -452,16 +465,22 @@ exit();*/
             success: function(data){
                 $('.pluging-type').text(data);
                 if(data == 'Free API Key'){
-                    $('div.settings_options_table tr:nth-child(3)').hide()
-                    $('div.settings_options_table tr:nth-child(4)').hide()
-                    $('div.settings_options_table tr:nth-child(7)').hide()
+                    $('div.settings_options_table tr:nth-child(4)').hide();//hide meta deta
+                    $('div.settings_options_table tr:nth-child(6)').hide();//message
+                    $('div.settings_options_table tr:nth-child(7)').hide();//Hide Content Image
+                    $('div.settings_options_table tr:nth-child(8)').hide();//Featured Thumbnail
+                    $('div.settings_options_table tr:nth-child(9)').hide();//Featured Image
                 }else if(data == 'Full API Key'){
                     //$('div.settings_options_table tr:nth-child(2)').hide()
                 }else if(data == 'Invalid API Key / API Key not found'){
-                    $('div.settings_options_table tr:nth-child(3)').hide()
-                    $('div.settings_options_table tr:nth-child(4)').hide()
-                    $('div.settings_options_table tr:nth-child(5)').hide()
-                    $('div.settings_options_table tr:nth-child(6)').hide()
+                    $('div.settings_options_table tr:nth-child(4)').hide();//hide meta deta
+                    $('div.settings_options_table tr:nth-child(6)').hide();//message
+                    $('div.settings_options_table tr:nth-child(7)').hide();//Hide Content Image
+                    $('div.settings_options_table tr:nth-child(8)').hide();//Featured Thumbnail
+                    $('div.settings_options_table tr:nth-child(9)').hide();//Featured Image
+					$('.settings_options_table .pluging-type.api-key-msg').text('Invalid API Key');
+                }else if(data.trim()=='' || $('#api_key').val().length ==0){
+                    $('.settings_options_table .pluging-type.api-key-msg').text('Invalid API Key');
                 }
             }
         });
@@ -477,11 +496,84 @@ exit();*/
                 jQuery('#parent').prop('checked', false);
             }
         });
+        jQuery("#terms_of_use").click(function (event){
+                     event.preventDefault();
+            jQuery('#terms_of_service_modal').modal({
+                show: true,
+                backdrop: true
+            });
+        });
+
+        jQuery("#agree").click(function (event){
+             event.preventDefault();
+             jQuery("#terms_of_use").prop("checked", true); 
+             jQuery("#terms_of_service_modal").modal("hide");
+        });
+        jQuery("#disagree").click(function (event){
+             event.preventDefault();
+             jQuery("#terms_of_use").prop("checked", false); 
+             jQuery("#terms_of_service_modal").modal("hide");
+        });
+
     });
-    jQuery("#terms_of_service").hover(function (){
-        jQuery('#terms_of_service_modal').modal({
-            show: true,
-            backdrop: true
-        })
+
+
+    jQuery('#hide_images').on('change', function() { 
+    if (!this.checked) {
+        jQuery('.toggle_hide_images').text('Pages Thumbnail Image is not visible (Belongs to Pages using Page Builder like Elementor, Divi etc.)');
+    }else{
+         jQuery('.toggle_hide_images').text('Pages Thumbnail Image is visible (Belongs to Pages using Page Builder like Elementor, Divi etc).');
+    }
     });
+
+    jQuery('#feat_ured').on('change', function() { 
+    if (!this.checked) {
+        jQuery('.toggle_feat_ured').text('Post Content Thumbnail Image is not visible.');
+    
+    }else{
+        jQuery('.toggle_feat_ured').text('Post Content Thumbnail Image is visible.');
+    }
+    });
+
+    jQuery('#feat_ured2').on('change', function() { 
+    if (!this.checked) {
+        jQuery('.toggle_feat_ured2').text('Post Featured Image is not visible.');
+      
+    }else{
+        jQuery('.toggle_feat_ured2').text('Post Feature Image is visible.');
+    }
+    });
+
+    jQuery('#auto_up').on('change', function() { 
+    if (!this.checked) {
+        jQuery('.toggle_auto_up').text('Auto Posting is Turned Off.');
+    }else{
+        jQuery('.toggle_auto_up').text('Auto Posting is Turned On.');
+    }
+    });
+
+    jQuery('#hide_metadata').on('change', function() { 
+    if (!this.checked) {
+       jQuery('.toggle_hide_metadata').text('Use this option if you are doing your own SEO on these posts.');
+    }else{
+         jQuery('.toggle_hide_metadata').text('Preoptimized Meta keywords & Description.');
+    }
+    });
+    jQuery('#canonical_metadata').on('change', function() { 
+    if (!this.checked) {
+       jQuery('.toggle_canonical_metadata').text('Dynamicontent.net canonical.');
+    }else{
+         jQuery('.toggle_canonical_metadata').text('WordPress canonical.');
+    }
+    });
+
+    // function myalert(){
+    //     var alerted = localStorage.getItem('alerted') || '';
+    //         if (alerted != 'yes') {
+    //         alert("If your changes are not affected , please clear cache.");
+    //         localStorage.setItem('alerted','yes');
+    //         }
+    // }
+
+
 </script>

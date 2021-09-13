@@ -4,8 +4,8 @@ Contributors: cpa2client
 Donate link: https://www.service2client.com/dynamic-post-donation
 Tags: financial articles,financial content,CPA content, tax content,free seo content,syndicate articles,blog content,articles for my blog,financial news,business articles,cpa articles,accounting news,cpa newsletter,business newsletter,financial newsletter,accountant newsletter
 Requires at least: 3.0
-Tested up to: 5.6.0
-Stable tag: 2.22.0
+Tested up to: 5.7.2
+Stable tag: 3.01.5
 License: GPLv2 or later, Contact sales@service2client.com for duel licensing options.
 
 Dynamic Post will automatically publish free articles or syndicate articles to your blog once a month. 
@@ -192,6 +192,22 @@ If you want to display articles for a specific date, copy the archive shortcode 
 = 2.30 =
 *Fixes plugin conflicts and improves featured image thumbnail, fixed saved categories*
 
+= 3.01 =
+*Rework images and image display, fix plugin conficts, and theme conflicts, help make plugin more user friendly*
+
+= 3.01.2 =
+*Reduce API ping, this will allow website to operate normally when our API is down.*
+
+= 3.01.3 =
+*Fix conflict with Smart Slider plugin*
+
+= 3.01.4 =
+*Fix Invalid API message*
+
+= 3.01.5 =
+*Fix slider freeze*
+
+
 == Upgrade Notice ==
 
 = 1.1 =
@@ -266,3 +282,17 @@ Fixes plugin conflicts and improves featured image thumbnail
 = 2.30 =
 Fixes plugin conflicts and improves featured image thumbnail, fixed saved categories
 
+= 3.01 =
+Rework images and image display, fix plugin conficts, and theme conflicts, help make plugin more user friendly
+
+= 3.01.2 =
+Reduce API ping, this will allow website to operate normally when our API is down.
+
+= 3.01.3 =
+Fix conflict with Smart Slider plugin
+
+= 3.01.4 =
+Fix Invalid API message
+
+= 3.01.5 =
+Fix slider freeze

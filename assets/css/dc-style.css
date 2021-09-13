@@ -625,6 +625,8 @@ box-shadow:none;
 .custom-checkbox .custom-control-input:focus ~ .custom-control-indicator{box-shadow:none !important;}
 .custom-checkbox .custom-control-input:disabled ~ .custom-control-indicator:after{background-color:#e5e5e5;}
 .custom-checkbox .custom-control-input:disabled ~ .custom-control-indicator{background-color:#e5e5e5;background-image:none;box-shadow:none !important;}
+.custom-checkbox #terms_of_use:checked:disabled ~ .custom-control-indicator{background-color: #84c7c1;}
+.custom-checkbox #terms_of_use:checked:disabled ~ .custom-control-indicator:after{background-color: #84c7c1;}
 input[type=checkbox]{display:none !important;}
 .form-table th{vertical-align:middle;}
 .table > tbody > tr > td label{padding:0;font-weight:normal;}

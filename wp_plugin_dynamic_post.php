@@ -3,7 +3,7 @@
 Plugin Name: Dynamic Post
 Plugin URI: https://www.service2client.com/dynamicpost
 Description: Auto post Service2Clients Dynamic Content articles to your blog on a monthly basis. CPA Content, Tax Content, Accounting Content.
-Version: 2.22
+Version: 3.01.5
 Author: Service2Client
 Author URI: https://www.service2client.com
 License: GPL2
@@ -37,8 +37,12 @@ if(!class_exists("WP_Plugin_Dynamic_Post"))
         */
         public static function activate()
         {
+            update_option( 'auto_up', 1 );
+            update_option( 'hide_metadata', 1 );
             update_option( 'canonical_metadata', 1 );
             update_option( 'feat_ured', 1 );
+            update_option( 'hide_images', 1 );
+
             global $table_prefix, $wpdb;
 
             $tblname = 'api_status';
@@ -61,11 +65,11 @@ if(!class_exists("WP_Plugin_Dynamic_Post"))
         /**
          * Deactivate the plugin
         */
-        public static function deactivate()
-        {
-            delete_option( 'terms_of_use' );
-            //die();
-        }
+        // public static function deactivate()
+        // {
+        //     delete_option( 'terms_of_use' );
+        //     //die();
+        // }
         // END public static function deactivate
         // Add the settings link to the plugins page
         function plugin_settings_link($links)
@@ -237,6 +241,11 @@ function include_dynamic_post_scripts_for_backend()
 function include_dynamic_post_scripts_for_frontend(){
     wp_register_style( 'dc-frontend-stlye', PLUGIN_PATH_DP. 'assets/css/dc-frontend-style.css');
     wp_enqueue_style( 'dc-frontend-stlye' );
+    if ( ! wp_script_is( 'jquery', 'enqueued' )) {
+        //Enqueue
+        wp_enqueue_script( 'jquery' );
+
+    }
 }
 add_action( 'wp_enqueue_scripts', 'include_dynamic_post_scripts_for_frontend' );
 //Function to display Custom CSS
@@ -256,47 +265,7 @@ function display_custom_css()
     }
 }
 //Function to Hide Images inside the post content
-add_action( 'wp_head', 'display_custom_css_to_hide_image' );
-function display_custom_css_to_hide_image()
-{
-    $class_nnnew = new Post_Type_Dynamic_Post;
-    $value_api = $class_nnnew->get_api_type();
-    if($value_api == 'Full API Key'){
-        $hide_images = get_option( 'hide_images' );
-        if ( $hide_images == 1 )
-        { ?>
-            <style type="text/css">
-                <?php echo '/* Hide Content Image Custom CSS */' . "\n"; ?>
-                img.S2CDCImage { display: none; }
-            </style>
-        <?php
-        }
-        $featured = get_option( 'feat_ured' );
-        if ( $featured == 1 )
-        { ?>
-            <style type="text/css">
-                <?php echo '/* Hide Featured Image Custom CSS */' . "\n"; ?>
-                img.dc_img_fea { display: none; }
-            </style>
-        <?php
-        }
 
-        $featured = get_option( 'feat_ured2' );
-        if ( $featured == 1 )
-        { ?>
-            <style type="text/css">
-                <?php echo '/* Hide Featured Image Custom CSS */' . "\n"; ?>
-                .single-post img.dc_img_fea { display: none !important; }
-            </style>
-        <?php
-        }else{ ?>
-            <style type="text/css">
-                <?php echo '/* Hide Featured Image Custom CSS */' . "\n"; ?>
-                .single-post img.dc_img_fea { display: block !important; }
-            </style>
-        <?php }
-    }
-}
 //Function to add Meta Data in Header
 add_filter( 'get_canonical_url', function( $canonical_url, $post ){
     if(is_single()||is_page()){
@@ -320,7 +289,7 @@ function meta_keywords_and_desc()
     $hide_metadata = get_option( 'hide_metadata' );
     if (is_single()||is_page())
     {
-        if ( $hide_metadata == "" )
+        if ( $hide_metadata == 1 )
         {
             if(get_post_meta($post->ID,'meta_keywords',true) != '')
             {
@@ -339,6 +308,9 @@ function wpse8170_get_posts_count() {
     global $wp_query;
     return $wp_query->post_count;
 }
+
+
+
 //Function to Add disclaimer text after post content
 add_action( 'wp_footer', 'display_disclaimer_summary' );
 function display_disclaimer_summary($content)
