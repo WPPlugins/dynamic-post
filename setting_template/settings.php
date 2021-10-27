@@ -3,15 +3,20 @@ error_reporting(0);
 include_dynamic_post_scripts_for_backend(); 
 $class  = new Post_Type_Dynamic_Post;
 $json   = $class->return_result();
-
+// $respone
 // echo '<pre>';
-//     print_r($json);
+//  print_r($json);
 // echo '</pre>';
 
+$api_timeout;
+$timeout_msg;
+if(isset($json->timeout_message)){
+    $api_timeout=true;
+    $timeout_msg = $json->timeout_message;
+}else{
+    $api_timeout=false;
+}
 
-/*$saved_cats = get_option('saved_cats');
-print_r( $saved_cats ); 
-exit();*/
 ?>
 <div class="main-plugin-container">
     <div class="wrap">
@@ -20,9 +25,18 @@ exit();*/
                 <div class="col-md-12">
                     <div class="dp-logo">
                         <img src="<?php echo plugins_url( 'assets/dp-logo.png', dirname(__FILE__) );?> ">
+                         <?php ?>
                     </div>
                 </div>
             </div>
+            <?php if(isset($json->timeout_message) && $json->timeout_message) { ?>
+            <div class="row">
+                <div class="alert-message alert-message-info">
+                    <h5>Important</h5>
+                   <div><strong><?php echo $json->timeout_message;?></strong></div>
+                </div>
+            </div>
+          <?php } ?>
             <div class="row">
                 <div class="col-md-12">
                     <div class="clearfix"></div>
@@ -80,6 +94,7 @@ exit();*/
                 </div>
             </div>
             <hr>
+
             <div class="row">
                 <?php
                     $get_full_api_key_from_database = get_option('api_key');                   
@@ -418,38 +433,47 @@ exit();*/
 </div>
 <script>
     jQuery(document).ready(function($){
-        jQuery('#refreshButton').click(function(){
-            var catname = [];
-            $('.child').each(function(i,v){
-                if(this.checked)
-                    catname.push(v.name);
-            });
-            if(catname.length){
-                var $this = $(this);
-                $this.button('loading');
-                jQuery.ajax({
-                    type: 'POST',
-                    url: "<?php echo esc_url( home_url() ) ?>/wp-admin/admin-ajax.php",
-                    data : {
-                                data_catgname : catname,
-                                action : 'api_call',
-                           },
-                    success: function(data){
-                        $('#refreshButton').show();
-                        setTimeout(function(){
-                           $this.button('reset');
-                        });
-                        $('#success-message').show();
-                        $("#success-message").html("<i class='fa fa-check-circle fa-3'></i> Articles retrieved ! Please navigate to Posts->All Posts to view the articles.");
-                        $("#success-message").fadeTo(6000, 500).slideUp(500, function(){
-                            $("#success-message").slideUp(500);
-                        });
-                    }
-                });
-            }else{
-                alert('Please select atleast one category to retrive articles !');
+        jQuery('#refreshButton').click(function(){        
+             var api_timeout = "<?php echo $api_timeout;?>";
+             var timeout_msg =  "<?php echo $timeout_msg;?>";
+              if(api_timeout==true){
+                alert(timeout_msg);
                 return false;
-            }
+              }else{
+                var catname = [];
+                $('.child').each(function(i,v){
+                    if(this.checked)
+                        catname.push(v.name);
+                });
+                if(catname.length){
+                    var $this = $(this);
+                    $this.button('loading');
+                    jQuery.ajax({
+                        type: 'POST',
+                        url: "<?php echo esc_url( home_url() ) ?>/wp-admin/admin-ajax.php",
+                        data : {
+                                    data_catgname : catname,
+                                    action : 'api_call',
+                            },
+                        success: function(data){
+
+                            $('#refreshButton').show();
+                            setTimeout(function(){
+                            $this.button('reset');
+                            });
+                            $('#success-message').show();
+                            $("#success-message").html("<i class='fa fa-check-circle fa-3'></i> Articles retrieved ! Please navigate to Posts->All Posts to view the articles.");
+                            $("#success-message").fadeTo(6000, 500).slideUp(500, function(){
+                                $("#success-message").slideUp(500);
+                            });
+                        }
+                    });
+                }
+                else{
+                    alert('Please select atleast one category to retrive articles !');
+                    return false;
+                }
+             }
             //console.log(catname);
             //return false;
         });

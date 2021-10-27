@@ -299,14 +299,18 @@ if(!class_exists('Post_Type_Dynamic_Post')){
 			@curl_setopt($ch, CURLOPT_REFERER, $_SERVER['HTTP_ORIGIN']);
 			curl_setopt($ch, CURLOPT_REFERER, $referer);
 			$json = curl_exec($ch);
+            $info = curl_getinfo($ch);
+            $response_time = "${info['total_time']}";
 			$data = json_decode($json);
 			$error = $data->error;
 			if($error){
 				return [];
 			}
 			$i=0;	
-			  	  
+        
 			$dp = [];
+
+
 			foreach($data->articlelist as $k =>$val){
 				foreach($data->shortcodelist as $key =>$value){				
 					if(strtolower(str_replace(' ','_',$value->category)) == strtolower(str_replace(' ','_',$val->category))){
@@ -319,7 +323,14 @@ if(!class_exists('Post_Type_Dynamic_Post')){
 				}
 			}
 			$data->articlelistnewarray = $dp;
-			return $data;
+                if( $response_time >60){
+                    $data = new stdClass();
+                    $data->timeout_message = "Sorry you are having trouble, something on your hosting server is blocking connection to <a href='https://dynamicontent.net/'>dynamicontent.net</a>, please get in touch with your webmaster/hosting company and ask them if they can whitelist <a href='https://dynamicontent.net/'>dynamicontent.net</a> and its IP address";
+                }
+                else{
+                    $data = $data;
+                }
+                return $data;
     	}
 		/**
 		 * Appends the specified taxonomy term to the incoming post object. If 
@@ -726,25 +737,29 @@ if($api_value == 'Full API Key'){
         if(empty($url)){
           $url = get_the_post_thumbnail_url($post_id, 'full');
         }
-        $class_nnnew = new Post_Type_Dynamic_Post;
-        $value_api = $class_nnnew->get_api_type();
-        if($value_api == 'Full API Key'){
-            $hide_feature = get_option( 'feat_ured2' );
-              if($hide_feature == 1){
-                   $html = sprintf('<img class="dc_img_fea" style="margin: 0 auto;" src="%s"', esc_url($url));
-						// $html = sprintf( '<img class="dc_img_fea" src="%s"', esc_url($url) );
-						foreach ( $attr as $name => $value ) {
-							$html .= " $name=" . '"' . $value . '"';
-						}
-                  return $html;
-              }else{
+        if ( 'post' === get_post_type( $post_id ) ){
+            $class_nnnew = new Post_Type_Dynamic_Post;
+            $value_api = $class_nnnew->get_api_type();
+            if($value_api == 'Full API Key'){
+                $hide_feature = get_option( 'feat_ured2' );
+                if($hide_feature == 1){
+                    $html = sprintf('<img class="dc_img_fea" style="margin: 0 auto;" src="%s"', esc_url($url));
+                            // $html = sprintf( '<img class="dc_img_fea" src="%s"', esc_url($url) );
+                            foreach ( $attr as $name => $value ) {
+                                $html .= " $name=" . '"' . $value . '"';
+                            }
+                    return $html;
+                }else{
+                    $html = "";
+                    return $html;
+                }
+
+            }else{
                 $html = "";
                 return $html;
-              }
-
+            }
         }else{
-             $html = "";
-            return $html;
+            return $html; 
         }
 		
 	}
@@ -759,13 +774,12 @@ if($api_value == 'Full API Key'){
 					$content = preg_replace( '/display\h*:\h*none\h*;?/', "", $content );
 					return $content;
 				 }elseif($hide_post_content_thumbnail==1 && is_single() && 'post'== get_post_type() ){
-					$content = preg_replace( '/display\h*:\h*none\h*;?/', "", $content );
+					$content = preg_replace( '/display\h*:\h*none\h*;?/', "", $content,1);
 					return $content;
-				 }
-				 else{
-					$content = preg_replace("/<img[^>]+\>/i", " ", $content);
-   					return $content;
-				 }
+				 }elseif($hide_post_content_thumbnail!=1 && is_single() && 'post'== get_post_type() ){
+                    $content = preg_replace("/<img[^>]+\>/i", "", $content, 1);
+                    return $content;
+                 }
 			}else{
 				return $content;
 			}	

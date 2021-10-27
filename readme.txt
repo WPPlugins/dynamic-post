@@ -4,8 +4,8 @@ Contributors: cpa2client
 Donate link: https://www.service2client.com/dynamic-post-donation
 Tags: financial articles,financial content,CPA content, tax content,free seo content,syndicate articles,blog content,articles for my blog,financial news,business articles,cpa articles,accounting news,cpa newsletter,business newsletter,financial newsletter,accountant newsletter
 Requires at least: 3.0
-Tested up to: 5.7.2
-Stable tag: 3.01.4
+Tested up to: 5.8.1
+Stable tag: 3.01.6
 License: GPLv2 or later, Contact sales@service2client.com for duel licensing options.
 
 Dynamic Post will automatically publish free articles or syndicate articles to your blog once a month. 
@@ -204,6 +204,12 @@ If you want to display articles for a specific date, copy the archive shortcode 
 = 3.01.4 =
 *Fix Invalid API message*
 
+= 3.01.5 =
+*Fix slider freeze*
+
+= 3.01.6 =
+*Add messages for admin to help install process*
+
 
 == Upgrade Notice ==
 
@@ -290,3 +296,9 @@ Fix conflict with Smart Slider plugin
 
 = 3.01.4 =
 Fix Invalid API message
+
+= 3.01.5 =
+Fix slider freeze
+
+= 3.01.6 =
+Add messages for admin to help install process
