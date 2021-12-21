@@ -3,7 +3,7 @@
 Plugin Name: Dynamic Post
 Plugin URI: https://www.service2client.com/dynamicpost
 Description: Auto post Service2Clients Dynamic Content articles to your blog on a monthly basis. CPA Content, Tax Content, Accounting Content.
-Version: 3.01.6
+Version: 3.02.1
 Author: Service2Client
 Author URI: https://www.service2client.com
 License: GPL2
@@ -689,7 +689,9 @@ td[class="spechide"]
         $headers = 'MIME-Version: 1.0'."\r\n";
         $headers.= 'Content-type: text/html; charset=iso-8859-1'."\r\n";
         wp_mail( $email, $subject, $body,$headers);
-        deactivate_plugins( '/dynamic-post/wp_plugin_dynamic_post.php' );
+         if ( is_plugin_active(plugin_basename( __FILE__ )) ) {
+            deactivate_plugins(plugin_basename( __FILE__ ),true);
+             }
         $response = array('success'=>true,'emailsent' => true,'plugin' => 'deactivated');
     }
     else{

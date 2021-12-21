@@ -3,10 +3,11 @@ error_reporting(0);
 include_dynamic_post_scripts_for_backend(); 
 $class  = new Post_Type_Dynamic_Post;
 $json   = $class->return_result();
-// $respone
+// $respone;
 // echo '<pre>';
 //  print_r($json);
 // echo '</pre>';
+
 
 $api_timeout;
 $timeout_msg;
@@ -185,7 +186,7 @@ if(isset($json->timeout_message)){
                                     //     print_r($json->articlelistnewarray);
                                     // echo '</pre>';
                                      
-                               
+                                
 
                                     if ( $json->message == 'Valid Licensed API Key; Articles found' )
                                     {
@@ -256,9 +257,12 @@ if(isset($json->timeout_message)){
                                                 <tr>
                                                     <td>
                                                         <label class="custom-control custom-checkbox">
-                                                            <input type="checkbox" <?php in_array($key, $saved_cats) ? ' checked' : ''; ?> name="<?php echo $key; ?>" class="child custom-control-input" value="1"
+                                                            <input type="checkbox" <?php if($saved_cats){in_array($key, $saved_cats) ? ' checked' : ''; }?> name="<?php echo $key; ?>" class="child custom-control-input" value="1"
                                                             <?php 
-                                                            echo ( is_array( $saved_cats ) && in_array( addslashes($key), $saved_cats[0]) ) ? " checked" : " "; ?>
+                                                            if($saved_cats){
+                                                                echo ( is_array( $saved_cats ) && in_array( addslashes($key), $saved_cats[0]) ) ? " checked" : " "; 
+                                                             }
+                                                            ?>
                                                             >
                                                             <span class="custom-control-indicator"></span><?php echo $key; ?>
                                                         </label>
@@ -304,9 +308,12 @@ if(isset($json->timeout_message)){
                                                 <td>
                                                     <label class="custom-control custom-checkbox">
                                                           
-                                                        <input type="checkbox" <?php in_array($key, $saved_cats) ? 'checked' : 'c'; ?> name="<?php echo $key; ?>" class="child custom-control-input asd" value="1"
+                                                        <input type="checkbox" <?php if($saved_cats){in_array($key, $saved_cats) ? 'checked' : 'c'; }?> name="<?php echo $key; ?>" class="child custom-control-input asd" value="1"
                                                         <?php 
-                                                            echo ( is_array( $saved_cats ) && in_array( addslashes($key), $saved_cats[0]) ) ? " checked" : " "; ?>
+                                                          if($saved_cats){
+                                                            echo ( is_array( $saved_cats ) && in_array( addslashes($key), $saved_cats[0]) ) ? " checked" : " "; 
+                                                           }
+                                                            ?>
                                                         >
                                                         <span class="custom-control-indicator"></span><?php echo $key; ?>
                                                     </label>
@@ -488,14 +495,15 @@ if(isset($json->timeout_message)){
             },
             success: function(data){
                 $('.pluging-type').text(data);
-                if(data == 'Free API Key'){
+                if(data == 'Free API Key' || $('#api_key').val()=='79C6DA03-9130-4649-8448-15B4AB2CC7DF'){
                     $('div.settings_options_table tr:nth-child(4)').hide();//hide meta deta
                     $('div.settings_options_table tr:nth-child(6)').hide();//message
                     $('div.settings_options_table tr:nth-child(7)').hide();//Hide Content Image
                     $('div.settings_options_table tr:nth-child(8)').hide();//Featured Thumbnail
                     $('div.settings_options_table tr:nth-child(9)').hide();//Featured Image
+                    $('.settings_options_table .pluging-type.api-key-msg').text('Free API Key');
                 }else if(data == 'Full API Key'){
-                    //$('div.settings_options_table tr:nth-child(2)').hide()
+                    $('.settings_options_table .pluging-type.api-key-msg').text('Full API Key');
                 }else if(data == 'Invalid API Key / API Key not found'){
                     $('div.settings_options_table tr:nth-child(4)').hide();//hide meta deta
                     $('div.settings_options_table tr:nth-child(6)').hide();//message
@@ -503,7 +511,8 @@ if(isset($json->timeout_message)){
                     $('div.settings_options_table tr:nth-child(8)').hide();//Featured Thumbnail
                     $('div.settings_options_table tr:nth-child(9)').hide();//Featured Image
 					$('.settings_options_table .pluging-type.api-key-msg').text('Invalid API Key');
-                }else if(data.trim()=='' || $('#api_key').val().length ==0){
+                }
+                else if(data.trim()=='' || $('#api_key').val().length ==0){
                     $('.settings_options_table .pluging-type.api-key-msg').text('Invalid API Key');
                 }
             }

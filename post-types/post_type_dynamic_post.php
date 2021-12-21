@@ -536,7 +536,7 @@ function wordprax_admin_head_data() {
 			{
 				global $wpdb;
 				$saved_date = get_option('current_mon'); 
-				$saved_cats = get_option('saved_cats');
+			   	$saved_cats = get_option('saved_cats');
 				$curdate = date('Y-m');
 				if($saved_date != $curdate)
 				{
@@ -596,7 +596,7 @@ function wordprax_admin_head_data() {
 					<?php
 				}
 			}
-			if($api_value == 'Full API Key')
+			elseif($api_value == 'Full API Key')
 			{
 				global $wpdb;
 				$saved_date = get_option('current_mon'); 
