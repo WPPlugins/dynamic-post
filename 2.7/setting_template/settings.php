@@ -1,0 +1,526 @@
+<?php error_reporting(0); ?>
+<?php include_dynamic_post_scripts_for_backend(); ?>
+<div class="main-plugin-container">
+    <div class="wrap">
+        <div class="dp-section">
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="dp-logo">
+                        <img src="<?php echo plugins_url( 'assets/dp-logo.png', dirname(__FILE__) );?> ">
+                    </div>
+                </div>
+            </div>
+
+            <!--home-content-top starts from here-->
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="clearfix"></div>
+                    <ul class="nav nav-tabs tabtop">
+                        <li class="active"> <a href="#common-settings" data-toggle="tab"> Common Settings </a> </li>
+                        <li> <a href="#article-settings" data-toggle="tab"> Article Settings</a> </li>
+                        <li> <a href="#how-to-use-shortcode" data-toggle="tab"> How to use shortcode</a> </li>
+                    </ul>
+                    <div class="tab-content margin-tops margin-bottoms">
+                        <div class="tab-pane active fade in" id="common-settings">
+                            <div class="col-md-12">
+                                <h4>API Pull Date</h4>
+                                <p>Dynamic Post plugin will auto pull your selected article categories every month on the 2nd of that month at 2 AM your time.</p>
+
+                                <h4>API Key</h4>
+                                <p>Enter your <strong>Free/Full</strong> API Key and click "Save Changes", wait while new setting load.</p>
+
+                                <h4>Custom CSS</h4>
+                                <p>If you want to add your custom CSS you can write in the custom CSS field and then click on "Save Changes", wait while new setting load.</p>
+
+                                <h4>Free Key</h4>
+                                <p>The Free Key will only display current months articles. If you want to accumulate articles over time and have images for a more expansive user experience and/or for SEO purposes, please upgrade to Full Version.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="article-settings">
+                            <div class="col-md-12">
+                                <h4>Display Single Category Articles in Frontend</h4>
+                                <p>If you want to display the articles of a particular category on the website, select the category from the list by clicking on the checkbox and then click on <kbd>Display Articles in Frontend</kbd> button. This will add your selectioned Dynamic Post articles to your blog and Save your choices for next months auto pull.</p>
+
+                                <h4>Retrive all Category Articles</h4>
+                                <p>If you want to retrive the articles of all categories, select all categories from the list by clicking on the checkbox and then click on <kbd>Display Articles in Frontend</kbd> button to make the changes. This all add the Dynamic Post articles to your blog. This will add all Dynamic Post articles to your blog and Save your choice for next months auto pull.</p>
+
+                                <h4>Removing &amp; Reloading Articles</h4>
+                                <p>If you don't want a particular article to display in your blog, you will need to go into Posts and move it to the Trash.</p>
+                                <div class="alert-message alert-message-info">
+                                    <h5>Important</h5>
+                                    <p>If you are switching from Free to Full and want to see the images for that month, you will need to move the articles to the Trash and Permanently Delete them, then Retrieve the articles again.</p>
+                                </div>
+                                <div class="alert-message alert-message-warning">
+                                    <h5>Warning</h5>
+                                    <p>Full Key clients do not delete past months articles from your blog as the Dynamic Post plugin will only retrieve the current months articles. If you delete past months articles from your blog the only way to get them back would be to request them from <a href="mailto:helpdesk@service2client.com">helpdesk@service2client.com</a> and manually copy and paste them back into your blog.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="how-to-use-shortcode">
+                            <div class="col-md-12">
+                                <h4>Category Shortcode</h4>
+                                <p>If you want to display articles in a <strong>post/page</strong>, copy the category shortcode <kbd>( eg. [dynamic-post cat="your_category_name"] )</kbd> and paste it in a post/page and save the changes.</p>
+
+                                <h4>View All Shortcode</h4>
+                                <p><strong>[dynamic-post]</strong></p>
+
+                                <h4>Archive Shortcode</h4>
+                                <p>If you want to display articles for a specific date, copy the archive shortocode <kbd>( eg. [dynamic-posts cat="your_category_name" month="month_name" year="year"] )</kbd> and paste it in a post/page you want to display and save the changes.</p>
+
+                                <div class="alert-message alert-message-info">
+                                    <h5>Important</h5>
+                                    <p>Note that the Archive Shortcode will only work for the Full API Key.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--home-content-top ends here-->
+
+            <hr>
+
+            <div class="row">
+                <?php
+                    $get_full_api_key_from_database = get_option('api_key');
+                    $class = new Post_Type_Dynamic_Post;
+                    $json = $class->return_result();
+
+                    if( $json->message == 'Valid Licensed API Key; Articles found' )
+                    { ?>
+                        <div class="col-md-6">
+                            <div class="alert alert-info">
+                                <span class="glyphicon glyphicon-info-sign"></span> <strong>Full API Key</strong>
+                                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+                                <hr class="message-inner-separator">
+                                <p><?php echo $get_full_api_key_from_database; ?></p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="alert alert-info">
+                                <span class="glyphicon glyphicon-info-sign"></span> <strong>Free API Key</strong>
+                                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+                                <hr class="message-inner-separator">
+                                <p>79C6DA03-9130-4649-8448-15B4AB2CC7DF</p>
+                            </div>
+                        </div>
+                    <?php
+                    }
+                    else if( $json->message == 'Free API Key Articles' )
+                    { ?>
+                        <div class="col-md-12">
+                            <div class="alert alert-info">
+                                <span class="glyphicon glyphicon-info-sign"></span> <strong>Free API Key</strong>
+                                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+                                <hr class="message-inner-separator">
+                                <p>79C6DA03-9130-4649-8448-15B4AB2CC7DF</p>
+                            </div>
+                        </div>
+                    <?php
+                    }
+                    else
+                    { ?>
+                        <div class="col-md-12">
+                            <div class="alert alert-info">
+                                <span class="glyphicon glyphicon-info-sign"></span> <strong>Free API Key</strong>
+                                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+                                <hr class="message-inner-separator">
+                                <p>79C6DA03-9130-4649-8448-15B4AB2CC7DF</p>
+                            </div>
+                        </div>
+                    <?php
+                    }
+                ?>
+            </div>
+
+            <form method="post" action="options.php">
+                <div class="panel panel-primary">
+                    <div class="panel-heading">Common Settings</div>
+                    <div class="panel-body">
+                        <div class="settings_options_table">
+                            <?php @settings_fields('wp_plugin_dynamic_post-group'); ?>
+                            <?php @do_settings_fields('wp_plugin_dynamic_post-group'); ?>
+                            <?php do_settings_sections('wp_plugin_dynamic_post'); ?>
+                        </div>
+                        <div class="plugin-buttons">
+                            <?php @submit_button(); ?>
+                            <a href="https://shop.service2client.com/subscribe-now/all/dynamic-content/wordpress-content-seo-plugin-m.html" class="button button-warning" target="_blank"><i class="fa fa-refresh"></i> Upgrade to Full Version</a>
+                            <a href="https://dynamicontent.net/" class="button button-warning" target="_blank"><i class="fa fa-search"></i> Search Articles</a>
+                            <a href="https://shop.service2client.com/subscribe-now/all/dynamic-content/dc-trust-writer.html" class="button button-warning" target="_blank"><i class="fa fa-shopping-cart"></i> Order Custom Content</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel panel-primary">
+                    <div class="panel-heading">Article Settings</div>
+                    <div class="panel-body">
+                        <p>Select the categories you want to display in your Blog, then click on <kbd>Display Articles in Frontend</kbd> button below. If you want to display articles in a <strong>page/post</strong> you can copy and paste the shortcode into that page. The category shortcodes will work for Free &amp; Full versions.</p>
+                        <p>To display a summary of all your selected articles on a <strong>page/post</strong> use shortcode <kbd>[dynamic-post]</kbd>. This will allow you to separate Dynamic Post content from your blog content.</p>
+                        <div class="table-responsive">
+                            <table class="table table-striped second_options">
+                                <?php
+                                    $class = new Post_Type_Dynamic_Post;
+                                    $date = date("d");
+                                    $time = new DateTime('now', new DateTimeZone('Asia/Kolkata'));
+                                    $time_format = $time->format('h:i:s a m/d/Y');
+                                    $get_12_hour_time = date('h:i A', strtotime($time_format));
+                                    $json = $class->return_result();
+
+                                    if ( $json->message == 'Valid Licensed API Key; Articles found' )
+                                    {
+                                        if ($date == '2' || $date == '02')
+                                        {
+                                            if ($get_12_hour_time == '2:00 AM' || $get_12_hour_time == '02:00 AM')
+                                            {
+                                                echo '<thead>
+                                                            <tr class="info">
+                                                                <th>
+                                                                    <label class="custom-control custom-checkbox">
+                                                                        <input type="checkbox" id="parent" name="check-all" class="custom-control-input">
+                                                                        <span class="custom-control-indicator"></span>Categories
+                                                                    </label>
+                                                                </th>
+                                                                <th>Articles</th>
+                                                                <th>Start Date</th>
+                                                                <th>Shortcodes</th>
+                                                            </tr>
+                                                    </thead>';
+
+                                                foreach($json->articlelistnewarray as $key=> $dyc)
+                                                { ?>
+                                                    <tr>
+                                                        <td>
+                                                            <label class="custom-control custom-checkbox">
+                                                                <input type="checkbox" name="<?php echo $key; ?>" class="child custom-control-input">
+                                                                <span class="custom-control-indicator"></span><?php echo $key; ?>
+                                                            </label>
+                                                        </td>
+                                                        <td>
+                                                            <?php
+                                                                foreach($dyc as $dyc1)
+                                                                {
+                                                                    $ptitle = $dyc1->title;
+                                                                    $pcatstartdate = $dyc1->catstartdate;
+                                                                    $pshortcode = $dyc1->catshortcode;
+                                                                    ?>
+                                                                    <?php echo $ptitle; ?><br><br>
+                                                                    <?php
+                                                                }
+                                                            ?>
+                                                        </td>
+                                                        <td><?php echo $pcatstartdate; ?></td>
+                                                        <td><?php echo $pshortcode; ?></td>
+                                                    </tr>
+                                                <?php
+                                                }
+                                            }
+                                        }
+                                        else
+                                        {
+                                            echo '<thead>
+                                                    <tr class="info">
+                                                        <th>
+                                                            <label class="custom-control custom-checkbox">
+                                                                <input type="checkbox" id="parent" name="check-all" class="custom-control-input">
+                                                                <span class="custom-control-indicator"></span>Categories
+                                                            </label>
+                                                        </th>
+                                                        <th>Articles</th>
+                                                        <th>Start Date</th>
+                                                        <th>Shortcodes</th>
+                                                    </tr>
+                                                </thead>';
+
+                                            foreach($json->articlelistnewarray as $key=> $dyc)
+                                            { ?>
+                                                <tr>
+                                                    <td>
+                                                        <label class="custom-control custom-checkbox">
+                                                            <input type="checkbox" name="<?php echo $key; ?>" class="child custom-control-input">
+                                                            <span class="custom-control-indicator"></span><?php echo $key; ?>
+                                                        </label>
+                                                    </td>
+                                                    <td>
+                                                        <?php
+                                                            foreach($dyc as $dyc1)
+                                                            {
+                                                                $ptitle = $dyc1->title;
+                                                                $pcatstartdate = $dyc1->catstartdate;
+                                                                $pshortcode = $dyc1->catshortcode;
+                                                                ?>
+                                                                <?php echo $ptitle; ?><br><br>
+                                                                <?php
+                                                            }
+                                                        ?>
+                                                    </td>
+                                                    <td><?php echo $pcatstartdate; ?></td>
+                                                    <td><?php echo $pshortcode; ?></td>
+                                                </tr>
+                                            <?php
+                                            }
+                                        }
+                                        //echo '<pre>';  print_r($json->articlelistnewarray); die;
+                                    }
+                                    else if ( $json->message == 'Free API Key Articles' )
+                                    {
+                                        echo '<thead>
+                                                <tr class="info">
+                                                    <th>
+                                                        <label class="custom-control custom-checkbox">
+                                                            <input type="checkbox" id="parent" name="check-all" class="custom-control-input">
+                                                            <span class="custom-control-indicator"></span>Categories
+                                                        </label>
+                                                    </th>
+                                                    <th>Articles</th>
+                                                    <th>Shortcodes</th>
+                                                </tr>
+                                            </thead>';
+                                        $json = $class->return_result();
+                                        foreach($json->articlelistnewarray as $key=> $dyc)
+                                        { ?>
+                                            <tr>
+                                                <td>
+                                                    <label class="custom-control custom-checkbox">
+                                                        <input type="checkbox" name="<?php echo $key; ?>" class="child custom-control-input">
+                                                        <span class="custom-control-indicator"></span><?php echo $key; ?>
+                                                    </label>
+                                                </td>
+                                                <td>
+                                                    <?php
+                                                        foreach($dyc as $dyc1)
+                                                        {
+                                                            $ptitle = $dyc1->title;
+                                                            $pshortcode = $dyc1->catshortcode;
+                                                            ?>
+                                                            <?php echo $ptitle; ?><br><br>
+                                                            <?php
+                                                        }
+                                                    ?>
+                                                </td>
+                                                <td><?php echo $pshortcode; ?></td>
+                                            </tr>
+                                        <?php
+                                        }
+                                    }
+                                    else
+                                    { ?>
+                                         <thead>
+                                            <tr class="info">
+                                                <th>Categories</th>
+                                                <th>Articles</th>
+                                                <th>Shortcodes</th>
+                                            </tr>
+                                        </thead>
+                                        <tr class="danger">
+                                            <td colspan="3"><center>No articles found !</center></td>
+                                        </tr>
+                                    <?php
+                                    }
+                                ?>
+                            </table>
+                        </div>
+                        <div id="success-message" class="alert alert-success fade in alert-dismissable"></div>
+                        <div id="con-refreshButton">
+                            <button type="button" id="refreshButton" class="button button-primary" data-loading-text="<i class='fa fa-refresh fa-spin'></i> Processing articles, Please wait..."> Display Articles in Frontend</button>
+                            <!--<div class="uil-reload-css hide" style="-webkit-transform:scale(0.19)"><div>-->
+                        </div>
+                    </div>
+                </div>
+                <?php
+                    $class = new Post_Type_Dynamic_Post;
+                    $json = $class->return_result();
+
+                    if( $json->message == 'Valid Licensed API Key; Articles found' )
+                    { ?>
+                        <div class="panel panel-primary">
+                            <div class="panel-heading">Post Archives</div>
+                            <div class="panel-body">
+                                <p>Copy &amp; Paste the archive shortcode in a <kbd>page/post</kbd> to retrieve posts for the specific month. You can also paste multiple shortcodes.</p>
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr class="info">
+                                                <th align="left">Categories</th>
+                                                <th align="left">Articles</th>
+                                                <th align="left">Shortcodes</th>
+                                            </tr>
+                                        </thead>
+                                        <?php
+                                            $class = new Post_Type_Dynamic_Post;
+                                            $json = $class->return_result();
+                                            //echo '<pre>';  print_r($json);die;
+                                            foreach($json->articlelistnewarray as $key=> $dyc)
+                                            { ?>
+                                                <tr>
+                                                    <td><?php echo $key; ?></td>
+                                                    <td>
+                                                        <?php
+                                                            foreach($dyc as $dyc1)
+                                                            {
+                                                                $ptitle = $dyc1->title;
+                                                                $particleshortcode = $dyc1->articleshortcode;
+                                                                ?>
+                                                                <?php echo $ptitle; ?><br><br>
+                                                                <?php
+                                                            }
+                                                        ?>
+                                                    </td>
+                                                    <td><?php echo $particleshortcode; ?></td>
+                                                </tr>
+                                            <?php
+                                            }
+                                        ?>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    <?php
+                    }
+                ?>
+            </form>
+
+        </div><!-- DP Section div ends here -->
+    </div><!-- div class="wrap" ends here -->
+</div>
+<!-- Main Pugin Container div ends here -->
+
+<div class="modal fade product_view" id="terms_of_service_modal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <a href="#" data-dismiss="modal" class="class pull-right"><span class="glyphicon glyphicon-remove"></span></a>
+                <h3 class="modal-title">Terms of Service</h3>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h4>Please read our terms of service.</h4>
+                        <span>The use of this plugin is subject to the following terms of service:</span><br/><br/>
+                        <ul>
+                            <li>The Disclaimer at the bottom of the articles has hyperlinks to service2client.com. These hyperlinks may change without notice.</li>
+                            <li>You are also agreeing to the Terms of Service for <a href="https://www.service2client.com/terms-and-conditions">Service2Client.com</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    jQuery(document).ready(function($)
+    {
+        jQuery('#refreshButton').click(function()
+        {
+            var catname = [];
+            $('.child').each(function(i,v)
+            {
+                if(this.checked)
+                    catname.push(v.name);
+            });
+            if(catname.length)
+            {
+                var $this = $(this);
+                $this.button('loading');
+
+                jQuery.ajax({
+                                type: 'POST',
+                                url: "<?php echo esc_url( home_url() ) ?>/wp-admin/admin-ajax.php",
+                                data : {
+                                            data_catgname : catname,
+                                            action : 'api_call',
+                                       },
+                                success: function(data)
+                                {
+                                    $('#refreshButton').show();
+                                    setTimeout(function()
+                                    {
+                                       $this.button('reset');
+                                    });
+                                    $('#success-message').show();
+                                    $("#success-message").html("<i class='fa fa-check-circle fa-3'></i> Articles retrieved ! Please navigate to Posts->All Posts to view the articles.");
+                                    $('.second_options input:checkbox').removeAttr('checked');
+                                    $("#success-message").fadeTo(6000, 500).slideUp(500, function()
+                                    {
+                                        $("#success-message").slideUp(500);
+                                    });
+                                }
+                            });
+            }
+            else
+            {
+                alert('Please select atleast one category to retrive articles !');
+                return false;
+            }
+            //console.log(catname);
+            //return false;
+
+        });
+
+    });
+
+    jQuery(document).ready(function($)
+    {
+        jQuery.ajax({
+                        type: 'POST',
+                        url: "<?php echo esc_url( home_url() ) ?>/wp-admin/admin-ajax.php",
+                        data : {
+                                    action : 'check_api_type',
+                                },
+                                success: function(data)
+                                {
+                                    $('.pluging-type').text(data);
+                                    if(data == 'Free API Key')
+                                    {
+                                        $('div.settings_options_table tr:nth-child(2)').hide()
+                                        $('div.settings_options_table tr:nth-child(3)').hide()
+                                        $('div.settings_options_table tr:nth-child(4)').hide()
+                                    }
+                                    else if(data == 'Full API Key')
+                                    {
+                                        $('div.settings_options_table tr:nth-child(2)').hide()
+                                    }
+                                    else if(data == 'Invalid API Key / API Key not found')
+                                    {
+                                        $('div.settings_options_table tr:nth-child(3)').hide()
+                                        $('div.settings_options_table tr:nth-child(4)').hide()
+                                        $('div.settings_options_table tr:nth-child(5)').hide()
+                                        $('div.settings_options_table tr:nth-child(6)').hide()
+                                    }
+                                }
+                    });
+    });
+
+    jQuery(document).ready(function()
+    {
+        jQuery("#parent").click(function()
+        {
+            jQuery(".child").prop("checked", this.checked);
+        });
+        jQuery('.child').click(function()
+        {
+            if (jQuery('.child:checked').length == jQuery('.child').length)
+            {
+                jQuery('#parent').prop('checked', true);
+            }
+            else
+            {
+                jQuery('#parent').prop('checked', false);
+            }
+        });
+    });
+
+
+
+
+    jQuery("#terms_of_service").hover(function ()
+    {
+        jQuery('#terms_of_service_modal').modal(
+        {
+            show: true,
+            backdrop: true
+        })
+    });
+
+</script>
