@@ -5,7 +5,7 @@ Donate link: https://www.service2client.com/dynamic-post-donation
 Tags: financial articles,financial content,CPA content, tax content,free seo content,syndicate articles,blog content,articles for my blog,financial news,business articles,cpa articles,accounting news,cpa newsletter,business newsletter,financial newsletter,accountant newsletter
 Requires at least: 3.0
 Tested up to: 6.4.3
-Stable tag: 3.03.1
+Stable tag: 3.03.2
 License: GPLv2 or later, Contact sales@service2client.com for duel licensing options.
 
 Dynamic Post will automatically publish free articles or syndicate articles to your blog once a month. 
@@ -219,6 +219,9 @@ If you want to display articles for a specific date, copy the archive shortcode 
 = 3.03.1 =
 *Add Help files and Support options*
 
+= 3.03.2 =
+*Fix Coding Error ==*
+
 == Upgrade Notice ==
 
 = 1.1 =
@@ -319,3 +322,6 @@ Add message for downtime from 1st to 3rd of the month
 
 = 3.03.1 =
 Add Help files and Support options
+
+= 3.03.2 =
+Fix Coding Error ==

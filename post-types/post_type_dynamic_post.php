@@ -36,7 +36,7 @@ if(!class_exists('Post_Type_Dynamic_Post')){
 					'date' => current_time('mysql', 1),
 					'status' => 1
 				));
-					if($data_rt = true ){
+					if($data_rt == true ){
 						$this->return_result();
 					}
 				} 

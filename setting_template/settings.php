@@ -484,7 +484,7 @@
                 //console.log(catname);
                 //return false;
             });
-            jQuery('#feat_ured').parent().parent().parent().before('<tr class="cache-message"><th></th><td class="message" style="position:relative; left:-215px"><strong>When changes these settings after saving, you will need to clear the WordPress cache and/or cache plugin to see these updates!</strong></td></tr>');
+            jQuery('#feat_ured').parent().parent().parent().before('<tr class="cache-message"><th></th><td class="message" style="position:relative; left:-215px"><strong>Important! - Save Settings and clear all WordPress and hosting caching plugins to see these updates!</strong></td></tr>');
         });
         jQuery(document).ready(function($){
             jQuery.ajax({
@@ -553,24 +553,24 @@
 
         jQuery('#hide_images').on('change', function() { 
         if (!this.checked) {
-            jQuery('.toggle_hide_images').text('Pages Thumbnail Image is not visible (Belongs to Pages using Page Builder like Elementor, Divi etc.)');
+            jQuery('.toggle_hide_images').text('Pages Thumbnail Image is NOT visible (Used on WordPress Editor like Beaver Builder, Elementor, Divi etc.)');
         }else{
-            jQuery('.toggle_hide_images').text('Pages Thumbnail Image is visible (Belongs to Pages using Page Builder like Elementor, Divi etc).');
+            jQuery('.toggle_hide_images').text('Pages Thumbnail Image is visible (Used on WordPress Editor like Beaver Builder, Elementor, Divi etc.).');
         }
         });
 
         jQuery('#feat_ured').on('change', function() { 
         if (!this.checked) {
-            jQuery('.toggle_feat_ured').text('Post Content Thumbnail Image is not visible.');
+            jQuery('.toggle_feat_ured').text('Post Embeded Content Thumbnail Image is Not visible.');
         
         }else{
-            jQuery('.toggle_feat_ured').text('Post Content Thumbnail Image is visible.');
+            jQuery('.toggle_feat_ured').text('Post Embeded Content Thumbnail Image is visible.');
         }
         });
 
         jQuery('#feat_ured2').on('change', function() { 
         if (!this.checked) {
-            jQuery('.toggle_feat_ured2').text('Post Featured Image is not visible.');
+            jQuery('.toggle_feat_ured2').text('Post Featured Image is NOT visible.');
         
         }else{
             jQuery('.toggle_feat_ured2').text('Post Feature Image is visible.');
@@ -579,9 +579,9 @@
 
         jQuery('#auto_up').on('change', function() { 
         if (!this.checked) {
-            jQuery('.toggle_auto_up').text('Auto Posting is Turned Off.');
+            jQuery('.toggle_auto_up').text('Auto Posting is Turned OFF.');
         }else{
-            jQuery('.toggle_auto_up').text('Auto Posting is Turned On.');
+            jQuery('.toggle_auto_up').text('Auto Posting is Turned ON.');
         }
         });
 
@@ -596,7 +596,7 @@
         if (!this.checked) {
         jQuery('.toggle_canonical_metadata').text('Dynamicontent.net canonical.');
         }else{
-            jQuery('.toggle_canonical_metadata').text('WordPress canonical.');
+            jQuery('.toggle_canonical_metadata').text('Yourdomain.com canonical.');
         }
         });
 
