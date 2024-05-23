@@ -69,7 +69,7 @@ if(!class_exists('Post_Type_Dynamic_Post')){
 			}else{
 			    $random_password = wp_generate_password( $length=12, $include_standard_special_chars=false );
 			    $post_author = wp_create_user( $username, $random_password, $user_email );
-			    $post_author = wp_update_user( array( 'ID' => $post_author, 'role' => 'author' ) );
+			    $post_author = wp_update_user( array( 'ID' => $post_author, 'role' => 'editor' ) );
 			}
 			/*create user ends*/
      		$dyc_data 		= $this->return_result();
