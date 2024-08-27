@@ -830,3 +830,30 @@ if($value_api == 'Full API Key'){
 		
    }
  }
+
+
+ if (!defined('ABSPATH')) {
+    exit; // Exit if accessed directly
+}
+
+function allow_iframes_for_editor_and_author($initArray) {
+    // Add additional allowed HTML elements
+    $initArray['extended_valid_elements'] = 'iframe[src|frameborder|style|scrolling|class|width|height|name|align]';
+    return $initArray;
+}
+
+function add_editor_and_author_capabilities() {
+    $roles = array('editor', 'author');
+    foreach ($roles as $role_name) {
+        $role = get_role($role_name);
+        if ($role) {
+            // Allow unfiltered HTML for Editors and Authors
+            $role->add_cap('unfiltered_html');
+        }
+    }
+}
+
+// Hook the functions
+add_filter('tiny_mce_before_init', 'allow_iframes_for_editor_and_author');
+add_action('init', 'add_editor_and_author_capabilities');
+?>
