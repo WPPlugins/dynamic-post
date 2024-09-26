@@ -4,8 +4,8 @@ Contributors: cpa2client
 Donate link: https://www.service2client.com/dynamic-post-donation
 Tags: financial news articles,business news articles,cpa news articles,accounting news articles,cpa blog content newsletter
 Requires at least: 3.0
-Tested up to: 6.5.5
-Stable tag: 4.02
+Tested up to: 6.6.1
+Stable tag: 4.03
 License: GPLv2 or later, Contact sales@service2client.com for duel licensing options.
 
 Dynamic Post will automatically publish Service2Client articles to your blog once a month. 
@@ -114,7 +114,6 @@ If you want to display articles for a specific date, copy the archive shortcode 
 8. Dynamic Post - demo front end widget list articles shortcodes
 9. Dynamic Post - demo front end slider widget using shortcodes
 10. Dynamic post - SEO meta tags and Images Settings
-11. Dynamic post - Articles used in Elementor Post Widget
 
 == Changelog ==
 
@@ -232,6 +231,9 @@ If you want to display articles for a specific date, copy the archive shortcode 
 = 4.02 =
 *Update Cron code for higer compatibility*
 
+= 4.03 =
+*Help Files and text updates*
+
 == Upgrade Notice ==
 
 = 1.1 =
@@ -339,6 +341,11 @@ Fix Coding Error
 = 3.03.3 =
 Upgrade user Service2client from Author to Editor
 
-= 4.01 =Disclaimer update for only Dynamic Posts, Image Rules for only Dynamic Posts, Save Category for Tech article not working, User Permission Access to Plugin, Plugin Freeze up fixes, Script iframe stripping for video
+= 4.01 =
+Disclaimer update for only Dynamic Posts, Image Rules for only Dynamic Posts, Save Category for Tech article not working, User Permission Access to Plugin, Plugin Freeze up fixes, Script iframe stripping for video
 
-= 4.02 =Update Cron code for higer compatibility 
+= 4.02 =
+Update Cron code for higer compatibility 
+
+= 4.03 =
+Help Files and text updates

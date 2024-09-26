@@ -3,7 +3,7 @@
 Plugin Name: Dynamic Post
 Plugin URI: https://www.service2client.com/dynamicpost
 Description: Auto post Service2Clients Dynamic Content articles to your blog on a monthly basis. CPA Content, Tax Content, Accounting Content.
-Version: 4.02
+Version: 4.03
 Author: Service2Client
 Author URI: https://www.service2client.com
 License: GPL2
@@ -145,7 +145,9 @@ if(!class_exists("WP_Plugin_Dynamic_Post"))
             <div class="dynaHeadClass" id="runDynamic_deact" role="dialog">
                 <div class="modal_body">
                     <h3>Please share why you are uninstalling/deactivating Dynamic Post. Submit a help ticket <a href="https://helpdesk.service2client.com/Main/frmTickets.aspx" target="_new">Here</a>.</h3>
-                    <div class="input-row"><input class="dynaRadio" name="dynaRadio" type="radio" value="website problems"><label>Website problems.</label></div>
+                    <div class="input-row"><input class="dynaRadio" name="dynaRadio" type="radio" value="website problems"><label>Website problems - 
+                    Add dynamicontent.net and it's IP to firewalls
+                    Allow List</label></div>
                      <div class="input-row"><input class="dynaRadio" name="dynaRadio" type="radio" value="formatting problems"><label>Formatting problems.</label></div>
                      <div class="input-row"><input class="dynaRadio" name="dynaRadio" type="radio" value="Content not right for your site/blog"><label>Content not right for your site/blog.</label></div>
                      <div class="input-row"><input class="dynaRadio" name="dynaRadio" type="radio" value="Full API too expensive"><label>Full API too expensive.</label></div>
