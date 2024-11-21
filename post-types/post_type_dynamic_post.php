@@ -282,6 +282,15 @@ if(!class_exists('Post_Type_Dynamic_Post')){
          	}
          	update_option( 'current_mon', $curdate );
     	}
+		
+/*custom function added to convert iframe to embed*/
+		function convertIframeToEmbed($html) {
+		
+		// Use regular expression to match iframe and capture its attributes
+		$data = preg_replace('/<iframe\s+([^>]*)>/i', '<embed \1>', $html);
+		return $data;
+	}
+
 		/**
 		 * Call api to get results.  
 		 * @param    All DCY post to which we're adding the post.
@@ -322,15 +331,28 @@ if(!class_exists('Post_Type_Dynamic_Post')){
 					}
 				}
 			}
-			$data->articlelistnewarray = $dp;
+			
+			/*custom code added to convert iframe to embed*/
+for ($i = 0; $i < count($data->articlelist); $i++) {
+    $data->articlelist[$i]->article_body = $this->convertIframeToEmbed($data->articlelist[$i]->article_body);
+}
+
+	/*END custom code added to convert iframe to embed*/		
+			if($data !== null){
+				$data->articlelistnewarray = $dp;
+
                 if( $response_time >60){
                     $data = new stdClass();
                     $data->timeout_message = "Sorry you are having trouble, something on your hosting server is blocking connection to <a href='https://dynamicontent.net/'>dynamicontent.net</a>, please get in touch with your webmaster/hosting company and ask them if they can whitelist <a href='https://dynamicontent.net/'>dynamicontent.net</a> and its IP address";
-                }
-                else{
+                }else{
                     $data = $data;
                 }
-                return $data;
+               
+			}else{
+				$data = [];
+			}
+
+			return $data;
     	}
 		/**
 		 * Appends the specified taxonomy term to the incoming post object. If 

@@ -499,6 +499,8 @@ add_shortcode('dynamic-post', 'create_dynamic_post_shortcode');
 // Function to create Shortcode for Archives
 function create_dynamic_post_shortcode_archive($atts_archive)
 {
+	
+	
     global $post_archive;
     $get_cat_name_archive = get_the_category( $post->ID );
     $get_current_month_archive = date("M", strtotime( $post_archive->post_date ));
@@ -511,6 +513,13 @@ function create_dynamic_post_shortcode_archive($atts_archive)
         'month' => $get_current_month_archive,
         'year' => $get_current_year_archive,
     ), $atts_archive );	
+	//var_dump($get_shortcode_atts_archive['month']);
+	if(!is_numeric($get_shortcode_atts_archive['month'])){
+	$get_shortcode_atts_archive['month'] = date_parse($get_shortcode_atts_archive['month']);
+	$get_shortcode_atts_archive['month'] = $get_shortcode_atts_archive['month']['month'];
+	}
+	//var_dump($get_shortcode_atts_archive['month']);
+
     $exclude_args = array ('exclude'=>1,'fields'=>'ids');   
     $exclude_uncategorized = get_terms('category',$exclude_args);
     $args_archive = array(

@@ -2,13 +2,13 @@
 
 Contributors: cpa2client
 Donate link: https://www.service2client.com/dynamic-post-donation
-Tags: financial news articles,business news articles,cpa news articles,accounting news articles,cpa blog content newsletter
+Tags: financial articles,financial content,CPA content, tax content,free seo content,syndicate articles,blog content,articles for my blog,financial news,business articles,cpa articles,accounting news,cpa newsletter,business newsletter,financial newsletter,accountant newsletter
 Requires at least: 3.0
-Tested up to: 6.6.1
-Stable tag: 4.03
+Tested up to: 6.6.2
+Stable tag: 4.04
 License: GPLv2 or later, Contact sales@service2client.com for duel licensing options.
 
-Dynamic Post will automatically publish Service2Client articles to your blog once a month. 
+Dynamic Post will automatically publish free articles or syndicate articles to your blog once a month. 
 
 == Description ==
 
@@ -50,7 +50,7 @@ Engage with these categories:
 
 PS: Keys are free or paid/full. You'll need a [Service2client.com Full API Key](https://shop.service2client.com/subscribe-now/all/dynamic-content/wordpress-content-seo-plugin-m.html) to get all the features.  
 
-Tags: financial news articles,business news articles,cpa news articles,accounting news articles,cpa blog content newsletter
+Tags: auto post plugin, articles, content, financial content, seo content, free content, service2client, dynamic content, blog content, articles for my blog
 
 == Installation ==
 
@@ -234,6 +234,9 @@ If you want to display articles for a specific date, copy the archive shortcode 
 = 4.03 =
 *Help Files and text updates*
 
+= 4.04 =
+*Video posting improvements*
+
 == Upgrade Notice ==
 
 = 1.1 =
@@ -341,11 +344,13 @@ Fix Coding Error
 = 3.03.3 =
 Upgrade user Service2client from Author to Editor
 
-= 4.01 =
-Disclaimer update for only Dynamic Posts, Image Rules for only Dynamic Posts, Save Category for Tech article not working, User Permission Access to Plugin, Plugin Freeze up fixes, Script iframe stripping for video
+= 4.01 =Disclaimer update for only Dynamic Posts, Image Rules for only Dynamic Posts, Save Category for Tech article not working, User Permission Access to Plugin, Plugin Freeze up fixes, Script iframe stripping for video
 
 = 4.02 =
 Update Cron code for higer compatibility 
 
 = 4.03 =
 Help Files and text updates
+
+= 4.04 =
+Video posting improvements

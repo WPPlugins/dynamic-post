@@ -48,14 +48,9 @@
                         <div class="tab-content margin-tops margin-bottoms">
                             <div class="tab-pane active fade in" id="common-settings">
                                 <div class="col-md-12">
-                                    <h4>Auto Post Articles Date</h4>
-                                    <p>This plugin will post your selected article topicss monthly on the <strong><font color="red"> 3nd of that month at 2 AM your time.</font></strong></p>
-                                  <h4>Auto Posting</h4>
-                                    <p>By Default Auto Posting is turned ON. Select the article topic you want in your Blog and click &quot;Post Articles&quot; button, your choices will be saved for next month.</p>
-                                    <h4>Firewalls</h4>
-                                    <p>Some Firewalls will try to block the WordPress Cron Job &quot;Post Articles&quot; when it is run automattically. <font color="red">If your website freezes up around the 3rd of the month. Contact your Hosting Provider and ask them to Allow List dynamicontent.net and it's IP address.</font> </p>
-                                    <p>Still having Website Problems?  Turn Auto Posting OFF. </p>
-<h4>API Key</h4>
+                                    <h4>API Pull Date</h4>
+                                    <p>Dynamic Post plugin will auto pull your selected article categories every month on the <strong><font color="red"> 2nd of that month at 2 AM your time.</font></strong></p>
+                                    <h4>API Key</h4>
                                     <p>Enter your <strong>Free/Full</strong> API Key and click <kbd>Save Changes</kbd>, wait while new setting load.</p>
                                     <h4>Custom CSS</h4>
                                     <p>If you want to add custom CSS you can write in the custom CSS field and then click on <kbd>Save Changes</kbd>, wait while new setting load.</p>
@@ -63,7 +58,7 @@
                                     <p>The Free Key will only display current months articles. If you want to accumulate articles over time and have an <strong>"Archive"</strong> in your blog and also have <strong>Images/Videos</strong> for a more better user experience and/or for <strong>SEO</strong> purposes, please <strong>upgrade to Full Version</strong>.</p>
                                    <h4>Full API Key</h4>
 <strong>Features:</strong> Article Archive for SEO starts at time of subscription, Images/Videos, SEO Meta Tags <a href="https://shop.service2client.com/subscribe-now/all/dynamic-content/wordpress-content-seo-plugin-m.html"><strong>Upgrade to Full Version</strong></a>
-                                    <h4>Setup Help</h4>
+                                    <h4>Setup Instructions</h4>
                                     <p><a href="https://helpdesk.service2client.com/kb/a67/dynamic-post-plugin.aspx" target="_new"><strong>Need more help? Submit A Ticket</strong></a></p>
                                     <p>&nbsp;</p>
                                 </div>
@@ -90,11 +85,11 @@
                             <div class="tab-pane fade" id="how-to-use-shortcode">
                                 <div class="col-md-12">
                                     <h4>Category Shortcode</h4>
-                                    <p>If you want to display the current months article in a <strong>post/page</strong>, copy the category shortcode <kbd>( eg. [dynamic-post cat="your_category_name"] )</kbd> and paste it in a post/page and save the changes.</p>
+                                    <p>If you want to display articles in a <strong>post/page</strong>, copy the category shortcode <kbd>( eg. [dynamic-post cat="your_category_name"] )</kbd> and paste it in a post/page and save the changes.</p>
                                     <h4>View All Articles On One Page</h4>
                                     <p><strong> <kbd>[dynamic-post] </kbd></strong></p>
                                     <h4>Archive Shortcode</h4>
-                                    <p>If you want to display our articles for a specific date, copy the archive shortcode <kbd>(e.g. [dynamic-posts cat="your_category_name" month="month_number" year="year"] )</kbd> and paste it into any post or page.</p>
+                                    <p>If you want to display our articles for a specific date, copy the archive shortcode <kbd>(e.g. [dynamic-posts cat="your_category_name" month="month_name" year="year"] )</kbd> and paste it into any post or page.</p>
                                     <div class="alert-message alert-message-info">
                                         <h5>Important</h5>
                                         <p>Note that the Archive Shortcode will only work for the Full API Key.</p>
@@ -177,9 +172,8 @@
                         <div class="panel-heading">Article Display Settings</div>
                         <div class="panel-body">
                             <p>Select the categories you want to display in your Blog, then click on <kbd>Post Articles</kbd> button below. If you want to display articles on a <strong>page/post</strong>, you can copy and paste the shortcode into that page. The category shortcodes will work for Free &amp; Full versions.</p>
-                            <p>To display all of the selected articles for the current month on one page/post, place the shortcode <kbd>[dynamic-post]</kbd> anywhere on your site.
-                                  </p>
-                            <p>If you want to display the current month article in a <strong>post/page</strong> and have it update every month automatically, copy the category shortcode <kbd>( eg. [dynamic-post cat="your_category_name"] )</kbd> and paste it in a post/page and <kbd>Save Changes</kbd></p>
+                            <p>To display all of the selected articles on one page/post, place the shortcode <kbd>[dynamic-post]</kbd> anywhere on your site.
+                                  </p><p>If you want to display articles in a <strong>post/page</strong>, copy the category shortcode <kbd>( eg. [dynamic-post cat="your_category_name"] )</kbd> and paste it in a post/page and <kbd>Save Changes</kbd></p>
                                   
                                   
                                   <div class="table-responsive">
@@ -188,7 +182,7 @@
                                         $saved_cats = get_option('saved_cats');
                                         $curdate = date('Y-m');
                                        
-                                        if ( $json->message == 'Valid Licensed API Key; Articles found' ){
+                                       if ( $json->message == 'Valid Licensed API Key; Articles found' ){
                                             if ($date <= '02'){
                                                 if ($date = '02' && $get_12_hour_time == '02:00 AM') {
                                                     echo '<thead>
@@ -365,8 +359,7 @@
                             <div class="panel panel-primary">
                                 <div class="panel-heading">Article Archives</div>
                                 <div class="panel-body">
-                                    <p>Copy &amp; Paste the shortcode in a <strong>page/post</strong> to desplay articles for the specific month. You can paste multiple shortcodes anywhere on your site.</p>
-                                    <p>If you want to display our articles for a specific month and year, copy the archive shortcode <kbd>(e.g. [dynamic-posts cat="your_category_name" month="month_number" year="year"] )</kbd> and paste it into any post or page.</p>
+                                    <p>Copy &amp; Paste the shortcode in a <strong>page/post</strong> to desplay articles for the specific month. You can paste multiple shortcodes anywhere on your site.</p><p>If you want to display our articles for a specific date, copy the archive shortcode <kbd>(e.g. [dynamic-posts cat="your_category_name" month="month_name" year="year"] )</kbd> and paste it into any post or page.</p>
                                     <div class="table-responsive">
                                         <table class="table table-striped">
                                             <thead>
@@ -429,8 +422,6 @@
                                 <li>The Disclaimer at the bottom of the articles has hyperlinks to service2client.com. These hyperlinks may change without notice.</li>
                                 <li>You are also agreeing to the Terms of Service for <a href="https://www.service2client.com/terms-and-conditions">Service2Client.com</a></li>
                             </ul>
-                            <p>After clicking Agree, the plugin via Cron automatically retrieves any toggled "On" Article Topics on the 3rd of the month unless you turn off "Auto Posting." </p>
-                            <p>Important: If you have a sensitive firewall, please add "dynamicontent.net" and its IP addresses to the firewall Allow List.  </p>
                         </div>
                     </div>
                     <div class="modal-footer ng-scope">
