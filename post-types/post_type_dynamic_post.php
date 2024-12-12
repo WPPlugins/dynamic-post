@@ -332,10 +332,13 @@ if(!class_exists('Post_Type_Dynamic_Post')){
 				}
 			}
 			
-			/*custom code added to convert iframe to embed*/
-for ($i = 0; $i < count($data->articlelist); $i++) {
-    $data->articlelist[$i]->article_body = $this->convertIframeToEmbed($data->articlelist[$i]->article_body);
-}
+	/*custom code added to convert iframe to embed*/
+			
+		if (isset($data->articlelist) && is_countable($data->articlelist)) {
+				for ($i = 0; $i < count($data->articlelist); $i++) {
+					$data->articlelist[$i]->article_body = $this->convertIframeToEmbed($data->articlelist[$i]->article_body);
+				}
+			}
 
 	/*END custom code added to convert iframe to embed*/		
 			if($data !== null){
