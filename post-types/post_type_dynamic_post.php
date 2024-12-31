@@ -878,7 +878,85 @@ function add_editor_and_author_capabilities() {
     }
 }
 
+// Update Article Version
+function delete_all_posts_by_service2client() {
+    $plugin_file = WP_PLUGIN_DIR . '/dynamic-post/wp_plugin_dynamic_post.php';
+ 
+    if (file_exists($plugin_file)) {
+        $plugin_headers = get_file_data($plugin_file, ['Version' => 'Version']);
+        if (!empty($plugin_headers['Version'])) {
+            check_plugin_updates_for_dynamicpost($plugin_headers['Version']);
+        }
+    }
+}
+ 
+function check_plugin_updates_for_dynamicpost($current_version) {
+    $specific_plugin = 'plugin-slug/plugin-file.php';
+    // Trigger a plugin update check
+    wp_update_plugins();
+ 
+    // Get the list of available updates
+    $update_plugins = get_site_transient('update_plugins');
+ 
+    if (!empty($update_plugins->response[$specific_plugin])) {
+        $plugin_data = $update_plugins->response[$specific_plugin];
+        $plugin_name = $plugin_data->slug;
+        $new_version = $plugin_data->new_version;
+        if (version_compare($new_version, $current_version, '>')) {
+            del_post_add_new_post();
+        }
+    }
+}
+ 
+function del_post_add_new_post() {
+    global $wpdb;
+ 
+      // Fetch the last record from wp_api_status
+    $results = $wpdb->get_results(
+        "SELECT `date` FROM `{$wpdb->prefix}api_status` ORDER BY `date` DESC LIMIT 1",
+        ARRAY_A
+    );
+ 
+    if (count($results) === 1) {
+       
+        $user = get_user_by('login', 'Service2Client');
+        if ($user) {
+            $user_id = $user->ID;
+ 
+            // Get all posts by this user
+            $args = [
+                'author'        => $user_id,
+                'post_type'     => 'any',
+                'post_status'   => 'any',
+                'posts_per_page' => -1, // Fetch all posts
+            ];
+ 
+            $query = new WP_Query($args);
+            if ($query->have_posts()) {
+                foreach ($query->posts as $post) {
+                    // Permanently delete the post
+                    wp_delete_post($post->ID, true);
+                 
+                }
+            }
+ 
+            // Clean up after WP_Query
+            wp_reset_postdata();
+        }
+ 
+        // Add new posts
+        $get_saved_cat_data = get_option('saved_cats');
+        if (!empty($get_saved_cat_data)) {
+            $pass_saved_cat['data_catgname'] = array_merge(...$get_saved_cat_data);
+            $instanceOfClass = new Post_Type_Dynamic_Post();
+            $instanceOfClass->insert_dynamic_posts($pass_saved_cat);
+        }
+    }
+}
+add_action('init', 'delete_all_posts_by_service2client');
+
 // Hook the functions
 add_filter('tiny_mce_before_init', 'allow_iframes_for_editor_and_author');
 add_action('init', 'add_editor_and_author_capabilities');
 ?>
+
