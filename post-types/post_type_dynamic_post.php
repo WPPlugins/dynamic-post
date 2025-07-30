@@ -116,6 +116,8 @@ if(!class_exists('Post_Type_Dynamic_Post')){
 			$img_url = 'article_image_url';
 			$meta_keywords = 'meta_keywords';
 			$meta_description = 'meta_description';
+			$post_version = 'version';
+			$dpid = 'id';
 			if ( get_option( $option_name ) !== false ) {
 				// The option already exists, so we just update it.
 				update_option( $option_name, $new_value );
@@ -146,6 +148,8 @@ if(!class_exists('Post_Type_Dynamic_Post')){
 					$pcategoryshortcode = $dyc->{$category_shortcode};
 					$pcategoryslug = $dyc->{$category_slug};
 					$pcontent = $dyc->{$content};
+					$pversion = $dyc->{$post_version};
+					$pdpid = $dyc->{$dpid};
 					/*
 					if($feat_ured == 'Full API Key'){
 				    $content22 = preg_replace("/<img[^>]+\>/i", "", $pcontent); 
@@ -173,6 +177,8 @@ if(!class_exists('Post_Type_Dynamic_Post')){
 								update_post_meta( $post_id, 'category_shortcode', $pcategoryshortcode );
 								update_post_meta( $post_id, 'category_slug', $pcategoryslug );
 								update_post_meta( $post_id, 'canonical_url', $canonical_url );
+								update_post_meta( $post_id, 'post_version', $pversion );
+								update_post_meta( $post_id, 'dynmaicpost_id', $pdpid );
 								if($feat_ured == 'Full API Key'){
 									update_post_meta( $post_id, '_thumbnail_ext_url', $pimgpath );
 									//update_post_meta( $post_id, '_thumbnail_id', $attach_id);
@@ -190,6 +196,8 @@ if(!class_exists('Post_Type_Dynamic_Post')){
 												'meta_description'  =>    $pmetadescription,
 												'post_start_date'   =>    $pstartdate,
 												'category_shortcode'=>    $pcategoryshortcode,
+												'post_version' => $pversion,
+												'dynmaicpost_id'=> $pdpid,
 												'post_category' => array($pcategory,'Blog'),
 												'post_status'       =>    'publish',
 												'post_type'         =>    self::POST_TYPE,
@@ -206,6 +214,8 @@ if(!class_exists('Post_Type_Dynamic_Post')){
 								add_post_meta($post_id, 'category_shortcode', $pcategoryshortcode);
 								add_post_meta($post_id, 'category_slug', $pcategoryslug);
 								add_post_meta( $post_id, 'canonical_url', $canonical_url );
+								add_post_meta( $post_id, 'post_version', $pversion );
+								add_post_meta( $post_id, 'dynmaicpost_id', $pdpid );								
 								if($feat_ured == 'Full API Key'){
 									add_post_meta($post_id, '_thumbnail_ext_url', $pimgpath );
 									add_post_meta($post_id, '_thumbnail_id', $post_thumbnail_id );
@@ -233,6 +243,9 @@ if(!class_exists('Post_Type_Dynamic_Post')){
 							update_post_meta( $post_id, 'category_shortcode', $pcategoryshortcode );
 							update_post_meta( $post_id, 'category_slug', $pcategoryslug );
 							update_post_meta( $post_id, 'canonical_url', $canonical_url );
+							update_post_meta( $post_id, 'post_version', $pversion );
+							update_post_meta( $post_id, 'dynmaicpost_id', $pdpid );								
+
 							if($feat_ured == 'Full API Key'){
 								update_post_meta( $post_id, '_thumbnail_ext_url', $pimgpath );
 								//update_post_meta( $post_id, '_thumbnail_id', 'url');
@@ -251,6 +264,8 @@ if(!class_exists('Post_Type_Dynamic_Post')){
 											'meta_description'  => $pmetadescription,
 											'post_start_date'   => $pstartdate,
 											'category_shortcode'=> $pcategoryshortcode,
+											'post_version' => $pversion,
+											'dynmaicpost_id' => $pdpid,
 											'post_category' 	=> array($pcategory,'Blog'),
 											'post_status'       => 'publish',
 											'post_type'         => self::POST_TYPE,
@@ -267,6 +282,8 @@ if(!class_exists('Post_Type_Dynamic_Post')){
 							add_post_meta($post_id, 'category_shortcode', $pcategoryshortcode);
 							add_post_meta($post_id, 'category_slug', $pcategoryslug);
 							add_post_meta( $post_id, 'canonical_url', $canonical_url );
+							add_post_meta( $post_id, 'post_version', $pversion );
+							add_post_meta( $post_id, 'dynmaicpost_id', $pdpid );
 							if($feat_ured == 'Full API Key'){
 								add_post_meta($post_id, '_thumbnail_ext_url', $pimgpath );
 								add_post_meta($post_id, '_thumbnail_id', $post_thumbnail_id );
@@ -284,12 +301,16 @@ if(!class_exists('Post_Type_Dynamic_Post')){
     	}
 		
 /*custom function added to convert iframe to embed*/
-		function convertIframeToEmbed($html) {
-		
-		// Use regular expression to match iframe and capture its attributes
-		$data = preg_replace('/<iframe\s+([^>]*)>/i', '<embed \1>', $html);
-		return $data;
-	}
+// 		function convertIframeToEmbed($html) {
+//     // Match <iframe> tags and extract their attributes
+//     $pattern = '/<iframe\b([^>]*)\bsrc=["\']([^"\']+)["\']([^>]*)><\/iframe>/i';
+
+//     // Convert iframe to embed with the same attributes
+//     $replacement = '<embed$1 src="$2"$3>';
+
+//     return preg_replace($pattern, $replacement, $html);
+// }
+
 
 		/**
 		 * Call api to get results.  
@@ -311,6 +332,39 @@ if(!class_exists('Post_Type_Dynamic_Post')){
             $info = curl_getinfo($ch);
             $response_time = "${info['total_time']}";
 			$data = json_decode($json);
+			// echo '<pre>';
+			// print_r($data->articlelist);
+			// echo '</pre>';
+//------------------------------------------------------------------------------------------------------
+
+			$dataArray = $data->articlelist;
+
+$extractedData = []; // Initialize an empty array to store the extracted data
+
+foreach ($dataArray as $article) {
+    $id = $article->id ?? null;
+    $version = $article->version ?? null;
+    $title = $article->title ?? null;
+    $articleBody = $article->article_body ?? null;
+
+    // Save the extracted data as an associative array
+    $extractedData[] = [
+        'id' => $id,
+        'version' => $version,
+        'title' => $title,
+        'article_body' => $articleBody,
+    ];
+}
+
+// Print the resulting array
+// echo '<pre>';
+// print_r($extractedData);
+// echo '</pre>';
+
+
+
+//-------------------------------------------------------------------------------------------------------------------
+
 			$error = $data->error;
 			if($error){
 				return [];
@@ -334,11 +388,11 @@ if(!class_exists('Post_Type_Dynamic_Post')){
 			
 	/*custom code added to convert iframe to embed*/
 			
-		if (isset($data->articlelist) && is_countable($data->articlelist)) {
-				for ($i = 0; $i < count($data->articlelist); $i++) {
-					$data->articlelist[$i]->article_body = $this->convertIframeToEmbed($data->articlelist[$i]->article_body);
-				}
-			}
+// 		if (isset($data->articlelist) && is_countable($data->articlelist)) {
+// 				for ($i = 0; $i < count($data->articlelist); $i++) {
+// 					$data->articlelist[$i]->article_body = $this->convertIframeToEmbed($data->articlelist[$i]->article_body);
+// 				}
+// 			}
 
 	/*END custom code added to convert iframe to embed*/		
 			if($data !== null){
@@ -549,8 +603,7 @@ add_filter('wp_get_attachment_image_src', 'replace_attachment_image_src', 10, 3)
 		return $url;
 	}
 
-
-
+/*start custom*/
 function wordprax_admin_head_data() {
 	$class = new Post_Type_Dynamic_Post;
 	$api_value = $class->get_api_type();
@@ -595,28 +648,16 @@ function wordprax_admin_head_data() {
 					      </div>
 					    </div>
 					  </div>
-					  <script type="text/javascript">
-					  	jQuery(document).ready(function(){
-					  		jQuery('.mybtn').click();
-							var catname = [];
-				            jQuery('.catsall').each(function(i,v)
-				            {
-				                catname.push(v.name);
-				            });
-					  		jQuery.ajax({
-			                    type: 'POST',
-			                    url: "<?php echo esc_url( home_url() ) ?>/wp-admin/admin-ajax.php",
-			                    data : {
-			                    			data_catgname : catname,
-			                                action : 'api_call',
-			                           },
-			                    success: function(data)
-			                    {
-			                        window.location.reload();
-			                    }
-			                });
-					  	});
-					  </script>
+					  <?php
+
+					  	 $get_saved_cat_data = get_option('saved_cats');
+						   if (!empty($get_saved_cat_data)) {
+						$pass_saved_cat['data_catgname'] = array_merge(...$get_saved_cat_data);
+						$instanceOfClass = new Post_Type_Dynamic_Post();
+						$instanceOfClass->insert_dynamic_posts($pass_saved_cat);
+							//echo '<script>console.log("data inserted")</script>';
+						   }
+					  ?>
 					<button style="display: none;" type="button" class="btn btn-info btn-lg mybtn" data-toggle="modal" data-target="#myModal">Open Modal</button>
 					<?php
 				}
@@ -657,28 +698,16 @@ function wordprax_admin_head_data() {
 					      </div>
 					    </div>
 					  </div>
-					  <script type="text/javascript">
-					  	jQuery(document).ready(function(){
-					  		jQuery('.mybtn').click();
-							var catname = [];
-				            jQuery('.catsall').each(function(i,v)
-				            {
-				                catname.push(v.name);
-				            });
-					  		jQuery.ajax({
-			                    type: 'POST',
-			                    url: "<?php echo esc_url( home_url() ) ?>/wp-admin/admin-ajax.php",
-			                    data : {
-			                    			data_catgname : catname,
-			                                action : 'api_call',
-			                           },
-			                    success: function(data)
-			                    {
-			                        window.location.reload();
-			                    }
-			                });
-					  	});
-					  </script>
+					  <?php
+
+						$get_saved_cat_data = get_option('saved_cats');
+						if (!empty($get_saved_cat_data)) {
+						$pass_saved_cat['data_catgname'] = array_merge(...$get_saved_cat_data);
+						$instanceOfClass = new Post_Type_Dynamic_Post();
+						$instanceOfClass->insert_dynamic_posts($pass_saved_cat);
+						//echo '<script>console.log("data inserted")</script>';
+						}
+						?>
 					<button style="display: none;" type="button" class="btn btn-info btn-lg mybtn" data-toggle="modal" data-target="#myModal">Open Modal</button>
 					<?php
 				}
@@ -686,6 +715,9 @@ function wordprax_admin_head_data() {
 		}
 	}
 }
+/*end custom*/
+
+
 add_action('admin_head', 'wordprax_admin_head_data');
 add_action('wp_head', 'wordprax_admin_head_data');
 $class = new Post_Type_Dynamic_Post;
@@ -857,28 +889,199 @@ if($value_api == 'Full API Key'){
  }
 
 
+
  if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly
 }
 
-function allow_iframes_for_editor_and_author($initArray) {
-    // Add additional allowed HTML elements
-    $initArray['extended_valid_elements'] = 'iframe[src|frameborder|style|scrolling|class|width|height|name|align]';
-    return $initArray;
+// start ashsih sir //
+
+//allow all users to add the  iframe
+// add_filter('wp_kses_allowed_html', 'dp_allow_iframe_for_imported_content', 10, 2);
+
+// function dp_allow_iframe_for_imported_content($tags, $context) {
+//     if ($context === 'post' || $context === 'data') {
+//         $tags['iframe'] = [
+//             'src'             => true,
+//             'height'          => true,
+//             'width'           => true,
+//             'frameborder'     => true,
+//             'allowfullscreen' => true,
+//             'title'           => true,
+//             'loading'         => true,
+//         ];
+//     }
+//     return $tags;
+// }
+
+add_filter('wp_kses_allowed_html', 'dp_allow_iframe_for_imported_content', 10, 2);
+
+function dp_allow_iframe_for_imported_content($tags, $context) {
+    // Apply broadly or restrict to specific context if needed
+    $tags['iframe'] = [
+        'src'             => true,
+        'height'          => true,
+        'width'           => true,
+        'frameborder'     => true,
+        'allowfullscreen' => true,
+        'title'           => true,
+        'loading'         => true,
+        'style'           => true,
+    ];
+    return $tags;
 }
 
-function add_editor_and_author_capabilities() {
-    $roles = array('editor', 'author');
-    foreach ($roles as $role_name) {
-        $role = get_role($role_name);
-        if ($role) {
-            // Allow unfiltered HTML for Editors and Authors
-            $role->add_cap('unfiltered_html');
+
+// updated code 08-07-2025
+
+// Hook into init to trigger daily post check
+add_action('init', 'renewPostCode');
+
+function renewPostCode() {
+    $class = new Post_Type_Dynamic_Post;
+    $api_value = $class->get_api_type();
+    
+    // Only continue if user has Full API Key
+    if ($api_value != 'Full API Key') {
+        return;
+    }
+
+    // Run only once a day
+    $current_date = date("Y-m-d");
+    $last_run_date = get_option('custom_date_key_dyn_pst');
+
+    if ($last_run_date === $current_date) {
+        return;
+    }
+
+    // Run update process
+    processPostUpdates();
+
+    // Update last run date
+    update_option('custom_date_key_dyn_pst', $current_date);
+
+    // Allow iframe saving for authors
+    if (current_user_can('author') || current_user_can('Author')) {
+        remove_filter('content_save_pre', 'wp_filter_post_kses');
+    }
+}
+
+function processPostUpdates() {
+    // Get user who created the original posts
+    $user = get_user_by('login', 'Service2Client');
+    if (!$user) return;
+
+    // Get all published posts by that user
+    $args = array(
+        'author' => $user->ID,
+        'posts_per_page' => -1,
+        'post_type' => 'post',
+        'post_status' => 'publish',
+    );
+    
+    $query = new WP_Query($args);
+    $local_posts = array();
+    
+    if ($query->have_posts()) {
+        while ($query->have_posts()) {
+            $query->the_post();
+            $post_id = get_the_ID();
+            $local_posts[] = array(
+                'post_id' => $post_id,
+                'id' => get_post_meta($post_id, 'dynmaicpost_id', true),
+                'version' => get_post_meta($post_id, 'post_version', true),
+            );
+        }
+        wp_reset_postdata();
+    }
+
+    // Fetch posts from API
+    $api_posts = getPostsFromAPI();
+    if (empty($api_posts)) {
+        error_log('Dynamic Posts: Failed to get posts from API');
+        return;
+    }
+
+    // Find outdated or missing posts
+    $posts_to_update = findPostsToUpdate($local_posts, $api_posts);
+
+    if (!empty($posts_to_update['to_delete'])) {
+        // Delete old posts
+        foreach ($posts_to_update['to_delete'] as $post_id) {
+            wp_delete_post($post_id, true);
+        }
+
+        // Re-insert posts using saved categories
+        $saved_cat_data = get_option('saved_cats');
+        if (!empty($saved_cat_data)) {
+            $cat_data['data_catgname'] = array_merge(...$saved_cat_data);
+            $instance = new Post_Type_Dynamic_Post();
+            $instance->insert_dynamic_posts($cat_data);
         }
     }
 }
 
-// Hook the functions
-add_filter('tiny_mce_before_init', 'allow_iframes_for_editor_and_author');
-add_action('init', 'add_editor_and_author_capabilities');
-?>
+function getPostsFromAPI() {
+    $apikey = get_option('api_key');
+    if (empty($apikey)) return false;
+
+    $ch = curl_init();
+    curl_setopt_array($ch, array(
+        CURLOPT_URL => 'https://www.dynamicontent.net/api/getmonthlyarticles.php',
+        CURLOPT_POST => 1,
+        CURLOPT_POSTFIELDS => 'dckey=' . $apikey,
+        CURLOPT_RETURNTRANSFER => 1,
+        CURLOPT_REFERER => $_SERVER['SERVER_NAME'],
+        CURLOPT_TIMEOUT => 30,
+    ));
+
+    $json = curl_exec($ch);
+    if (curl_errno($ch)) {
+        error_log('Dynamic Posts API Error: ' . curl_error($ch));
+        return false;
+    }
+
+    curl_close($ch);
+    $data = json_decode($json);
+
+    if (empty($data) || !isset($data->articlelist)) return false;
+
+    $api_posts = array();
+    foreach ($data->articlelist as $article) {
+        if (isset($article->id) && isset($article->version)) {
+            $api_posts[] = array(
+                'id' => $article->id,
+                'version' => $article->version,
+            );
+        }
+    }
+
+    return $api_posts;
+}
+
+function findPostsToUpdate($local_posts, $api_posts) {
+    $result = array(
+        'to_delete' => array(),
+    );
+
+    foreach ($local_posts as $local) {
+        $found = false;
+        $needs_update = false;
+
+        foreach ($api_posts as $api) {
+            if ($local['id'] == $api['id']) {
+                $found = true;
+                if ($local['version'] != $api['version']) {
+                    $needs_update = true;
+                }
+                break;
+            }
+        }
+
+        if (!$found || $needs_update) {
+            $result['to_delete'][] = $local['post_id'];
+        }
+    }
+
+    return $result;
+}

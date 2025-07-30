@@ -3,6 +3,7 @@
     include_dynamic_post_scripts_for_backend(); 
     $class  = new Post_Type_Dynamic_Post;
     $json   = $class->return_result();
+
     $api_timeout;
     $timeout_msg;
     if(isset($json->timeout_message)){
@@ -195,6 +196,7 @@
                                                                     </th>
                                                                     <th>Articles</th>
                                                                     <th>Start Date</th>
+																	<th>Post Version</th>
                                                                     <th>Shortcodes</th>
                                                                 </tr>
                                                         </thead>';
@@ -214,6 +216,7 @@
                                                                     {
                                                                         $ptitle = $dyc1->title;
                                                                         $pcatstartdate = $dyc1->catstartdate;
+																		$pversionofpost = $dyc1->version;
                                                                         $pshortcode = $dyc1->catshortcode;
                                                                         ?>
                                                                         <?php echo $ptitle; ?><br><br>
@@ -222,6 +225,7 @@
                                                                 ?>
                                                             </td>
                                                             <td><?php echo $pcatstartdate; ?></td>
+															 <td><?php echo $pversionofpost; ?></td>
                                                             <td><?php echo $pshortcode; ?></td>
                                                         </tr>
                                                     <?php
@@ -243,6 +247,7 @@
                                                             </th>
                                                             <th>Articles</th>
                                                             <th>Start Date</th>
+															<th>Post Version</th>
                                                             <th>Shortcodes</th>
                                                         </tr>
                                                     </thead>';
@@ -267,6 +272,7 @@
                                                                 {
                                                                     $ptitle = $dyc1->title;
                                                                     $pcatstartdate = $dyc1->catstartdate;
+																	$pversionofpost = $dyc1->version;
                                                                     $pshortcode = $dyc1->catshortcode;
                                                                     ?>
                                                                     <?php echo $ptitle; ?><br><br>
@@ -275,6 +281,7 @@
                                                             ?>
                                                         </td>
                                                         <td><?php echo $pcatstartdate; ?></td>
+														 <td><?php echo $pversionofpost; ?></td>
                                                         <td><?php echo $pshortcode; ?></td>
                                                     </tr>
                                                 <?php
