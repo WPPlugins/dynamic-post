@@ -2,10 +2,10 @@
 
 Contributors: cpa2client
 Donate link: https://www.service2client.com/dynamic-post-donation
-Tags: financial articles,financial content,CPA content, tax content,free seo content,syndicate articles,blog content,articles for my blog,financial news,business articles,cpa articles,accounting news,cpa newsletter,business newsletter,financial newsletter,accountant newsletter
+Tags: blog financial articles content,CPA blog articles content, tax blog articles content,financial articles for my blog, accountant business articles content
 Requires at least: 3.0
 Tested up to: 6.8.2
-Stable tag: 5.0
+Stable tag: 5.02
 License: GPLv2 or later, Contact sales@service2client.com for duel licensing options.
 
 Dynamic Post will automatically publish free articles or syndicate articles to your blog once a month. 
@@ -50,7 +50,7 @@ Engage with these categories:
 
 PS: Keys are free or paid/full. You'll need a [Service2client.com Full API Key](https://shop.service2client.com/subscribe-now/all/dynamic-content/wordpress-content-seo-plugin-m.html) to get all the features.  
 
-Tags: auto post plugin, articles, content, financial content, seo content, free content, service2client, dynamic content, blog content, articles for my blog
+Tags: blog financial articles content,CPA blog articles content, tax blog articles content,financial articles for my blog, accountant business articles content
 
 == Installation ==
 
@@ -249,6 +249,11 @@ If you want to display articles for a specific date, copy the archive shortcode 
 = 5.0 =
 *Article verions numbers and automatic update and replace for new versions*
 
+= 5.01 =
+*Article verions numbers and automatic update and replace for new versions*
+
+= 5.02 =
+*Article verions numbers and automatic update and replace for new versions*
 == Upgrade Notice ==
 
 = 1.1 =
@@ -377,4 +382,10 @@ Update Article Version Number Automatically
 Reverting back to version 4.06
 
 = 5.0 =
+Article verions numbers and automatic update and replace for new versions
+
+= 5.01 =
+Article verions numbers and automatic update and replace for new versions
+
+= 5.02 =
 Article verions numbers and automatic update and replace for new versions
