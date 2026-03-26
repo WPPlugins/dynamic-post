@@ -55,12 +55,27 @@ if(!class_exists('Post_Type_Dynamic_Post')){
     	public function insert_dynamic_posts($post){   
 			global $wpdb;
 			$class_nnnew 	= new Post_Type_Dynamic_Post;
+		/**	This code caused the deletion of post older than 30 days in the Full API
 			$feat_ured 		= $class_nnnew->get_api_type();
 			$curdate 		= date('Y-m');
 			$nxtMonths 		= date('Y-m', strtotime('+3 month', time()));
 			$prfx = $wpdb->prefix;
 			if( $feat_ured == 'Free API Key' ){
 				$wpdb->query("DELETE wp FROM ".$prfx."posts wp LEFT JOIN ".$prfx."postmeta pm ON pm.post_id = wp.ID WHERE pm.meta_key = 'current_mon' AND pm.meta_value != $curdate;");
+			}*/
+			$curdate = date('Y-m');
+			$prfx = $wpdb->prefix;
+
+		// Use the same API type check the main plugin file uses (more reliable after v5.02 changes)
+			$apiType = get_option('dyc_api_type');
+
+			if ($apiType !== 'full') {   // Only delete for Free API (or when no Full key is set)
+			$wpdb->query(
+					"DELETE wp FROM ".$prfx."posts wp 
+					LEFT JOIN ".$prfx."postmeta pm ON pm.post_id = wp.ID 
+					WHERE pm.meta_key = 'current_mon' 
+					AND pm.meta_value != '" . $curdate . "'"
+			);
 			}
 			$username 	= 'Service2Client';
 			$user_email = 'dynamicpost@service2client.com';
