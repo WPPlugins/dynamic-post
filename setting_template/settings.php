@@ -152,6 +152,7 @@
                     ?>
                 </div>
                 <form method="post" action="options.php" >
+                <?php wp_nonce_field('dynamic_post_nonce', 'nonce'); ?>
                     <div class="panel panel-primary">
                         <div class="panel-heading">Common Settings</div>
                         <div class="panel-body">

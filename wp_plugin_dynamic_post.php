@@ -1,13 +1,14 @@
 <?php
 /*
 Plugin Name: Dynamic Post
-Plugin URI: https://www.service2client.com/dynamicpost
+Plugin URI: https://wordpress.org/plugins/dynamic-post/
 Description: Auto post Service2Clients Dynamic Content articles to your blog on a monthly basis. CPA Content, Tax Content, Accounting Content.
-Version: 5.03
-Author: Service2Client
-Author URI: https://www.service2client.com
-License: GPL2
+Version: 5.04
+Author: Service2Client.com
+Author URI: https://dynamicontent.net/
+License: GPLv2 or Later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: dynamic-post
 */
 error_reporting(0);
 $pluginpath= plugin_dir_url(__FILE__);
@@ -407,14 +408,24 @@ function my_modify_main_query( $query )
     return $query;
 }*/
 add_action('wp_ajax_dynaDeactivatefinal', 'dynaDeactivatefinal');
-function dynaDeactivatefinal(){
+
+function dynaDeactivatefinal() {
+
+    // === CVE-2025-39522 SECURITY FIX (added in 5.04) ===
+    // Prevents Subscriber+, Editor, etc. from accessing this action
+    if ( ! check_ajax_referer('dynamic_post_nonce', 'nonce', false) || ! current_user_can('manage_options') ) {
+        wp_send_json_error('Unauthorized access. You do not have permission to perform this action.');
+    }
+    // === END SECURITY FIX ===
+
+    // ←←← YOUR ORIGINAL CODE STARTS HERE (unchanged) ←←←
     $reason = $_POST['reason'];
     if($_POST['textReason'] == ''){ $textReason = ''; }else{ $textReason = $_POST['textReason'];}
     if($reason != ''){
         $email = 'dynamicpost@service2client.com';
         $subject = 'Dynamic Content Plugin Deactivated';
         $body = '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-    <html xmlns="http://www.w3.org/1999/xhtml">
+    <html xmlns="http://www.w3.org/1999/xhtml">     
     <head>
       <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
       <title>Dynamic Post</title>

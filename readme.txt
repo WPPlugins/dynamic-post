@@ -5,7 +5,7 @@ Donate link: https://www.service2client.com/dynamic-post-donation
 Tags: blog financial articles content,CPA blog articles content, tax blog articles content,financial articles for my blog, accountant business articles content
 Requires at least: 3.0
 Tested up to: 6.9.4
-Stable tag: 5.03
+Stable tag: 5.04
 License: GPLv2 or later, Contact sales@service2client.com for duel licensing options.
 
 Dynamic Post will automatically publish free articles or syndicate articles to your blog once a month. 
@@ -257,6 +257,10 @@ If you want to display articles for a specific date, copy the archive shortcode 
 
 = 5.03 =
 *Fixes an issue where the Full API was deleting older posts*
+
+= 5.04 =
+* Security fix for CVE-2025-39522 (Missing Authorization / Settings Change Vulnerability)*
+
 == Upgrade Notice ==
 
 = 1.1 =
@@ -394,4 +398,7 @@ Article verions numbers and automatic update and replace for new versions
 Article verions numbers and automatic update and replace for new versions
 
 = 5.03 =
-Fixes an issue where the Full API was deleting older posts
+Fixes an issue where the Full API was deleting older posts.
+
+= 5.04 =
+Security fix for CVE-2025-39522 (Missing Authorization / Settings Change Vulnerability)
