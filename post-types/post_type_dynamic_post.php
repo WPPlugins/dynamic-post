@@ -53,57 +53,159 @@ if(!class_exists('Post_Type_Dynamic_Post')){
 		  * @since    1.0.0
 		*/
     	public function insert_dynamic_posts($post){   
-    global $wpdb;
-    $class_nnnew 	= new Post_Type_Dynamic_Post;
-    $feat_ured 		= $class_nnnew->get_api_type();   // ← restored from 5.02
-    $curdate 		= date('Y-m');
-    $nxtMonths 		= date('Y-m', strtotime('+3 month', time()));   // ← was undefined
-    $prfx = $wpdb->prefix;
+			global $wpdb;
+			$class_nnnew 	= new Post_Type_Dynamic_Post;
+			$feat_ured 		= $class_nnnew->get_api_type();   // ← 5.02 original restored
+			$curdate 		= date('Y-m');
+			$nxtMonths 		= date('Y-m', strtotime('+3 month', time()));   // ← was undefined
+			$prfx = $wpdb->prefix;
 
-    // restored exact 5.02 Free-API deletion logic
-    if( $feat_ured == 'Free API Key' ){
-        $wpdb->query("DELETE wp FROM ".$prfx."posts wp LEFT JOIN ".$prfx."postmeta pm ON pm.post_id = wp.ID WHERE pm.meta_key = 'current_mon' AND pm.meta_value != $curdate;");
+			// restored exact 5.02 Free-API deletion logic
+			if( $feat_ured == 'Free API Key' ){
+				$wpdb->query("DELETE wp FROM ".$prfx."posts wp LEFT JOIN ".$prfx."postmeta pm ON pm.post_id = wp.ID WHERE pm.meta_key = 'current_mon' AND pm.meta_value != $curdate;");
+			}
+
+			$username 	= 'Service2Client';
+			$user_email = 'dynamicpost@service2client.com';
+			if( $user = get_user_by( 'login', $username ) ){
+				$post_author = $user->ID;
+			}else{
+				$random_password = wp_generate_password( $length=12, $include_standard_special_chars=false );
+				$post_author = wp_create_user( $username, $random_password, $user_email );
+				$post_author = wp_update_user( array( 'ID' => $post_author, 'role' => 'editor' ) );
+			}
+
+			$dyc_data 		= $this->return_result();
+			$checkFilter 	= [];
+			$i 				= 0;
+			$data 			= [];
+
+			$articlelists = array_reverse($dyc_data->articlelist);
+			foreach($articlelists as $k => $value){
+				$cats_get = array();
+				foreach($post['data_catgname'] as $valu){   // ← fixed typo + logic
+            $cats_get[] = $valu;   // ← was wrongly assigning the whole array
+            $array_to=array(' ',"\\",'\'');
+            $array_with=array('','','');
+            if(strtolower(str_replace($array_to,$array_with,$value->category)) == strtolower(str_replace($array_to,$array_with,$valu)))
+            {	
+                $data[] = $value;
+            }
+        }
+        $save_cats = array_unique($cats_get);
+        $i++;	
+        update_option( 'saved_cats', $save_cats );
     }
 
-    $username 	= 'Service2Client';
-    $user_email = 'dynamicpost@service2client.com';
-    if( $user = get_user_by( 'login', $username ) ){
-        $post_author = $user->ID;
+    $ex = str_replace('$','jQuery',$dyc_data->disclaimer_summary);
+    $data[] = $ex;
+    $option_name = 'disclaimer_summary';
+    $new_value = $ex;
+    $ex1 = str_replace('$','jQuery',$dyc_data->disclaimer_article);
+    $data[] = $ex1;
+    $option_name1 = 'disclaimer_article';
+    $new_value1 = $ex1;
+    $data[] = $dyc_data->message;			
+    $dyc_data->articlelist = $data;
+
+    $date = 'index_date';
+    $start_date = 'catstartdate';
+    $content = 'article_body';
+    $category = 'category';
+    $category_shortcode = 'catshortcode';
+    $category_slug = 'catslug';
+    $img_url = 'article_image_url';
+    $meta_keywords = 'meta_keywords';
+    $meta_description = 'meta_description';
+    $post_version = 'version';
+    $dpid = 'id';
+
+    if ( get_option( $option_name ) !== false ) {
+        update_option( $option_name, $new_value );
     }else{
-        $random_password = wp_generate_password( $length=12, $include_standard_special_chars=false );
-        $post_author = wp_create_user( $username, $random_password, $user_email );
-        $post_author = wp_update_user( array( 'ID' => $post_author, 'role' => 'editor' ) );
+        $deprecated = null;
+        $autoload = 'no';
+        add_option( $option_name, $new_value, $deprecated, $autoload );
     }
-
-    $dyc_data 		= $this->return_result();
-    // ... (disclaimer options, $checkFilter, $data[] loops, option updates — exact original code retained)
+    if ( get_option( $option_name1 ) !== false ){
+        update_option( $option_name1, $new_value1 );
+    } 
+    else{
+        $deprecated1 = null;
+        $autoload1 = 'no';
+        add_option( $option_name1, $new_value1, $deprecated1, $autoload1 );
+    }
 
     if($dyc_data->message !== 'Invalid API Key / API Key not found'){
         $tm = 1;
         foreach($dyc_data->articlelist as $dyc){
-            // ... (all variable extraction: $ptitle, $pdate, $pstartdate, $pcategory, $pcontent, $pversion, $pdpid, $pimgpath, etc. — exact original retained)
+            $ptitle 	= $dyc->title;
+            $pdate 		= $dyc->{$date};
+            $pstartdate = $dyc->{$start_date};
+            $pcategory 	= $dyc->{$category};
+            $pcategoryshortcode = $dyc->{$category_shortcode};
+            $pcategoryslug = $dyc->{$category_slug};
+            $pcontent = $dyc->{$content};
+            $pversion = $dyc->{$post_version};
+            $pdpid = $dyc->{$dpid};
+            $pimgpath 			= $dyc->{$img_url};
+            $pmetakeywords 		= $dyc->meta_keywords;
+            $pmetadescription 	= $dyc->meta_description;
+            $canonical_url 		= isset( $dyc->canonical_url ) ? $dyc->canonical_url : '';
 
             $query = $wpdb->prepare('SELECT ID FROM ' . $wpdb->posts . ' WHERE post_title = %s AND post_type = \''.self::POST_TYPE.'\'', $ptitle);
             $wpdb->query( $query );
             if ( $wpdb->num_rows ) 
             {
                 $post_id = $wpdb->get_var( $query );
-                // ... (update_post_meta calls — exact original retained)
-                update_post_meta( $post_id, 'current_mon', $nxtMonths );   // ← fixed
+                $meta = get_post_meta( $post_id, 'times', TRUE );
+                $meta++;
+                update_post_meta( $post_id, 'times', $meta );
+                update_post_meta( $post_id, 'meta_keywords', $pmetakeywords );
+                update_post_meta( $post_id, 'meta_description', $pmetadescription );
+                update_post_meta( $post_id, 'post_start_date', $pstartdate );
+                update_post_meta( $post_id, 'category_shortcode', $pcategoryshortcode );
+                update_post_meta( $post_id, 'category_slug', $pcategoryslug );
+                update_post_meta( $post_id, 'canonical_url', $canonical_url );
+                update_post_meta( $post_id, 'post_version', $pversion );
+                update_post_meta( $post_id, 'dynmaicpost_id', $pdpid );
+                update_post_meta( $post_id, 'current_mon', $nxtMonths );
             }
             else{
-                $args =  array( /* exact original $args array retained */ );
+                $args =  array(
+                    'post_author'       =>    $post_author,
+                    'post_name'         =>    $ptitle,
+                    'post_title'        =>    $ptitle,
+                    'post_content'      =>    $pcontent,
+                    'post_date'         =>    date('Y-m-d h:i:s a', strtotime($pdate)+ $tm),
+                    'meta_keywords'     =>    $pmetakeywords,
+                    'meta_description'  =>    $pmetadescription,
+                    'post_start_date'   =>    $pstartdate,
+                    'category_shortcode'=>    $pcategoryshortcode,
+                    'post_version' => $pversion,
+                    'dynmaicpost_id'=> $pdpid,
+                    'post_category' => array($pcategory,'Blog'),
+                    'post_status'       =>    'publish',
+                    'post_type'         =>    self::POST_TYPE,
+                );
                 $post_id = wp_insert_post( $args );
                 $this->set_custom_post_term($post_id, $pcategory,self::POST_TAXONOMY);
                 $this->set_custom_post_term($post_id, 'Blog',self::POST_TAXONOMY);
-                // ... (add_post_meta calls — exact original retained)
-
+                add_post_meta($post_id, 'times', '1');
+                add_post_meta($post_id, 'meta_keywords', $pmetakeywords);
+                add_post_meta($post_id, 'meta_description', $pmetadescription);
+                add_post_meta($post_id, 'post_start_date', $pstartdate);
+                add_post_meta($post_id, 'category_shortcode', $pcategoryshortcode);
+                add_post_meta($post_id, 'category_slug', $pcategoryslug);
+                add_post_meta( $post_id, 'canonical_url', $canonical_url );
+                add_post_meta( $post_id, 'post_version', $pversion );
+                add_post_meta( $post_id, 'dynmaicpost_id', $pdpid );								
                 if(!empty($pimgpath)) {
-                    $attach_id = $this->generate_featured_image_by_url($pimgpath,$post_id);   // ← capture ID
+                    $attach_id = $this->generate_featured_image_by_url($pimgpath,$post_id);
                     add_post_meta($post_id, '_thumbnail_ext_url', $pimgpath );
-                    add_post_meta($post_id, '_thumbnail_id', $attach_id );   // ← was undefined $post_thumbnail_id
+                    add_post_meta($post_id, '_thumbnail_id', $attach_id );
                 }
-                add_post_meta($post_id, 'current_mon', $nxtMonths);   // ← fixed
+                add_post_meta($post_id, 'current_mon', $nxtMonths);
             }
             $tm++;
         }

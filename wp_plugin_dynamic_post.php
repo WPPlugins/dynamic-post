@@ -3,7 +3,7 @@
 Plugin Name: Dynamic Post
 Plugin URI: https://wordpress.org/plugins/dynamic-post/
 Description: Auto post Service2Clients Dynamic Content articles to your blog on a monthly basis. CPA Content, Tax Content, Accounting Content.
-Version: 5.05
+Version: 5.06
 Author: Service2Client.com
 Author URI: https://dynamicontent.net/
 License: GPLv2 or Later

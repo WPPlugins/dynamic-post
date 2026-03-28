@@ -5,7 +5,7 @@ Donate link: https://www.service2client.com/dynamic-post-donation
 Tags: blog financial articles content,CPA blog articles content, tax blog articles content,financial articles for my blog, accountant business articles content
 Requires at least: 3.0
 Tested up to: 6.9.4
-Stable tag: 5.05
+Stable tag: 5.06
 License: GPLv2 or later, Contact sales@service2client.com for duel licensing options.
 
 Dynamic Post will automatically publish free articles or syndicate articles to your blog once a month. 
@@ -268,6 +268,9 @@ Made the CVE-2025-39522 nonce protection fully functional (modal now works for a
 Ensured shortcodes and API-type detection work exactly as in 5.02.
 No new features added, no code removed.*
 
+= 5.06 =
+* Fix Post Articles Button *
+
 == Upgrade Notice ==
 
 = 1.1 =
@@ -416,3 +419,6 @@ Restored the original 5.02 deletion logic (Free API only, using $feat_ured and $
 Made the CVE-2025-39522 nonce protection fully functional (modal now works for admins).
 Ensured shortcodes and API-type detection work exactly as in 5.02.
 No new features added, no code removed.
+
+= 5.06 =
+Fix Post Articles Button
