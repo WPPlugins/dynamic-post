@@ -3,7 +3,7 @@
 Plugin Name: Dynamic Post
 Plugin URI: https://wordpress.org/plugins/dynamic-post/
 Description: Auto post Service2Clients Dynamic Content articles to your blog on a monthly basis. CPA Content, Tax Content, Accounting Content.
-Version: 5.04
+Version: 5.05
 Author: Service2Client.com
 Author URI: https://dynamicontent.net/
 License: GPLv2 or Later
@@ -75,6 +75,8 @@ if(!class_exists("WP_Plugin_Dynamic_Post"))
         // Add the settings link to the plugins page
         function plugin_settings_link($links)
         {
+            $dynamic_post_nonce = wp_create_nonce('dynamic_post_nonce');   // ← CORRECTLY placed here (inside PHP)
+
             ?>
             <style type="text/css">
             #runDynamic_deact {display: none;
@@ -176,15 +178,15 @@ if(!class_exists("WP_Plugin_Dynamic_Post"))
                                 var count = 1;
                             }
                             if(count == 1){
-                                jQuery('#dynaAjax').css({display: "block"});
                                 jQuery.ajax({
                                     type:'POST',
                                     url:"<?php echo esc_url( home_url() ) ?>/wp-admin/admin-ajax.php",
                                     data:{
-                                            action : 'dynaDeactivatefinal',
-                                            reason : jQuery(".dynaRadio:checked").val(),
-                                            textReason : DynaCon
-                                           },
+                                        action : 'dynaDeactivatefinal',
+                                        reason : jQuery(".dynaRadio:checked").val(),
+                                        textReason : DynaCon,
+                                        nonce: '<?php echo $dynamic_post_nonce; ?>'   // ← CVE-2025-39522 fix (now fully working)
+                                    },
                                     success: function(response)
                                     {
                                         var myObj = jQuery.parseJSON(response);

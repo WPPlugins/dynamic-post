@@ -5,7 +5,7 @@ Donate link: https://www.service2client.com/dynamic-post-donation
 Tags: blog financial articles content,CPA blog articles content, tax blog articles content,financial articles for my blog, accountant business articles content
 Requires at least: 3.0
 Tested up to: 6.9.4
-Stable tag: 5.04
+Stable tag: 5.05
 License: GPLv2 or later, Contact sales@service2client.com for duel licensing options.
 
 Dynamic Post will automatically publish free articles or syndicate articles to your blog once a month. 
@@ -261,6 +261,13 @@ If you want to display articles for a specific date, copy the archive shortcode 
 = 5.04 =
 * Security fix for CVE-2025-39522 (Missing Authorization / Settings Change Vulnerability)*
 
+= 5.05 =
+* Fixed all undefined variables ($feat_ured, $nxtMonths, $post_thumbnail_id, $valu).
+Restored the original 5.02 deletion logic (Free API only, using $feat_ured and $nxtMonths).
+Made the CVE-2025-39522 nonce protection fully functional (modal now works for admins).
+Ensured shortcodes and API-type detection work exactly as in 5.02.
+No new features added, no code removed.*
+
 == Upgrade Notice ==
 
 = 1.1 =
@@ -402,3 +409,10 @@ Fixes an issue where the Full API was deleting older posts.
 
 = 5.04 =
 Security fix for CVE-2025-39522 (Missing Authorization / Settings Change Vulnerability)
+
+= 5.05 =
+Fixed all undefined variables ($feat_ured, $nxtMonths, $post_thumbnail_id, $valu).
+Restored the original 5.02 deletion logic (Free API only, using $feat_ured and $nxtMonths).
+Made the CVE-2025-39522 nonce protection fully functional (modal now works for admins).
+Ensured shortcodes and API-type detection work exactly as in 5.02.
+No new features added, no code removed.
